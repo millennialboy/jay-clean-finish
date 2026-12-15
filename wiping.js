@@ -184,6 +184,13 @@ return [
   const ct=st.cf<0?-1:K.sceneT-st.cf;CF.forEach((c2,k)=>{if(ct<0||ct>4||RM){op(c2,0);return}const x=(k*97)%1600,v=260+(k*53)%220,y=-30+ct*v-((k*31)%200);setT(c2,`translate(${x+Math.sin(ct*3+k)*30} ${y}) rotate(${ct*200+k*40})`);op(c2,1)})}}}
 ];
 },
+order:1,
+quiz:K=>{const I=K.icons;return {
+ 1:{q:'q1',opts:[{pic:I.yes,label:"Yes"},{pic:I.no,label:"No",ok:1}]},
+ 2:{q:'q2',opts:[{pic:I.paper3,label:"Three",ok:1},{pic:I.pile,label:"The whole roll"}]},
+ 6:{q:'q3',opts:[{pic:I.down,label:"Front to back",ok:1},{pic:I.up,label:"Back to front"}]},
+ 8:{q:'q4',opts:[{pic:I.toilet,label:"In the toilet",ok:1},{pic:I.none,label:"On the floor"}]},
+ 12:{q:'q5',opts:[{pic:I.soap,label:"Wash my hands",ok:1},{pic:I.game,label:"Go and play"}]}}},
 onReady:K=>{const {$,closeBG,padSVG,handUp,addStar,sfx}=K;
 let q=2;
 function newQ(){let n;do{n=Math.floor(Math.random()*3)}while(n===q&&Math.random()<.6);q=n;$('qpaper').innerHTML=`<svg viewBox="0 0 800 450" role="img" aria-label="A folded piece of toilet paper">${closeBG()}${padSVG(250,90,300,200,q)}<g transform="translate(400 380) scale(1.1)">${handUp()}</g></svg>`}

@@ -82,4 +82,10 @@ K.introScene({title:'Find the Toilet',sub:'Toilets away from home, Part 1',lines
 
 K.recapScene({words:['Look for the sign','Follow the arrows','Ask for help','The right door','Green stall'],ids:['r1','r2','r3','r4','r5'],intro:'e1',outro:['e2']})
 ]},
-snapAt:{}};
+snapAt:{},
+order:1,
+quiz:K=>{const I=K.icons;return {
+ 2:{q:'q1',opts:[{pic:I.sign,label:"This one",ok:1},{pic:I.exit,label:"This one"}]},
+ 4:{q:'q2',opts:[{pic:I.ask,label:"Ask: where is the toilet?",ok:1},{pic:I.sad,label:"Just wait"}]},
+ 5:{q:'q3',opts:[{pic:I.man,label:"Men",ok:1},{pic:I.woman,label:"Women"}]},
+ 6:{q:'q4',opts:[{pic:I.green,label:"Green: free",ok:1},{pic:I.red,label:"Red: busy"}]}}}};

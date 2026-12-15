@@ -65,4 +65,9 @@ K.introScene({title:'Jay Stays Dry',sub:'Going on my own, Part 2',lines:['t1','t
 
 K.recapScene({words:['Check: dry?','Go early','Toilet first','Accident? Tell','Stars add up'],ids:['r1','r2','r3','r4','r5'],intro:'e1',outro:['e2']})
 ]},
-snapAt:{}};
+snapAt:{},
+order:1,
+quiz:K=>{const I=K.icons;return {
+ 2:{q:'q1',opts:[{pic:K.snap(2),label:"When the feeling is small",ok:1},{pic:I.hold,label:"When I am bursting"}]},
+ 3:{q:'q2',opts:[{pic:I.toilet,label:"Use the toilet",ok:1},{pic:I.shoes,label:"Shoes on and go"}]},
+ 4:{q:'q3',opts:[{pic:I.yes,label:"Yes",ok:1},{pic:I.no,label:"No"}]}}}};

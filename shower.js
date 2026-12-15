@@ -96,4 +96,10 @@ K.introScene({title:'Shower Time',sub:'Shower and hygiene, Part 1',lines:['t1','
 
 K.recapScene({words:['Get ready','Warm, not hot','Shampoo, eyes shut','Soap top to bottom','Rinse it all','Dry off','Clean clothes'],ids:['r1','r2','r3','r4','r5','r6','r7'],intro:'e1',outro:['e2'],sudsy:{x:1060,y:680,s:.75}})
 ]},
-snapAt:{}};
+snapAt:{},
+order:1,
+quiz:K=>{const I=K.icons;return {
+ 2:{q:'q1',opts:[{pic:I.warm,label:"Warm",ok:1},{pic:I.hot,label:"Very hot"}]},
+ 3:{q:'q2',opts:[{pic:I.yes,label:"Yes",ok:1},{pic:I.no,label:"No"}]},
+ 4:{q:'q3',opts:[{pic:I.down,label:"Top to bottom",ok:1},{pic:I.none,label:"Skip some parts"}]},
+ 6:{q:'q4',opts:[{pic:I.shirt,label:"Clean clothes",ok:1},{pic:I.dirty,label:"Yesterday's clothes"}]}}}};

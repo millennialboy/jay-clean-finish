@@ -90,4 +90,10 @@ K.introScene({title:'Jay Lets It Go',sub:'Part 3: pee and poop in the toilet',li
 
 K.recapScene({words:['Wait, relax','Let pee out','Lean, breathe','Push gently','Plop!','Give it time','Tell if accident'],ids:['r1','r2','r3','r4','r5','r6','r7'],intro:'e1',outro:['e2']})
 ]},
-snapAt:{}};
+snapAt:{},
+order:1,
+quiz:K=>{const I=K.icons;return {
+ 1:{q:'q1',opts:[{pic:I.yes,label:"Yes"},{pic:I.no,label:"No",ok:1}]},
+ 3:{q:'q2',opts:[{pic:K.snap(3),label:"Lean forward and breathe",ok:1},{pic:I.hold,label:"Hold my breath"}]},
+ 5:{q:'q3',opts:[{pic:I.clock,label:"Give it a little time",ok:1},{pic:I.none,label:"Give up straight away"}]},
+ 6:{q:'q4',opts:[{pic:K.snap(6),label:"Tell a grown-up",ok:1},{pic:I.sad,label:"Hide it"}]}}}};

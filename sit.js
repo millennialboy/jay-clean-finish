@@ -68,4 +68,9 @@ K.introScene({title:"Jay's Toilet Sit",sub:'Part 2: pants down, sit down',lines:
 
 K.recapScene({words:['Turn around','Pants to knees','Sit back','Feet on stool','Point down','Relax'],ids:['r1','r2','r3','r4','r5','r6'],intro:'e1',outro:['e2']})
 ]},
-snapAt:{}};
+snapAt:{},
+order:1,
+quiz:K=>{const I=K.icons;return {
+ 2:{q:'q1',opts:[{pic:K.snap(2),label:"To my knees",ok:1},{pic:I.pants,label:"All the way off"}]},
+ 4:{q:'q2',opts:[{pic:I.yes,label:"Yes"},{pic:I.no,label:"No",ok:1}]},
+ 6:{q:'q3',opts:[{pic:K.snap(6),label:"Breathe slowly and relax",ok:1},{pic:I.sad,label:"Rush and push hard"}]}}}};
