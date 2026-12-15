@@ -79,4 +79,21 @@ K.introScene({title:"Jay's Toilet Buzzer",sub:'Going on my own, Part 1',lines:['
 
 K.recapScene({words:['Buzz = go','Stop and go','Go by yourself','Sit and try','Get a star','Body alarm too'],ids:['r1','r2','r3','r4','r5','r6'],intro:'e1',outro:['e2']})
 ]},
-snapAt:{2:5,6:7}};
+snapAt:{2:5,6:7},
+order:1,
+quiz:K=>{
+ const ic=b=>`<svg viewBox="-34 0 268 150" aria-hidden="true">${b}</svg>`;
+ const toilet=ic(`<rect x="-34" y="0" width="268" height="150" fill="#e3f4f1"/><rect x="62" y="20" width="76" height="40" rx="10" fill="#fff" stroke="#9fb7c0" stroke-width="4"/><path d="M48 66 H152 Q150 104 112 110 L118 134 H82 L88 110 Q50 104 48 66Z" fill="#fff" stroke="#9fb7c0" stroke-width="4"/><ellipse cx="100" cy="68" rx="44" ry="9" fill="#cfe7ef"/>`);
+ const cookie=ic(`<rect x="-34" width="268" height="150" fill="#fff4e0"/><circle cx="100" cy="75" r="50" fill="#d79a52"/><circle cx="80" cy="60" r="8" fill="#5b3a1e"/><circle cx="118" cy="70" r="7" fill="#5b3a1e"/><circle cx="92" cy="96" r="7" fill="#5b3a1e"/><circle cx="122" cy="98" r="5" fill="#5b3a1e"/>`);
+ const wait=ic(`<rect x="-34" width="268" height="150" fill="#f1ecfa"/><circle cx="70" cy="48" r="22" fill="#d9a37a"/><path d="M36 140 Q36 80 70 76 Q104 80 104 140Z" fill="#2f9e6e"/><circle cx="148" cy="66" r="34" fill="#fff" stroke="#6b5aa6" stroke-width="7"/><path d="M148 66 V44 M148 66 L164 74" stroke="#6b5aa6" stroke-width="7" stroke-linecap="round"/><text x="148" y="134" font-size="30" font-weight="800" text-anchor="middle" fill="#6b5aa6" font-family="Lexend,sans-serif">...</text>`);
+ const thumb=ic(`<rect x="-34" width="268" height="150" fill="#e6f6ea"/><path d="M62 128 V74 H84 L108 26 Q124 26 122 46 L116 70 H150 Q164 72 160 88 L150 120 Q146 130 134 130 Z" fill="#ffc928" stroke="#d99a00" stroke-width="5" stroke-linejoin="round"/><rect x="38" y="72" width="26" height="60" rx="6" fill="#3f7cf4"/>`);
+ const sad=ic(`<rect x="-34" width="268" height="150" fill="#fde8e8"/><circle cx="100" cy="75" r="52" fill="#ffd36b"/><circle cx="82" cy="64" r="7" fill="#11313a"/><circle cx="118" cy="64" r="7" fill="#11313a"/><path d="M76 104 Q100 84 124 104" stroke="#11313a" stroke-width="7" fill="none" stroke-linecap="round"/>`);
+ const star=ic(`<rect x="-34" width="268" height="150" fill="#fff6d6"/><path d="M100 16l17 37 40 4-30 27 9 40-36-21-36 21 9-40-30-27 40-4z" fill="#ffc928" stroke="#e0a400" stroke-width="5" stroke-linejoin="round"/>`);
+ const none=ic(`<rect x="-34" width="268" height="150" fill="#eef1f4"/><circle cx="100" cy="75" r="46" fill="none" stroke="#9aa6b2" stroke-width="10"/><path d="M68 107 L132 43" stroke="#9aa6b2" stroke-width="10" stroke-linecap="round"/>`);
+ const watch=ic(`<rect x="-34" width="268" height="150" fill="#eef4ff"/><rect x="80" y="6" width="40" height="138" rx="12" fill="#2b2f38"/><rect x="62" y="38" width="76" height="76" rx="20" fill="#2b2f38"/><rect x="70" y="46" width="60" height="60" rx="14" fill="#9fd3ff"/><circle cx="100" cy="76" r="14" fill="#fff"/>`);
+ return {
+  1:{q:'q1',opts:[{pic:toilet,label:'Toilet time',ok:1},{pic:cookie,label:'Snack time'}]},
+  2:{q:'q2',opts:[{pic:K.snap(3,5),label:'Go now, by myself',ok:1},{pic:wait,label:'Wait for a grown-up'}]},
+  4:{q:'q3',opts:[{pic:thumb,label:'Yes! I tried.',ok:1},{pic:sad,label:'No, I did it wrong'}]},
+  5:{q:'q4',opts:[{pic:star,label:'A gold star',ok:1},{pic:none,label:'Nothing'}]},
+  6:{q:'q5',opts:[{pic:toilet,label:'Go to the toilet now',ok:1},{pic:watch,label:'Wait for the buzzer'}]}}}};

@@ -197,6 +197,19 @@ L['buzzer']=dict(
  e1="Awesome, Jay! Let's say it together.",
  r1="Buzz means go.", r2="Stop and go.", r3="Go by yourself.", r4="Sit and try.", r5="Get a star.", r6="Body alarm? Go too.",
  e2="On your own, every time. That's a real pro move!",
+ q1="Buzz, buzz! What does the buzzer mean?",
+ q2="The watch buzzes. What does Jay do?",
+ q3="Jay sat and tried, but nothing came out. Is that okay?",
+ q4="Jay went all by himself. What does he get?",
+ q5="Your body alarm rings, but there's no buzz. What do you do?",
+)
+L['quiz']=dict(
+ qyes1="Yes! That's right!",
+ qyes2="Great job! You got it.",
+ qyes3="Correct! You're a superstar!",
+ qno1="Hmm, not that one. Try again!",
+ qno2="Nearly! Have another look.",
+ qorderdone="You did it! All the steps, in the right order. Three stars!",
 )
 L['dry']=dict(
  t1="Rollie here! Jay is going to the toilet on his own. Now, let's keep those pants dry, all day long.",
