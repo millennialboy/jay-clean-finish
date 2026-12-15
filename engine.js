@@ -496,7 +496,40 @@ function caption(t){$('cap').textContent=t}
 
 /* ---------- player ---------- */
 const L=window.LESSON;
-const K={NS,$,dur,capOf,clamp,E,RM,PORC,bathBG,closeBG,toiletSVG,lidSVG,padSVG,handUp,handG,tx,setT,op,blinkAt,addG,chip,check,cross,jay,rollie,sudsy,room,sinkBG,confetti,lounge,hallBG,toiletIcon,introScene,recapScene,manIcon,womanIcon,wheelIcon,arrowIcon,toiletSign,mallBG,corridorBG,restroomBG,stallBG,rollieInset,bubble,person,bedroomBG,get talk(){return talkAmp},STAND,SEAT,sfx,sfxLive,get sceneT(){return sceneT}};
+/* ---- close-up: Jay's face in the mirror, brushing teeth zone by zone ---- */
+const BZ=[{o:0,bx:20,by:105,bd:0,row:0},{o:1,bx:0,by:96,bd:-1,row:0},{o:0,bx:20,by:134,bd:0,row:1},{o:1,bx:0,by:144,bd:1,row:1},{o:1,bx:-58,by:144,bd:1,row:2}];
+function brushFace(parent,{x=560,y=400,s=1,shirt='var(--top)'}={}){
+ const g=addG(parent,`<g class="bf-body"><rect x="-55" y="190" width="110" height="90" fill="var(--skin)"/><path d="M-60 222 Q0 262 60 222" stroke="rgba(150,70,30,.18)" stroke-width="10" fill="none"/><path d="M-330 520 Q-320 270 -70 250 Q0 290 70 250 Q320 270 330 520Z" fill="${shirt}"/></g>
+ <circle cx="-222" cy="20" r="42" fill="var(--skin)"/><circle cx="222" cy="20" r="42" fill="var(--skin)"/>
+ <ellipse rx="222" ry="242" fill="var(--skin)"/>
+ <path d="M-218 -40 C-236 -200 -110 -262 0 -262 C110 -262 236 -200 218 -40 C196 -110 150 -150 90 -150 C60 -175 -40 -178 -70 -150 C-130 -150 -190 -120 -218 -40Z" fill="#4a2f1d"/><path d="M-12 -258 C-26 -300 12 -318 30 -300 C12 -296 6 -280 10 -258Z" fill="#4a2f1d"/>
+ <g class="bf-eyes">${[-82,82].map(ex=>`<g transform="translate(${ex} -28)"><ellipse rx="34" ry="40" fill="#fff"/><circle cy="4" r="25" fill="#7a4a28"/><circle cy="4" r="14" fill="#1b1410"/><circle cx="9" cy="-7" r="8" fill="#fff"/><circle cx="-6" cy="13" r="3.5" fill="#fff"/></g>`).join('')}</g>
+ ${[-82,82].map(ex=>`<circle cx="${ex}" cy="-28" r="56" fill="rgba(255,255,255,.12)" stroke="#2b2b3a" stroke-width="9"/>`).join('')}<path d="M-26 -32 Q0 -46 26 -32" stroke="#2b2b3a" stroke-width="9" fill="none"/><path d="M-138 -36 L-200 -48 M138 -36 L200 -48" stroke="#2b2b3a" stroke-width="9" stroke-linecap="round"/>
+ <path d="M-120 -104 Q-82 -122 -44 -104 M44 -104 Q82 -122 120 -104" stroke="#4a2f1d" stroke-width="11" fill="none" stroke-linecap="round"/>
+ <ellipse cy="42" rx="16" ry="11" fill="rgba(150,70,30,.18)"/><ellipse cx="-150" cy="70" rx="34" ry="20" fill="#ff8a80" opacity=".45"/><ellipse cx="150" cy="70" rx="34" ry="20" fill="#ff8a80" opacity=".45"/>
+ <g class="bf-mouth"></g><g class="bf-hi"></g><g class="bf-brush"></g>`);
+ const q=c=>g.querySelector(c),mouth=q('.bf-mouth'),hi=q('.bf-hi'),br=q('.bf-brush');
+ const S={x,y,s,o:0,c:1,bx:150,by:330,bd:-1,paste:0,scrub:0,row:-1,show:1,glow:0};
+ const teeth=(y0,h,n=8,w=150)=>{let p='';const tw=w*2/n;for(let i=0;i<n;i++){const cx=-w+tw*i;const k=Math.abs(i-(n-1)/2)/(n/2);p+=`<rect x="${cx+1.5}" y="${y0+k*3}" width="${tw-3}" height="${h-k*6}" rx="6" fill="#fff"/>`}return p};
+ function drawMouth(){if(S.c){mouth.innerHTML='<path d="M-80 100 Q0 160 80 100" stroke="#7a2e2a" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M-92 92 Q-86 102 -78 104 M92 92 Q86 102 78 104" stroke="#7a2e2a" stroke-width="8" fill="none" stroke-linecap="round"/>';hi.innerHTML='';return}const o=S.o,h=64+o*70,top=120-h/2,bot=120+h/2,w=150+o*6;
+  let m=`<path d="M${-w-14} ${top+10} Q0 ${top-14} ${w+14} ${top+10} Q${w+22} ${bot-6} 0 ${bot+8} Q${-w-22} ${bot-6} ${-w-14} ${top+10}Z" fill="#7a2e2a"/>`;
+  if(o>.25)m+=`<ellipse cy="${bot-18}" rx="${90*o}" ry="${28*o}" fill="#e46a6a"/>`;
+  m+=teeth(top+4,26,8,w-8)+teeth(bot-30,26,8,w-12);
+  m+=`<path d="M${-w-14} ${top+10} Q0 ${top-14} ${w+14} ${top+10} Q${w+22} ${bot-6} 0 ${bot+8} Q${-w-22} ${bot-6} ${-w-14} ${top+10}Z" fill="none" stroke="#c9625e" stroke-width="10" stroke-linejoin="round"/>`;
+  mouth.innerHTML=m;
+  if(S.row>=0&&S.glow>0){const ry=S.row===0?top+4:bot-30;const xs=S.row===2?[-w+4,-40]:[-w+2,w-2];hi.innerHTML=`<rect x="${xs[0]-8}" y="${ry-8}" width="${xs[1]-xs[0]+16}" height="42" rx="16" fill="none" stroke="#3fae7c" stroke-width="7" opacity="${S.glow}"/>`}else hi.innerHTML=''}
+ function drawBrush(t){if(!S.show){br.innerHTML='';return}
+  const dx=S.scrub&&!RM?Math.sin(t*15)*12:0,dy=S.scrub&&!RM?Math.cos(t*15)*4:0,bx=S.bx+dx,by=S.by+dy,bd=S.bd;
+  let h=`<g transform="translate(${bx} ${by})">`;
+  h+=`<path d="M40 0 L330 70" stroke="#3f7cf4" stroke-width="24" stroke-linecap="round"/><path d="M70 2 L300 58" stroke="#7fb0ff" stroke-width="6" stroke-linecap="round"/>`;
+  if(bd===0)h+=`<rect x="-48" y="-20" width="100" height="40" rx="14" fill="#3f7cf4"/><path d="M-36 -6 H40 M-36 6 H40" stroke="#7fb0ff" stroke-width="5" stroke-linecap="round"/>`;
+  else{const sy=bd<0?-30:12;h+=`<rect x="-48" y="-12" width="100" height="24" rx="10" fill="#3f7cf4"/><rect x="-42" y="${sy}" width="88" height="18" rx="4" fill="#fff"/>${[...Array(7)].map((_,i)=>`<path d="M${-36+i*12.5} ${sy} v18" stroke="#9fdcf2" stroke-width="4"/>`).join('')}`;
+   if(S.paste>0)h+=`<g transform="translate(2 ${bd<0?sy-10:sy+28}) scale(${S.paste})"><ellipse rx="22" ry="13" fill="#7fe0c8"/><ellipse cx="-6" cy="-4" rx="8" ry="4" fill="#d6fff4"/></g>`}
+  h+=`<g transform="translate(300 64)"><path d="M10 30 L240 330" stroke="${shirt}" stroke-width="110" stroke-linecap="round"/><circle r="50" fill="var(--skin)"/><path d="M-36 -20 Q-10 -48 24 -36" stroke="rgba(150,70,30,.25)" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M-40 4 H10 M-38 24 H12" stroke="rgba(150,70,30,.22)" stroke-width="6" stroke-linecap="round"/></g></g>`;
+  br.innerHTML=h}
+ return{g,S,zone(b,k,at,d=.5){const z=BZ[k];b.set(S,{c:0},at);b.to(S,{o:z.o,bx:z.bx,by:z.by,glow:1},d,at,'io').set(S,{bd:z.bd,row:z.row},at+d*.5)},
+  draw(t){setT(g,`translate(${S.x} ${S.y}) scale(${S.s})`);drawMouth();drawBrush(t)}}}
+const K={NS,$,dur,capOf,clamp,E,RM,PORC,bathBG,closeBG,toiletSVG,lidSVG,padSVG,handUp,handG,tx,setT,op,blinkAt,addG,chip,check,cross,jay,rollie,sudsy,room,sinkBG,confetti,lounge,hallBG,toiletIcon,introScene,recapScene,manIcon,womanIcon,wheelIcon,arrowIcon,toiletSign,mallBG,corridorBG,restroomBG,stallBG,rollieInset,bubble,person,bedroomBG,brushFace,get talk(){return talkAmp},STAND,SEAT,sfx,sfxLive,get sceneT(){return sceneT}};
 const scenes=L.scenes(K);
 const NSTEP=scenes.length-2;
 const svgRoot=$('root');let cur=0,inst=null,gT=0,lastF=0,started=false,earned=false;
