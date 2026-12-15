@@ -13,17 +13,14 @@ old=json.load(open(cache)) if os.path.exists(cache) else {}
 def trim(a,sr,th=0.01):
     idx=np.where(np.abs(a)>th)[0]
     if len(idx)==0: return a
-    return a[max(0,idx[0]-int(.03*sr)):idx[-1]+int(.08*sr)]
+    return a[max(0,idx[0]-int(.03*sr)):idx[-1]+int(.12*sr)]
 for key,val in L[name].items():
     spk,text=(val if isinstance(val,tuple) else ('R',val))
-    sig=f'{spk}|{text}'
+    sig=f'{spk}|{text}|whole'
     if key in old and old[key]['sig']==sig: out[key]=old[key]; continue
     voice,speed=V[spk]
-    parts=[p for p in re.split(r'(?<=[.!?:])\s+',text) if p]
-    pcs=[];sr=24000
-    for p in parts:
-        s,sr=k.create(p,voice=voice,speed=speed,lang='en-us'); pcs.append(trim(s,sr)); pcs.append(np.zeros(int(.3*sr),dtype=np.float32))
-    a=np.concatenate(pcs[:-1]) if len(pcs)>1 else pcs[0]
+    # whole line in one take: natural pauses and intonation between sentences
+    a,sr=k.create(text,voice=voice,speed=speed,lang='en-us'); a=trim(a,sr,0.004)
     a=a/max(1e-6,np.abs(a).max())*0.89
     buf=io.BytesIO(); sf.write(buf,a,sr,format='WAV'); 
     mp3=subprocess.run(['ffmpeg','-loglevel','error','-f','wav','-i','-','-ac','1','-ar','24000','-b:a','48k','-f','mp3','-'],input=buf.getvalue(),capture_output=True).stdout
