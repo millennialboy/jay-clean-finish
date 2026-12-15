@@ -635,7 +635,7 @@ if(quizOn&&$('mus')){const qb=document.createElement('button');qb.id='qz';qb.set
 
 /* ---------- practice: put the steps in order ---------- */
 if(L.order&&$('nqNow')&&NSTEP>2){
- const sec=document.createElement('section');sec.className='band quiz nq og';
+ const sec=document.createElement('section');sec.className='band quiz nq og';sec.id='order';
  sec.innerHTML=`<div class="wrap"><h2>Put the steps in order</h2><p>Tap the pictures in order. What does Jay do first?</p><div class="og-slots" id="ogSlots"></div><div class="og-pool" id="ogPool"></div><div class="fb" id="ogFb" aria-live="polite"></div><button id="ogAgain" class="og-again hide">Play again</button></div>`;
  $('nqNow').closest('section').before(sec);
  const thumbs={};const th=k=>thumbs[k]||(thumbs[k]=snap(k,L.snapAt&&L.snapAt[k]));
