@@ -9,7 +9,7 @@ const CL=Object.assign(window.CLIPS||{},window.QCLIPS||{});
 let nameBuf=null;const PZ=window.PERSONAL;const kidName=()=>PZ&&!REC?PZ.name():'';
 const withName=t=>{const n=kidName();return n&&t?t.replace(/\bJay\b/g,n):t};
 const named=id=>!!(nameBuf&&CL[id]&&CL[id].n);
-const dur=id=>!CL[id]?1:named(id)?CL[id].n.reduce((a,p)=>a+(p==='NAME'?nameBuf.duration+.15:(CL[p]?CL[p].d+.06:0)),0):CL[id].d;
+const dur=id=>!CL[id]?1:named(id)?CL[id].n.reduce((a,p)=>a+(p==='NAME'?nameBuf.duration+nameGap:(CL[p]?CL[p].d+.06:0)),0):CL[id].d;
 const capOf=id=>CL[id]?withName(CL[id].c):'';
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const E={lin:p=>p,io:p=>p<.5?2*p*p:1-(((-2*p+2)**2)/2),out:p=>1-((1-p)**3),in:p=>p*p*p,back:p=>{const c=1.70158;return 1+(c+1)*((p-1)**3)+c*((p-1)**2)}};
@@ -666,11 +666,11 @@ const QZ=(!REC&&L.quiz)?L.quiz(K):{};let quizOn=Object.keys(QZ).length>0;const a
 const pickOne=a=>a[Math.floor(Math.random()*a.length)];
 const YES=['qyes1','qyes2','qyes3'],NO=['qno1','qno2'];
 
-async function loadName(){nameBuf=null;if(!ctx||!PZ||REC)return;try{const a=await PZ.audio();if(a)nameBuf=await new Promise((res,rej)=>ctx.decodeAudioData(a.slice(0),res,rej))}catch(e){nameBuf=null}}
+let nameGap=.15;async function loadName(){nameBuf=null;if(!ctx||!PZ||REC)return;try{const a=await PZ.audio();if(a){nameBuf=await new Promise((res,rej)=>ctx.decodeAudioData(a.buf.slice(0),res,rej));nameGap=a.rollie?.07:.15}}catch(e){nameBuf=null}}
 if(PZ)PZ.onChange(loadName);
 // play clips one after another; 'NAME' is the child's recorded name. Returns the total length in seconds.
 function seq(list){const ids=list.flatMap(id=>id!=='NAME'&&named(id)?CL[id].n:[id]).filter(id=>id==='NAME'?nameBuf:bufs[id]);if(!ctx||!ids.length)return 0;
- let t=now()+.03;const t0=t;for(const id of ids){const b=id==='NAME'?nameBuf:bufs[id];const sN=ctx.createBufferSource();sN.buffer=b;sN.connect(vbus);sN.start(t);live.push(sN);voiceActive++;sN.onended=()=>{voiceActive=Math.max(0,voiceActive-1);duck();live=live.filter(z=>z!==sN)};t+=b.duration+(id==='NAME'?.15:.06)}
+ let t=now()+.03;const t0=t;for(const id of ids){const b=id==='NAME'?nameBuf:bufs[id];const sN=ctx.createBufferSource();sN.buffer=b;sN.connect(vbus);sN.start(t);live.push(sN);voiceActive++;sN.onended=()=>{voiceActive=Math.max(0,voiceActive-1);duck();live=live.filter(z=>z!==sN)};t+=b.duration+(id==='NAME'?nameGap:.06)}
  duck();return t-t0}
 // play clips one after another; 'NAME' is the child's recorded name. Returns the total length in seconds.
 function talk(x){const ids=(Array.isArray(x)?x:[x]).filter(id=>id==='NAME'?nameBuf:(CL[id]&&bufs[id]));if(!ctx||!ids.length)return 0;stopVoices();ctx.resume();speaker='R';
