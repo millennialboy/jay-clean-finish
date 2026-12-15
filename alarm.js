@@ -52,7 +52,7 @@ K.introScene({title:"Jay's Body Alarm",sub:'Part 1: know when to go',lines:['t1'
 
 {key:'Say it',build(root,b){
  root.innerHTML=closeBG('#fff1e2','#f8dfc6');
- const J=jay(root,{...STAND,x:470,y:420,s:1,mouth:'smile'});
+ const J=jay(root,{...STAND,x:470,y:470,s:.95,mouth:'smile'});
  const bub=addG(root,`<path d="M860 120 H1460 Q1500 120 1500 160 V330 Q1500 370 1460 370 H960 L880 430 L900 370 H860 Q820 370 820 330 V160 Q820 120 860 120Z" fill="#fff" stroke="#11313a" stroke-width="6"/>${tx(1160,270,64,'"I need the toilet."')}`);const BU={s:0};
  const card=addG(root,`<rect x="-150" y="-110" width="300" height="220" rx="24" fill="#fff" stroke="#2563eb" stroke-width="8"/><g transform="translate(0 -6)">${toiletIcon(1.25)}</g>${tx(0,92,30,'Toilet','#2563eb',800)}`);const CD={s:0,y:0};
  const or=addG(root,`<circle r="56" fill="#ffc928"/>${tx(0,14,40,'or','#11313a')}`);const OR={s:0};

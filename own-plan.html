@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Going on my own: parent plan</title>
+<meta name="description" content="A step-by-step plan to help a teen with developmental delay go to the toilet independently and reduce accidents.">
+<style>@font-face{font-family:Lexend;font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/lexend.woff2) format('woff2')}</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f2a30">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Jay">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e6f5f2,#0d2226);--panel:light-dark(#ffffff,#15323a);--ink:light-dark(#11313a,#e7f5f3);--soft:light-dark(#4a6870,#a9c6c9);--line:light-dark(#c9e2de,#2a4b52);--accent:#ff7a45;--star:#ffc928;--ok:#2563eb;--skin:#e8b48a;--top:#3f7cf4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,4vw,56px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 8px;font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:0 0 12px}
+h3{font-size:20px;margin:22px 0 6px}
+p{max-width:68ch}
+header p{margin:0 0 18px;color:var(--soft);font-size:18px}
+.tv{background:#0f2a30;border-radius:24px;overflow:hidden;box-shadow:0 18px 50px rgba(10,40,45,.25)}
+.stage{position:relative;aspect-ratio:16/9;width:100%;background:#cfeee8;overflow:hidden}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pill{position:absolute;left:2.2%;top:3.5%;background:var(--accent);color:#fff;font-weight:800;font-size:clamp(16px,2.6vw,30px);padding:.25em .7em;border-radius:.6em;box-shadow:0 4px 0 rgba(0,0,0,.15);transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .3s}
+.pill.hide{opacity:0;transform:scale(.6)}
+.cnt{position:absolute;right:2.2%;top:3.5%;background:rgba(255,255,255,.92);color:#11313a;font-weight:600;font-size:clamp(12px,1.4vw,16px);padding:.35em .8em;border-radius:1em}
+.cap{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);width:max-content;max-width:88%;background:rgba(12,32,38,.82);color:#fff;font-weight:600;font-size:clamp(15px,2.3vw,27px);line-height:1.3;padding:.35em .8em;border-radius:.6em;text-align:center;transition:opacity .25s}
+.cap:empty{opacity:0}
+.start{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,30,35,.35);border:0;border-radius:0;cursor:pointer;padding:0;width:100%;height:100%}
+.start:hover{background:rgba(10,30,35,.25)}
+.start span{display:flex;align-items:center;gap:.5em;background:var(--accent);color:#fff;font-weight:800;font-size:clamp(20px,3vw,34px);padding:.5em 1.1em;border-radius:1em;box-shadow:0 8px 0 rgba(0,0,0,.18)}
+.start svg{width:1.1em;height:1.1em}
+.start small{display:block;color:#fff;font-size:15px;margin-top:10px;text-align:center}
+.start.hide{display:none}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;align-items:center;background:#0f2a30}
+button{font:inherit;font-weight:600;min-height:46px;padding:8px 18px;border-radius:14px;border:0;background:#1d4048;color:#e7f5f3;cursor:pointer}
+button:hover{background:#25505a}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.main{background:var(--accent);color:#fff;min-width:120px}
+.ctl .sp{flex:1}
+.stars{font-weight:700;color:#fff;display:flex;align-items:center;gap:6px;padding-right:6px}
+.stars svg{width:24px;height:24px}
+.steps{display:flex;gap:6px;overflow-x:auto;padding:4px 14px 14px;background:#0f2a30;scrollbar-width:thin}
+.steps button{flex:none;min-height:40px;padding:6px 12px;font-size:14px;font-weight:600;background:#163840;color:#bcd7d6;border-radius:12px}
+.steps button b{color:var(--star);margin-right:5px}
+.steps button.on{background:#e7f5f3;color:#11313a}
+.steps button.done{color:#fff}
+details.set{margin-top:14px;background:var(--panel);border-radius:18px;padding:12px 20px}
+details.set summary{cursor:pointer;font-weight:600;min-height:32px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.row>span{width:8em}
+.sw{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;border:2px solid var(--line)}
+.sw.on{outline:3px solid var(--ink);outline-offset:2px}
+.quiz{background:#11313a;color:#e7f5f3}
+.quiz .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:center}
+@media(min-width:800px){.quiz .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.paper{background:#cfeee8;border-radius:22px;max-width:460px;width:100%;overflow:hidden}
+.paper svg{display:block;width:100%}
+.quiz button{font-size:20px;min-height:60px}
+.quiz .fb{font-size:22px;font-weight:600;min-height:2.6em;margin-top:14px}
+.chart{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:16px}
+.thumb{background:var(--panel);border-radius:16px;overflow:hidden;margin:0}
+.thumb svg{display:block;width:100%;aspect-ratio:16/9}
+.thumb figcaption{padding:8px 12px;font-weight:600;font-size:16px}
+.thumb figcaption b{color:var(--accent);margin-right:6px}
+.guide{background:var(--panel)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 48px}
+@media(min-width:860px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.guide li{margin:6px 0}
+.guess{background:var(--bg);border-radius:18px;padding:6px 22px 14px;margin-top:22px}
+.tag{display:inline-block;background:var(--star);color:#11313a;font-size:13px;font-weight:700;padding:1px 8px;border-radius:8px;margin-right:6px}
+small{color:var(--soft);font-size:14px}
+.stage{container-type:inline-size}
+.pill{font-size:clamp(14px,2.6cqw,30px)}.cnt{font-size:clamp(11px,1.4cqw,16px)}.cap{font-size:clamp(14px,2.4cqw,27px)}.start span{font-size:clamp(18px,3.2cqw,34px)}
+#fsb svg{width:20px;height:20px;vertical-align:-4px}
+.tv.fs{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100dvh;z-index:100;border-radius:0;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#000;container-type:size}
+.tv.fs .stage{width:min(100cqw,calc((100cqh - 62px)*16/9));flex:none}
+.tv.fs .ctl{width:min(100cqw,calc((100cqh - 62px)*16/9));padding:6px 8px;gap:6px;flex-wrap:nowrap;background:#000}
+.tv.fs .ctl button{min-height:44px;padding:6px 12px;font-size:15px}
+.tv.fs .steps,.tv.fs #again,.tv.fs .stars{display:none}
+@media (orientation:portrait){.tv.fs.rot{width:100vh;width:100dvh;height:100vw;transform:translateX(100vw) rotate(90deg);transform-origin:top left}}
+body.fsopen{overflow:hidden}
+@media (max-width:700px){.band{padding-left:10px;padding-right:10px}header h1{font-size:30px}header p{font-size:16px;margin-bottom:12px}.tv{border-radius:16px}.ctl{gap:6px;padding:8px}.ctl button{padding:8px 12px}#again{display:none}}
+@media (orientation:landscape) and (max-height:560px){header.band{padding-top:0}header h1,header>.wrap>p{display:none}.tv:not(.fs){display:flex;flex-direction:column;align-items:center;height:100vh;height:100dvh;border-radius:0;margin:0 calc(-1*max(4vw,16px));container-type:size}.tv:not(.fs) .stage{width:min(100cqw,calc((100cqh - 62px)*16/9));flex:none}.tv:not(.fs) .ctl{width:min(100cqw,calc((100cqh - 62px)*16/9));padding:6px 8px;gap:6px;flex-wrap:nowrap}.tv:not(.fs) .ctl button{min-height:44px;padding:6px 12px;font-size:15px}.tv:not(.fs) .steps,.tv:not(.fs) #again,.tv:not(.fs) .stars{display:none}}
+.series{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;align-items:center}
+.series a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);background:var(--panel);border:2px solid var(--line);padding:5px 12px 5px 6px;border-radius:999px;font-weight:600;font-size:15px;min-height:40px}
+.series a b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--line);color:var(--ink);font-size:14px}
+.series a.on{border-color:var(--accent)}.series a.on b{background:var(--accent);color:#fff}
+.series a.home{padding:5px 14px}
+.series a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.nq .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+@media(min-width:800px){.nq .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}}
+.nq .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nq .thumb{color:#11313a;background:#fff}
+button.nqo{padding:0;background:none;border-radius:16px;min-height:0;border:4px solid transparent;text-align:left}
+button.nqo:hover{background:none;border-color:#ffc928}
+button.nqo.right{border-color:#2563eb}button.nqo.wrong{border-color:#d64045;opacity:.6}
+.nextp{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:14px;margin-top:8px}
+@media (max-width:700px){.series a span{display:none}.series a{padding:5px 6px}.series a.home{padding:5px 12px}}
+.series{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;align-items:center}
+.series a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);background:var(--panel);border:2px solid var(--line);padding:5px 12px 5px 6px;border-radius:999px;font-weight:600;font-size:15px;min-height:40px}
+.series a b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--line);color:var(--ink);font-size:14px}
+.series a.on{border-color:var(--accent)}.series a.on b{background:var(--accent);color:#fff}
+.series a.home{padding:5px 14px}
+.series a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.nq .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+@media(min-width:800px){.nq .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}}
+.nq .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nq .thumb{color:#11313a;background:#fff}
+button.nqo{padding:0;background:none;border-radius:16px;min-height:0;border:4px solid transparent;text-align:left}
+button.nqo:hover{background:none;border-color:#ffc928}
+button.nqo.right{border-color:#2563eb}button.nqo.wrong{border-color:#d64045;opacity:.6}
+.nextp{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:14px;margin-top:8px}
+@media (max-width:700px){.series a span{display:none}.series a{padding:5px 6px}.series a.home{padding:5px 12px}}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin-top:20px}
+.cards.big{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.card{display:flex;flex-direction:column;background:var(--panel);border-radius:22px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 10px 30px rgba(10,40,45,.12);border:3px solid transparent;transition:transform .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.card img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.ct{padding:14px 18px 18px}.ct h2{font-size:26px;margin:4px 0 4px}.ct p{margin:0;color:var(--soft)}
+.no{display:inline-block;background:var(--accent);color:#fff;font-weight:800;font-size:14px;padding:2px 10px;border-radius:8px}
+.no.alt{background:#2563eb}
+.done{display:inline-block;margin-top:10px;color:#fff;background:var(--ok);font-weight:700;font-size:14px;padding:2px 10px;border-radius:8px}
+.done[hidden]{display:none}
+.plan h2{margin-top:34px}.plan ol>li{margin:8px 0}
+.stage{background:var(--panel);border-radius:20px;padding:6px 22px 14px;margin:18px 0}
+.stage h2{margin-top:14px}.stage h2 b{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;margin-right:10px;font-size:22px;vertical-align:3px}
+table{border-collapse:collapse;width:100%;background:#fff;color:#11313a}
+th,td{border:1.5px solid #c9e2de;padding:6px 8px;text-align:left}
+.log td{height:30px}.log th{font-size:14px}
+.ladder td:first-child{font-weight:800;color:var(--accent);width:3em;text-align:center}
+.keybox{background:var(--bg);border-radius:14px;padding:10px 16px}
+.printbtn{background:var(--accent);color:#fff}
+@media print{.series,.printbtn,#inst,#instTip{display:none!important}body{background:#fff;color:#000;font-size:13px}.band{padding:8px 0}.stage{break-inside:avoid;border:1px solid #ccc}.logpage{break-before:page}}
+</style>
+</head>
+<body>
+<header class="band plan"><div class="wrap">
+<nav class="series" aria-label="Lessons in the series"><a class="home" href="./">All series</a><a class="home" href="own.html">Going on my own</a><a href="buzzer.html"><b>1</b><span>Toilet buzzer</span></a><a href="dry.html"><b>2</b><span>Staying dry</span></a><a class="home on" href="own-plan.html">Parent plan</a><a class="home" href="own-chart.html">Star chart</a></nav>
+<div hidden><button id="inst" hidden style="background:var(--accent);color:#fff;margin:0 0 12px">Install app</button>
+<div id="instTip" hidden style="background:var(--panel);border-radius:14px;padding:10px 14px;margin:0 0 12px;font-weight:600"></div></div>
+<h1>Going on my own: the parent plan</h1>
+<p>A plan for when the main problem is not getting to the toilet on time, so accidents keep happening. It works best when everyone who looks after him (home, school, carers) uses the same times, the same words and the same rewards. Print it and share it.</p>
+<button class="printbtn" onclick="print()">Print this plan</button>
+
+<div class="stage"><h2><b>1</b>Week 1: watch and write it down</h2>
+ <p>Don't change anything yet. For one week, check about every 30 minutes and write a letter in the log below:</p>
+ <p class="keybox"><b>D</b> dry &nbsp; <b>W</b> wet &nbsp; <b>S</b> soiled (poop) &nbsp; <b>T</b> used the toilet &nbsp; <b>M</b> meal or big drink</p>
+ <p>After a week you will see his pattern: how long he stays dry, and the times accidents happen (often 30 to 60 minutes after meals and drinks).</p></div>
+
+<div class="stage"><h2><b>2</b>Set his toilet times</h2><ul>
+ <li>Pick a gap a little shorter than his usual dry time. For most learners that is every 60 to 90 minutes.</li>
+ <li>Add the fixed times: when he wakes up, 20 to 30 minutes after each meal, before going out, and before bed.</li>
+ <li>Each sit is short: about 3 minutes. If nothing comes, that's fine, he tried. Never keep him sitting as a punishment.</li>
+</ul></div>
+
+<div class="stage"><h2><b>3</b>The toilet buzzer, and fading your help</h2>
+ <p>Set a vibrating watch or a phone in his pocket to buzz at each toilet time. Watch <a href="buzzer.html">Jay's toilet buzzer</a> together first. When it buzzes, say only "Buzz means toilet". Then step back one level at a time:</p>
+ <table class="ladder"><tbody>
+  <tr><td>1</td><td>Walk with him to the toilet, your hand on his shoulder.</td></tr>
+  <tr><td>2</td><td>Walk a few steps behind him.</td></tr>
+  <tr><td>3</td><td>Stay where you are. Point and say "Buzz means toilet".</td></tr>
+  <tr><td>4</td><td>Just point, or show the toilet card. No words.</td></tr>
+  <tr><td>5</td><td>Nothing. The buzzer is his only reminder.</td></tr>
+ </tbody></table>
+ <p>Move to the next level after 3 days that go well. If accidents come back, go back one level for a few days. That is normal, not failure.</p></div>
+
+<div class="stage"><h2><b>4</b>Rewards that work</h2><ul>
+ <li><b>Fast.</b> Praise within a few seconds of success, naming it: "You went on your own! Pro move!"</li>
+ <li><b>A star for each success</b> on the <a href="own-chart.html">star chart</a>. A <b>gold star</b> when he went without any reminder from a person.</li>
+ <li><b>A star for dry pants</b> at dry checks, too.</li>
+ <li><b>A prize he chooses</b> after a set number of stars (start with 5 to 10). Ideas: extra game time, a favourite snack, a trip, choosing dinner.</li>
+ <li>Never take stars away. Rewards are only for success. Accidents just don't earn one.</li>
+</ul></div>
+
+<div class="stage"><h2><b>5</b>When accidents happen</h2><ul>
+ <li>Stay calm and use few words: "You had an accident. Let's get changed."</li>
+ <li>He helps as much as he can: takes off wet clothes, puts them in the wash, puts on dry ones. Neutral, not as a punishment.</li>
+ <li>No scolding, and no extra fuss or attention either. Praise him for telling you.</li>
+ <li>Write it in the log. If accidents keep happening at the same time, add a buzzer time 15 minutes before.</li>
+ <li>Watch <a href="dry.html">Jay stays dry</a> together for what to do.</li>
+</ul></div>
+
+<div class="stage"><h2><b>6</b>Stretch the gaps</h2><ul>
+ <li>After 3 dry days in a row, add 15 minutes between buzzer times.</li>
+ <li>Every time he goes because of his own body signal, without the buzzer, make it a big celebration. That is the real goal.</li>
+ <li>Over weeks, the buzzer becomes a backup, then can stop.</li>
+</ul></div>
+
+<div class="stage"><h2>Talk to his doctor if</h2><ul>
+ <li>Poops are hard, painful, or less than every 2 to 3 days (constipation is a very common hidden cause of accidents).</li>
+ <li>Peeing hurts, is very frequent, smells strong, or there is blood.</li>
+ <li>He was doing well and suddenly has many accidents.</li>
+</ul><p><small>Night-time dryness develops separately and usually later. This plan is for daytime.</small></p></div>
+
+<div class="logpage"><h2>Week 1 log</h2><p>D dry, W wet, S soiled, T used the toilet, M meal or big drink.</p><table class="log"><thead><tr><th>Time</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th></tr></thead><tbody><tr><th>7:00</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>8:00</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>9:00</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>10:00</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>11:00</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>12:00</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>13:00</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>14:00</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>15:00</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>16:00</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>17:00</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>18:00</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>19:00</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>20:00</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>21:00</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+</div></header>
+<script>try{const d=JSON.parse(localStorage.getItem('jay-done')||'{}');document.querySelectorAll('.card[data-id]').forEach(c=>{if(d[c.dataset.id])c.querySelector('.done').hidden=false})}catch(e){}</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+<script>
+(function(){const b=document.getElementById('inst'),tip=document.getElementById('instTip');let ev=null;
+const standalone=matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone;
+if(standalone)return;
+const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua),wx=/MicroMessenger/i.test(ua);
+if(wx){tip.hidden=false;tip.textContent='To install: tap ··· at the top right, choose "Open in browser", then tap Install app.';return}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});
+window.addEventListener('appinstalled',()=>{b.hidden=true;tip.hidden=false;tip.textContent='Installed! Open "Jay" from your home screen.'});
+b.onclick=async()=>{if(ev){ev.prompt();await ev.userChoice.catch(()=>{});ev=null;b.hidden=true}else{tip.hidden=false;tip.textContent=ios?'Tap the Share button (square with an arrow), then "Add to Home Screen".':'Open the browser menu (⋮) and choose "Install app" or "Add to Home screen".'}};
+if(ios){b.hidden=false}
+setTimeout(()=>{if(!ev&&!ios&&/Android/.test(ua))b.hidden=false},4000);
+})();
+</script>
+</body>
+</html>

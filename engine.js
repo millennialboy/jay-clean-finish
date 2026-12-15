@@ -274,6 +274,33 @@ function sinkBG(){return closeBG('#e3f2fb','#cde4f2')+`<rect x="460" y="40" widt
  <ellipse cx="800" cy="560" rx="300" ry="40" fill="#e1e8ec"/><path d="M500 560 Q510 760 800 770 Q1090 760 1100 560Z" fill="#fff"/><path d="M500 560 Q510 760 800 770 Q620 740 560 560Z" fill="rgba(60,90,110,.08)"/>
  <path d="M800 470 L800 400 Q800 360 840 360 L880 360" stroke="url(#gChrome)" stroke-width="34" fill="none" stroke-linecap="round"/><rect x="770" y="460" width="60" height="70" rx="12" fill="url(#gChrome)"/>`}
 
+
+/* ---------- more places (shared with the newer lessons) ---------- */
+function lounge(){
+ let boards='';for(let y=740;y<900;y+=40)boards+=`<line x1="0" y1="${y}" x2="1600" y2="${y}"/>`;
+ return `<defs><linearGradient id="gLW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4e6"/><stop offset="1" stop-color="#f6dfc4"/></linearGradient></defs>
+ <rect width="1600" height="900" fill="url(#gLW)"/>
+ <g opacity=".5" fill="#f2d3b0">${Array.from({length:9},(_,k)=>`<rect x="${k*190-20}" y="0" width="70" height="720"/>`).join('')}</g>
+ <rect y="720" width="1600" height="180" fill="#d7ae84"/><g stroke="rgba(110,60,20,.14)" stroke-width="3">${boards}</g><rect y="712" width="1600" height="14" fill="#fff"/><rect y="724" width="1600" height="6" fill="rgba(80,40,10,.12)"/>
+ <g transform="translate(60 90)"><rect width="230" height="260" rx="12" fill="#fff"/><rect x="14" y="14" width="202" height="232" rx="6" fill="url(#gGlass)"/><path d="M115 14V246M14 130H216" stroke="#fff" stroke-width="9"/><path d="M-20 -10 Q20 140 -10 300 L-34 300 L-34 -10Z" fill="#ff8a65"/><path d="M250 -10 Q210 140 240 300 L264 300 L264 -10Z" fill="#ff8a65"/><rect x="-40" y="-18" width="310" height="12" rx="6" fill="#b5835a"/></g>
+ <ellipse cx="640" cy="800" rx="420" ry="40" fill="#c94f4f" opacity=".25"/>
+ <g><rect x="300" y="380" width="470" height="210" rx="40" fill="#5b8def"/><rect x="300" y="380" width="470" height="50" rx="25" fill="rgba(255,255,255,.12)"/>
+ <rect x="270" y="470" width="80" height="230" rx="34" fill="#4f7fe0"/><rect x="300" y="560" width="470" height="140" rx="26" fill="#4a78d8"/><rect x="330" y="548" width="430" height="44" rx="20" fill="#6c9bf5"/>
+ <rect x="318" y="690" width="22" height="30" rx="6" fill="#7a5233"/><rect x="730" y="690" width="22" height="30" rx="6" fill="#7a5233"/></g>
+ <g transform="translate(990 600)"><ellipse cx="0" cy="0" rx="90" ry="16" fill="#c08a5a"/><rect x="-10" y="0" width="20" height="112" fill="#a8744a"/><ellipse cx="0" cy="114" rx="50" ry="9" fill="#a8744a"/></g>
+ <rect x="1120" y="560" width="420" height="160" rx="16" fill="#b5835a"/><rect x="1140" y="590" width="180" height="100" rx="10" fill="#a8744a"/><rect x="1340" y="590" width="180" height="100" rx="10" fill="#a8744a"/>
+ <rect x="1300" y="520" width="60" height="44" fill="#2b2f38"/>`;
+}
+function toiletIcon(s=1,fill='#2563eb'){return `<g transform="scale(${s})"><rect x="-40" y="-70" width="34" height="56" rx="8" fill="${fill}"/><path d="M-22 -16 H44 C44 18 22 34 2 36 L6 60 H-20 L-16 32 C-26 20 -22 0 -22 -16Z" fill="${fill}"/></g>`}
+function hallBG(){
+ let boards='';for(let x=-100;x<1700;x+=120)boards+=`<line x1="${x}" y1="740" x2="${x-60}" y2="900"/>`;
+ return `<rect width="1600" height="900" fill="#e8f1fb"/><rect y="720" width="1600" height="180" fill="#c9a37b"/><g stroke="rgba(110,60,20,.12)" stroke-width="3">${boards}</g><rect y="712" width="1600" height="14" fill="#fff"/>
+ ${[150,420,690,960].map(x=>`<rect x="${x}" y="120" width="160" height="110" rx="10" fill="#fff" opacity=".8"/><rect x="${x+12}" y="132" width="136" height="86" rx="6" fill="#bde3f5"/>`).join('')}
+ <g><rect x="260" y="300" width="200" height="420" rx="8" fill="#b98a5e"/><circle cx="430" cy="520" r="11" fill="#e8d26a"/></g>
+ <g><rect x="1240" y="290" width="230" height="430" rx="10" fill="#fff"/><rect x="1252" y="302" width="206" height="418" rx="6" fill="#8fc7e8"/><circle cx="1428" cy="520" r="12" fill="#e8d26a"/>
+ <rect x="1280" y="340" width="150" height="150" rx="22" fill="#fff"/><g transform="translate(1356 440) scale(.95)">${toiletIcon(1,'#2563eb')}</g></g>`;
+}
+
 /* confetti burst helper: returns draw(t) */
 function confetti(root,n=70){
  const conf=addG(root,Array.from({length:n},(_,k)=>`<rect x="-7" y="-12" width="14" height="24" rx="3" fill="${['#ff7a45','#ffc928','#2563eb','#3fae7c','#ff8fa0'][k%5]}"/>`).join(''));const CF=[...conf.children];
@@ -363,7 +390,7 @@ function caption(t){$('cap').textContent=t}
 
 /* ---------- player ---------- */
 const L=window.LESSON;
-const K={NS,$,dur,capOf,clamp,E,RM,PORC,bathBG,closeBG,toiletSVG,lidSVG,padSVG,handUp,handG,tx,setT,op,blinkAt,addG,chip,check,cross,jay,rollie,sudsy,room,sinkBG,confetti,introScene,recapScene,STAND,SEAT,sfx,sfxLive,get sceneT(){return sceneT}};
+const K={NS,$,dur,capOf,clamp,E,RM,PORC,bathBG,closeBG,toiletSVG,lidSVG,padSVG,handUp,handG,tx,setT,op,blinkAt,addG,chip,check,cross,jay,rollie,sudsy,room,sinkBG,confetti,lounge,hallBG,toiletIcon,introScene,recapScene,STAND,SEAT,sfx,sfxLive,get sceneT(){return sceneT}};
 const scenes=L.scenes(K);
 const NSTEP=scenes.length-2;
 const svgRoot=$('root');let cur=0,inst=null,gT=0,lastF=0,started=false,earned=false;

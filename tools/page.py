@@ -20,18 +20,29 @@ button.nqo.right{border-color:#2563eb}button.nqo.wrong{border-color:#d64045;opac
 .nextp{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:14px;margin-top:8px}
 @media (max-width:700px){.series a span{display:none}.series a{padding:5px 6px}.series a.home{padding:5px 12px}}
 '''
+OWN=[('buzzer','Toilet buzzer','Going when the buzzer says, all by himself'),('dry','Staying dry','Dry checks, going early, going out, accidents')]
+SERIES={'routine':dict(hub='routine.html',name="Jay's toilet routine",parts=PARTS,extras=[]),
+        'own':dict(hub='own.html',name='Going on my own',parts=OWN,extras=[('own-plan.html','Parent plan'),('own-chart.html','Star chart')])}
+def group(cur):
+    for k,v in SERIES.items():
+        if cur in [p[0] for p in v['parts']] or cur in [e[0] for e in v['extras']]: return v
 def series(cur):
-    out=['<nav class="series" aria-label="Lessons in the series"><a class="home" href="./">All parts</a>']
-    for i,(pid,t,_) in enumerate(PARTS,1):
+    g=group(cur)
+    out=[f'<nav class="series" aria-label="Lessons in the series"><a class="home" href="./">All series</a><a class="home" href="{g["hub"]}">{html.escape(g["name"])}</a>']
+    for i,(pid,t,_) in enumerate(g['parts'],1):
         out.append(f'<a href="{pid}.html"{" class=\"on\" aria-current=\"page\"" if pid==cur else ""}><b>{i}</b><span>{t}</span></a>')
+    for href,t in g['extras']:
+        out.append(f'<a class="home{" on" if href==cur else ""}" href="{href}">{t}</a>')
     return ''.join(out)+'</nav>'
 def nextlink(cur):
-    i=[p[0] for p in PARTS].index(cur)
-    if i+1<len(PARTS):
-        pid,t,d=PARTS[i+1];return f'<a class="nextp" href="{pid}.html">Next: Part {i+2}, {t} →</a>'
-    return '<a class="nextp" href="./">Back to all parts →</a>'
+    g=group(cur);P=g['parts'];i=[p[0] for p in P].index(cur)
+    if i+1<len(P):
+        pid,t,d=P[i+1];return f'<a class="nextp" href="{pid}.html">Next: Part {i+2}, {t} →</a>'
+    if g['extras']:
+        href,t=g['extras'][0];return f'<a class="nextp" href="{href}">Next: {t} →</a>'
+    return f'<a class="nextp" href="{g["hub"]}">Back to all parts →</a>'
 def page(pid,title,blurb,guide,chartnote):
-    n=[p[0] for p in PARTS].index(pid)+1
+    g=group(pid);n=[p[0] for p in g['parts']].index(pid)+1;N=len(g['parts'])
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -56,7 +67,7 @@ def page(pid,title,blurb,guide,chartnote):
 <header class="band"><div class="wrap">
 {series(pid)}
 <h1>{html.escape(title)}</h1>
-<p>Part {n} of 5. {blurb}</p>
+<p>{html.escape(g['name'])}, part {n} of {N}. {blurb}</p>
 
 <div class="tv">
  <div class="stage" id="stage">
@@ -204,6 +215,46 @@ GUIDES={
     <li>He dries on a towel. Swap in a paper towel or hand dryer if that's what you use.</li>
    </ul></div></div></div>'''),
 }
+
+GUIDES['buzzer']=dict(title="Jay's toilet buzzer",blurb="A short cartoon about going to the toilet on his own when his watch or phone buzzes, and when his body alarm rings, then adding a star to his chart.",
+ chartnote="Print this and put it next to his star chart.",
+ guide=f'''<div class="cols"><div>
+   <h3>How to use it</h3><ul>{COMMON_USE}</ul>
+   <h3>Setting up the buzzer</h3><ul>
+    <li>A vibrating watch or a phone in his pocket works well. Use a repeating timer, about every 60 to 90 minutes, plus 20 to 30 minutes after meals. Pick a picture of a toilet as the alarm label if the device shows one.</li>
+    <li>Teach it together first: when it buzzes, you both say "Buzz means toilet" and walk with him. Then walk a few steps behind. Then stay where you are and only point. Then do nothing.</li>
+    <li>Praise him the moment he heads off on his own, before he even gets there.</li>
+   </ul></div><div>
+   <h3>Why it works</h3><ul>
+    <li>An adult reminder keeps him waiting for the adult. A buzzer he carries puts the cue on him, so going becomes his own habit.</li>
+    <li>Going when the buzzer says, even with no urge, catches the bladder before it is full, so success comes more often.</li>
+    <li>When he starts going because of his body alarm, without the buzzer, that is the big win: give a gold star.</li>
+   </ul>
+   <p><a href="own-plan.html">Read the full parent plan</a> and <a href="own-chart.html">print the star chart</a>.</p>
+   <div class="guess"><h3><span class="tag">Guess</span>What this part assumes</h3><ul>
+    <li>He can wear a watch or carry a phone. A timer on a speaker in the room is a fallback.</li>
+    <li>Stars and a prize motivate him. Swap in whatever he loves.</li>
+   </ul></div></div></div>''')
+GUIDES['dry']=dict(title="Jay stays dry",blurb="A short cartoon about dry-pants checks, going while the feeling is still small, using the toilet before going out, and calmly fixing an accident.",
+ chartnote="Keep this with his star chart.",
+ guide=f'''<div class="cols"><div>
+   <h3>How to use it</h3><ul>{COMMON_USE}</ul>
+   <h3>Dry checks</h3><ul>
+    <li>At first, check every 30 minutes or so: "Are your pants dry?" Let him feel and answer. Praise and a star for dry.</li>
+    <li>Over time, he checks himself each time he goes to the toilet.</li>
+   </ul></div><div>
+   <h3>Out and about</h3><ul>
+    <li>Always a toilet stop before leaving the house, and on arrival somewhere new.</li>
+    <li>Point out toilet signs in shops and stations. Practice asking "Where is the toilet?" at home first.</li>
+    <li>Carry a spare set of clothes in a bag, matter-of-factly.</li>
+   </ul>
+   <h3>Accidents</h3><ul>
+    <li>Calm and brief. He tells you, helps clean up and changes. No scolding, and no extra fuss or attention either.</li>
+    <li>Log it. A pattern of accidents at the same time of day tells you to add a buzzer time just before.</li>
+   </ul>
+   <div class="guess"><h3><span class="tag">Guess</span>What this part assumes</h3><ul>
+    <li>Ten stars for a prize suits him. Start lower (five) if he needs quicker wins.</li>
+   </ul></div></div></div>''')
 if __name__=='__main__':
     for pid,g in GUIDES.items():
         open(f'{pid}.html','w').write(page(pid,g['title'],g['blurb'],g['guide'],g['chartnote']))

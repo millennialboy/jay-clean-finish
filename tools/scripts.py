@@ -175,3 +175,45 @@ L['wiping']={
  "s3d": "That's okay! Pull one more square, and tear it off.",
  "s3e": "Now count them. One, two, three. Three squares total. Perfect!"
 }
+
+# Series 2: Going on my own
+L['buzzer']=dict(
+ t1="Hey, it's Rollie! Today, Jay learns a big one: going to the toilet all by himself.",
+ t2="No one has to remind him. Jay has a secret helper. His toilet buzzer!",
+ t3="Let's see how it works!",
+ o1a="Jay is drawing a picture. Then: buzz, buzz! His watch buzzes.",
+ o1b="The toilet picture means: toilet time. Every time it buzzes, Jay goes. Even if he doesn't feel like he needs to.",
+ o2a="Step two. Put the pencil down. The drawing will wait for you.",
+ o2b="No asking. No waiting for a grown-up. Jay just goes.",
+ o3a="Step three. Walk to the bathroom, all by yourself.",
+ o3b="Light on. Door shut. Lid up. You know this part!",
+ o4a="Step four. Pants down, sit down, and try.",
+ o4b="Something came out? Great! Nothing came? That's okay too. You tried.",
+ o4c="Then finish like a pro. Wipe, flush, and wash your hands.",
+ o5a="Step five. Go to your star chart, and add a star.",
+ o5b="You went on your own? That's a gold star! Collect enough stars, and you get your prize.",
+ o6a="And here's the best part. You don't need the buzzer every time.",
+ o6b="If your body alarm rings, that's toilet time too. Go right away, on your own.",
+ e1="Awesome, Jay! Let's say it together.",
+ r1="Buzz means go.", r2="Stop and go.", r3="Go by yourself.", r4="Sit and try.", r5="Get a star.", r6="Body alarm? Go too.",
+ e2="On your own, every time. That's a real pro move!",
+)
+L['dry']=dict(
+ t1="Rollie here! Jay is going to the toilet on his own. Now, let's keep those pants dry, all day long.",
+ t2="Today: dry checks, going out, and what to do if there's an accident.",
+ t3="Let's roll!",
+ y1a="Step one. When you go, check your pants. Are they dry?",
+ y1b="Dry pants? Yes! That's another star.",
+ y2a="Step two. Don't wait until you're bursting. Go early, when the feeling is small.",
+ y2b="A small feeling is easy. A big feeling is a rush. Go when it's small!",
+ y3a="Step three. Before you go out, use the toilet first.",
+ y3b="Out and about? Look for the toilet sign. Or ask: where is the toilet?",
+ y4a="Step four. Sometimes, accidents still happen. That's okay.",
+ y4b="Tell a grown-up. Then clean up, and change into dry clothes.",
+ y4c="No hiding, and no worrying. Next time, go a little earlier.",
+ y5a="Step five. Every star counts. Look how many Jay has!",
+ y5b="Ten stars! Now Jay gets to pick his prize.",
+ e1="Dry and proud, Jay! Let's review.",
+ r1="Check: dry?", r2="Go early.", r3="Toilet before going out.", r4="Accident? Tell and change.", r5="Stars add up.",
+ e2="You're doing it on your own. I'm so proud, I could unroll!",
+)

@@ -80,7 +80,7 @@ K.introScene({title:'Jay Lets It Go',sub:'Part 3: pee and poop in the toilet',li
 
 {key:'Accident? Tell someone',build(root,b){
  root.innerHTML=closeBG('#fff1e2','#f8dfc6');
- const J=jay(root,{...STAND,x:430,y:420,s:1,mouth:'oops',brow:1,look:.4,lookY:.6});
+ const J=jay(root,{...STAND,x:430,y:470,s:.95,mouth:'oops',brow:1,look:.4,lookY:.6});
  const bub=addG(root,`<path d="M800 110 H1460 Q1500 110 1500 150 V290 Q1500 330 1460 330 H900 L820 390 L840 330 H800 Q760 330 760 290 V150 Q760 110 800 110Z" fill="#fff" stroke="#11313a" stroke-width="6"/>${tx(1130,240,56,'"I had an accident."')}`);const BU={s:0};
  const items=[['Clean up',`<rect x="-50" y="-34" width="100" height="68" rx="16" fill="#7fd0ff"/><path d="M-30 -10 H30 M-30 10 H20" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`],['Change clothes',`<path d="M-50 -40 L-20 -50 Q0 -36 20 -50 L50 -40 L60 -6 L36 0 L36 46 H-36 L-36 0 L-60 -6Z" fill="var(--top)"/>`],['No big deal',`<path d="M0 40 C-60 0 -56 -46 -24 -46 C-10 -46 0 -36 0 -26 C0 -36 10 -46 24 -46 C56 -46 60 0 0 40Z" fill="#ff7a8a"/>`]];
  const IG=addG(root,items.map(([n,ic])=>`<g><rect x="-115" y="-110" width="230" height="230" rx="30" fill="#fff"/><g transform="translate(0 -20)">${ic}</g>${tx(0,90,n.length>11?24:28,n,'#11313a',800)}</g>`).join(''));const IC=[...IG.children];const is=items.map(()=>({s:0}));
