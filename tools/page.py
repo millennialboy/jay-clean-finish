@@ -1,0 +1,210 @@
+# Builds the lesson pages (alarm/sit/go/fresh.html) from one template. Run from repo root.
+import re,html
+src=open('wiping.html').read()
+css=re.search(r'<style>\n(:root.*?)</style>',src,re.S).group(1)
+defs=re.search(r'(<svg width="0" height="0".*?</svg>)',src,re.S).group(1)
+PARTS=[('alarm','Body alarm','Knowing when to go, and getting there'),('sit','Toilet sit','Pants down and the pro sitting position'),('go','Let it go','Peeing and pooping in the toilet'),('wiping','Clean finish','Wiping, step by step'),('fresh','Fresh finish','Flush, get dressed, wash hands')]
+EXTRA_CSS='''.series{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;align-items:center}
+.series a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);background:var(--panel);border:2px solid var(--line);padding:5px 12px 5px 6px;border-radius:999px;font-weight:600;font-size:15px;min-height:40px}
+.series a b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--line);color:var(--ink);font-size:14px}
+.series a.on{border-color:var(--accent)}.series a.on b{background:var(--accent);color:#fff}
+.series a.home{padding:5px 14px}
+.series a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.nq .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+@media(min-width:800px){.nq .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}}
+.nq .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nq .thumb{color:#11313a;background:#fff}
+button.nqo{padding:0;background:none;border-radius:16px;min-height:0;border:4px solid transparent;text-align:left}
+button.nqo:hover{background:none;border-color:#ffc928}
+button.nqo.right{border-color:#2563eb}button.nqo.wrong{border-color:#d64045;opacity:.6}
+.nextp{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:14px;margin-top:8px}
+@media (max-width:700px){.series a span{display:none}.series a{padding:5px 6px}.series a.home{padding:5px 12px}}
+'''
+def series(cur):
+    out=['<nav class="series" aria-label="Lessons in the series"><a class="home" href="./">All parts</a>']
+    for i,(pid,t,_) in enumerate(PARTS,1):
+        out.append(f'<a href="{pid}.html"{" class=\"on\" aria-current=\"page\"" if pid==cur else ""}><b>{i}</b><span>{t}</span></a>')
+    return ''.join(out)+'</nav>'
+def nextlink(cur):
+    i=[p[0] for p in PARTS].index(cur)
+    if i+1<len(PARTS):
+        pid,t,d=PARTS[i+1];return f'<a class="nextp" href="{pid}.html">Next: Part {i+2}, {t} →</a>'
+    return '<a class="nextp" href="./">Back to all parts →</a>'
+def page(pid,title,blurb,guide,chartnote):
+    n=[p[0] for p in PARTS].index(pid)+1
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{html.escape(title)}</title>
+<style>@font-face{{font-family:Lexend;font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/lexend.woff2) format('woff2')}}</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f2a30">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Jay">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+{css}{EXTRA_CSS}</style>
+</head>
+<body>
+{defs}
+
+<header class="band"><div class="wrap">
+{series(pid)}
+<h1>{html.escape(title)}</h1>
+<p>Part {n} of 5. {blurb}</p>
+
+<div class="tv">
+ <div class="stage" id="stage">
+  <svg id="scr" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Cartoon scene"><g id="root"></g></svg>
+  <div class="pill hide" id="pill"></div>
+  <div class="cnt" id="cnt">Intro</div>
+  <div class="cap" id="cap"></div>
+  <button class="start" id="start" aria-label="Watch the cartoon with sound"><div><span><svg viewBox="0 0 20 20"><path d="M5 3l12 7-12 7z" fill="#fff"/></svg><b id="startTxt">Watch</b></span><small>Sound on for the voice and music</small></div></button>
+ </div>
+ <div class="ctl">
+  <button id="back" aria-label="Previous step">Back</button>
+  <button id="play" class="main">Play</button>
+  <button id="next" aria-label="Next step">Next</button>
+  <button id="again">Replay step</button>
+  <button id="mus" aria-pressed="true">Music on</button>
+  <button id="fsb" aria-label="Full screen"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5"/></svg> <span id="fsTxt">Full screen</span></button>
+  <span class="sp"></span>
+  <div class="stars" title="Stars earned"><svg viewBox="0 0 40 40"><path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="var(--star)"/></svg><span id="starN">0</span></div>
+ </div>
+ <nav class="steps" id="steps" aria-label="Jump to a step"></nav>
+</div>
+{nextlink(pid)}
+<details class="set">
+ <summary>Make Jay look more like him</summary>
+ <div class="row"><span>Skin</span><div id="skinSw" class="row" style="margin:0"></div></div>
+ <div class="row"><span>Hoodie</span><div id="topSw" class="row" style="margin:0"></div></div>
+</details>
+</div></header>
+
+<section class="band quiz nq"><div class="wrap">
+ <h2>What comes next?</h2>
+ <p>Here is one step. Tap the picture that comes right after it.</p>
+ <div class="grid">
+  <div id="nqNow"></div>
+  <div><div class="opts" id="nqOpts"></div><div class="fb" id="nqFb" aria-live="polite"></div></div>
+ </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2>The whole part on one page</h2>
+ <p>{chartnote}</p>
+ <div class="chart" id="chart"></div>
+</div></section>
+
+<section class="band guide"><div class="wrap">
+ <h2>For parents and teachers</h2>
+{guide}
+</div></section>
+
+<script src="music.js"></script>
+<script src="{pid}-audio.js"></script>
+<script src="{pid}.js"></script>
+<script src="engine.js"></script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{{}})</script>
+</body>
+</html>
+'''
+COMMON_USE='''<li>Watch it together at a calm time, once a day. Repeats are how it sinks in.</li>
+    <li>Right before a real toilet visit, replay the step he finds hardest, then do it for real straight away.</li>
+    <li>Use Rollie's short words every time. The same words, every time, help most.</li>
+    <li>Help as much as he needs at first, then help less: hand over hand, a tap on the elbow, pointing at the picture, then nothing.</li>
+    <li>Praise the exact step right away, and give the reward he likes best at the end of the routine.</li>'''
+GUIDES={
+'alarm':dict(title="Jay's body alarm",blurb="A short cartoon about noticing the need to go, stopping what you're doing, and getting to the toilet in time. Turn the sound on and press Watch.",
+ chartnote="Print this and keep it where he plays or by the bathroom door.",
+ guide=f'''<div class="cols"><div>
+   <h3>How to use it</h3><ul>{COMMON_USE}</ul>
+   <h3>Building the habit</h3><ul>
+    <li><b>Toilet times matter most at first.</b> Many learners don't feel the signal clearly yet. Sitting at set times (on waking, about 20 to 30 minutes after meals, before going out, before bed) gives his body the chance to go in the right place, and success is what builds the habit.</li>
+    <li>Keep a simple record for a week: the times he was wet, soiled or went in the toilet. Patterns show you the best toilet times.</li>
+    <li>When you see his signs (wiggling, going quiet, hiding, holding himself), say the cue calmly: "Body alarm. Toilet time." Then go together.</li>
+    <li>Make a toilet card with a picture of a toilet, so he can show it if words are hard. Keep it on a keyring or in his pocket.</li>
+    <li>Put a toilet picture on the bathroom door, like the one in the cartoon.</li>
+   </ul></div><div>
+   <h3>Good to know</h3><ul>
+    <li>Pausing a game or video is often the hardest part. Practice "pause and go" with a timer when he doesn't need to go, and praise it.</li>
+    <li>If he often can't feel when he needs to go, has pain, or is often constipated, talk to his doctor or continence nurse. Constipation can blunt the body signal.</li>
+    <li>Drinking enough water through the day helps the body send clear signals.</li>
+   </ul>
+   <div class="guess"><h3><span class="tag">Guess</span>What this part assumes</h3><ul>
+    <li>He can walk to the bathroom on his own and work the light switch and door.</li>
+    <li>"Toilet card" fits how he communicates. Swap in a sign or word he already uses.</li>
+    <li>The lid is usually closed in your bathroom. If not, step six is just a quick check.</li>
+   </ul></div></div></div>'''),
+'sit':dict(title="Jay's toilet sit",blurb="A short cartoon about getting into the right position: turn around, pants down to the knees, sit back, feet on the stool, point down and relax.",
+ chartnote="Keep this by the toilet. He can point to each step as he does it.",
+ guide=f'''<div class="cols"><div>
+   <h3>How to use it</h3><ul>{COMMON_USE}</ul>
+   <h3>Practice without pressure</h3><ul>
+    <li>Do a dry run fully dressed: turn around, back up until the legs touch, sit back, feet on the stool.</li>
+    <li>Mark the stool with two footprints so he knows where his feet go.</li>
+    <li>Practice "thumbs in the waistband" pushing down to the knees in his bedroom, with elastic-waist pants at first.</li>
+   </ul></div><div>
+   <h3>Why sitting, and why point down</h3><ul>
+    <li>Many families teach boys to pee sitting down while they are learning. It is one routine for both pee and poop, and nothing is missed if poop comes too.</li>
+    <li>Pushing the penis down into the bowl stops pee going over the seat or into his clothes. Show him with your own words. Use the body words your family uses.</li>
+    <li>Feet supported and knees above hips makes pooping easier. This is why the step stool stays.</li>
+    <li>Leaning forward with hands on knees, and a slow breath, helps the muscles relax.</li>
+   </ul>
+   <div class="guess"><h3><span class="tag">Guess</span>What this part assumes</h3><ul>
+    <li>He pees sitting down while learning.</li>
+    <li>"Pants to the knees" suits him. If he finds it easier to step out of one leg, adapt the step.</li>
+    <li>The cartoon names the penis plainly and draws nothing explicit.</li>
+   </ul></div></div></div>'''),
+'go':dict(title="Jay lets it go",blurb="A short cartoon about peeing and pooping in the toilet: relax, let the pee flow, lean and breathe, push gently, and give it time.",
+ chartnote="Keep this by the toilet, next to the sitting chart.",
+ guide=f'''<div class="cols"><div>
+   <h3>How to use it</h3><ul>{COMMON_USE}</ul>
+   <h3>Helping it happen</h3><ul>
+    <li>Sit for about 3 minutes. Longer sits can feel like a punishment. A sand timer or a short song helps him know how long.</li>
+    <li>Run a tap quietly, or give him a cup of warm water to pour over his hand, if pee is slow to start.</li>
+    <li>"Blow up a balloon" is a gentle push. Practice blowing bubbles or a party blower at other times.</li>
+    <li>A favourite small book or fidget toy for the toilet only can make sitting pleasant. Avoid screens: they make it hard to notice the body.</li>
+    <li>Big praise for anything in the toilet, even a little. Praise sitting calmly too.</li>
+   </ul></div><div>
+   <h3>Accidents</h3><ul>
+    <li>Stay calm and neutral. Say what to do, not what went wrong: "Let's clean up and change."</li>
+    <li>Have him help with the cleanup as much as he can, matter-of-factly, not as a punishment.</li>
+    <li>Praise telling you: "Thank you for telling me." Hiding accidents often comes from fear of a reaction.</li>
+   </ul>
+   <h3>Good to know</h3><ul>
+    <li>Withholding poop, hard poop, or pain are common reasons learners avoid the toilet. Ask his doctor about constipation if poops are hard, rare or painful.</li>
+   </ul>
+   <div class="guess"><h3><span class="tag">Guess</span>What this part assumes</h3><ul>
+    <li>He pees sitting down, as in Part 2.</li>
+    <li>The cartoon shows a cartoon poop in the bowl. It is plain and not silly, to show that this is where poop belongs.</li>
+   </ul></div></div></div>'''),
+'fresh':dict(title="Jay's fresh finish",blurb="A short cartoon about the end of the routine: pull up underwear and pants, flush, check clothes, and wash hands properly with Sudsy the soap.",
+ chartnote="Keep this by the sink. The handwashing steps are the ones people most often skip.",
+ guide=f'''<div class="cols"><div>
+   <h3>How to use it</h3><ul>{COMMON_USE}</ul>
+   <h3>Practice without pressure</h3><ul>
+    <li>Practice handwashing on its own, before meals and after playing outside. It is the same routine every time.</li>
+    <li>Put a sticker on the soap pump: "one push".</li>
+    <li>Count to twenty out loud together, or sing a short song that lasts about 20 seconds.</li>
+    <li>A mirror at his eye level makes the clothes check easy.</li>
+   </ul></div><div>
+   <h3>Why it is built this way</h3><ul>
+    <li>Washing every part of the hands (palms, backs, between fingers, thumbs, fingertips) for 20 seconds is what health agencies such as the WHO and CDC recommend.</li>
+    <li>Underwear first, then pants, avoids a bunch of underwear stuck at the knees.</li>
+    <li>Ending on a quick "last look" builds the habit of leaving the bathroom ready for the next person.</li>
+   </ul>
+   <div class="guess"><h3><span class="tag">Guess</span>What this part assumes</h3><ul>
+    <li>Your toilet has a lid and a push button. If you have a lever, show him which way it goes.</li>
+    <li>He dries on a towel. Swap in a paper towel or hand dryer if that's what you use.</li>
+   </ul></div></div></div>'''),
+}
+if __name__=='__main__':
+    for pid,g in GUIDES.items():
+        open(f'{pid}.html','w').write(page(pid,g['title'],g['blurb'],g['guide'],g['chartnote']))
+        print('wrote',pid)
