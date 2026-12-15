@@ -11,11 +11,13 @@ const P={
  setName(v){try{v=(v||'').trim().slice(0,20);if(v)localStorage.setItem(KEY,v);else localStorage.removeItem(KEY)}catch(e){}listeners.forEach(f=>f())},
  recording:()=>get('nameWav'),           // the parent's own recording (ArrayBuffer WAV) or null
  slug:n=>(n||'').toLowerCase().normalize('NFD').replace(/[^a-z]/g,''),
- // Rollie's own voice: names made ahead of time in names/<slug>.mp3 (index in names/index.json)
+ // Rollie's own voice: each name made ahead of time for four spots in a line, names/<kind>/<slug>.mp3
+ // (s = starts a sentence, m = middle, x = before "!", f = before "." or "?"; index in names/index.json)
  async rollieHas(n){const sl=P.slug(n);if(!sl)return false;if(!P._idx)P._idx=fetch('names/index.json').then(r=>r.ok?r.json():[]).then(a=>new Set(a)).catch(()=>new Set());return(await P._idx).has(sl)},
- async rollie(n){n=n||P.name();if(!(await P.rollieHas(n)))return null;try{const r=await fetch('names/'+P.slug(n)+'.mp3');return r.ok?await r.arrayBuffer():null}catch(e){return null}},
+ async rollie(n,kind='f'){n=n||P.name();if(!(await P.rollieHas(n)))return null;try{const r=await fetch('names/'+kind+'/'+P.slug(n)+'.mp3');return r.ok?await r.arrayBuffer():null}catch(e){return null}},
+ async rollieAll(n){const o={};for(const k of ['s','m','x','f']){const b=await P.rollie(n,k);if(!b)return null;o[k]=b}return o},
  // what Rollie says for the name: her own voice if she knows it, else the parent's recording
- async audio(){const r=await P.rollie();if(r)return{buf:r,rollie:true};const w=await P.recording();return w?{buf:w,rollie:false}:null},
+ async audio(){const r=await P.rollieAll();if(r)return{kinds:r,rollie:true};const w=await P.recording();return w?{buf:w,rollie:false}:null},
  onChange(f){listeners.push(f)},
  canRecord:()=>!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder),
 };
