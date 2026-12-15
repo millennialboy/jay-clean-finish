@@ -446,7 +446,7 @@ function decode(s){return new Promise(res=>{try{ctx.decodeAudioData(b64buf(s),bf
 function envOf(bf){const d=bf.getChannelData(0),step=Math.floor(bf.sampleRate/50),out=[];for(let i=0;i<d.length;i+=step){let s=0;for(let j=i;j<Math.min(d.length,i+step);j+=4)s+=d[j]*d[j];out.push(Math.sqrt(s/(step/4)))}return out}
 async function setupAudio(AC){
  vbus=ctx.createGain();vbus.connect(ctx.destination);if(!REC){an=ctx.createAnalyser();an.fftSize=512;abuf=new Float32Array(an.fftSize);vbus.connect(an)}
- mbus=ctx.createGain();mbus.gain.value=musicOn?.16:0;mbus.connect(ctx.destination);sbus=ctx.createGain();sbus.gain.value=.35;sbus.connect(ctx.destination);
+ mbus=ctx.createGain();mbus.gain.value=musicOn&&(playing||REC)?.16:0;mbus.connect(ctx.destination);sbus=ctx.createGain();sbus.gain.value=.35;sbus.connect(ctx.destination);
  const ids=Object.keys(CL);let done=0;
  await Promise.all(ids.map(async id=>{bufs[id]=await decode(CL[id].s);if(REC&&bufs[id])envs[id]=envOf(bufs[id]);done++;if(!REC)$('startTxt').textContent='Loading '+Math.round(done/ids.length*100)+'%'}));
  if(window.MUSIC)musicBuf=await decode(window.MUSIC);
@@ -457,7 +457,7 @@ async function initAudio(){if(ctx)return;const AC=window.AudioContext||window.we
 function voice(id){if(!ctx||!bufs[id])return;const s=ctx.createBufferSource();s.buffer=bufs[id];s.connect(vbus);s.start(now());live.push(s);
  if(REC){vlist.push({id,t0:renderT,end:renderT+bufs[id].duration});return}
  voiceActive++;duck();s.onended=()=>{voiceActive=Math.max(0,voiceActive-1);duck();live=live.filter(x=>x!==s)}}
-function duck(){if(!mbus)return;mbus.gain.setTargetAtTime(musicOn?(voiceActive>0?.06:.16):0,now(),.15)}
+function duck(){if(!mbus)return;mbus.gain.setTargetAtTime(musicOn&&(playing||REC)?(voiceActive>0?.06:.16):0,now(),.15)}
 function stopVoices(){live.forEach(s=>{try{s.onended=null;s.stop(now())}catch(e){}});live=[];if(REC)vlist=vlist.map(v=>({...v,end:Math.min(v.end,renderT)}));voiceActive=0;if(ctx)duck();stopWater()}
 function noise(d){const n=ctx.createBuffer(1,Math.max(1,Math.floor(ctx.sampleRate*d)),ctx.sampleRate);const a=n.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;const s=ctx.createBufferSource();s.buffer=n;return s}
 function env(g,t,a,peak,dcy){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+dcy)}
@@ -537,12 +537,13 @@ function build(i,root){root.innerHTML='';const tl=TL();const b=B(tl);const draw=
 function go(i,autoplay){
  document.querySelectorAll('.yt').forEach(e=>e.remove());stopVoices();cur=clamp(i,0,scenes.length-1);inst=build(cur,svgRoot);sceneT=0;caption('');
  const s=scenes[cur];$('pill').textContent=s.key;$('pill').classList.toggle('hide',!s.key);
- $('cnt').textContent=s.label||('Step '+cur+' of '+NSTEP);
+ $('cnt').textContent=s.label||('Step '+cur+' of '+NSTEP);$('cnt').classList.toggle('btn',!!s.label);if(s.label){$('cnt').setAttribute('role','button');$('cnt').tabIndex=0}else{$('cnt').removeAttribute('role');$('cnt').removeAttribute('tabindex')}
  [...$('steps').children].forEach((b2,k)=>{b2.classList.toggle('on',k===cur);b2.classList.toggle('done',k<cur)});
  tstep(inst.tl,0,true);inst.draw(gT);
  if(autoplay)setPlay(true);
 }
-function setPlay(p){playing=p;$('play').textContent=p?'Pause':'Play';if(ctx&&!REC){if(p)ctx.resume();else ctx.suspend()}}
+function setPlay(p){playing=p;$('play').textContent=p?'Pause':'Play';if(ctx&&!REC){if(p)ctx.resume();else ctx.suspend();duck()}}
+function finish(){stopVoices();setPlay(false);document.querySelectorAll('.yt').forEach(e=>e.remove());caption('');$('start').classList.remove('hide');$('startTxt').textContent='Watch again'}
 function advance(dt){
  if(playing&&inst){sceneT+=dt;gT+=dt;tstep(inst.tl,sceneT,false)}
  if(REC){let amp=0,act=0;for(const v of vlist){if(renderT>=v.t0&&renderT<v.end){act++;const e=envs[v.id];if(e){const i=Math.floor((renderT-v.t0)*50);amp=Math.max(amp,e[i]||0)}}}
@@ -571,6 +572,7 @@ function fsChange(){const real=document.fullscreenElement||document.webkitFullsc
 document.addEventListener('fullscreenchange',fsChange);document.addEventListener('webkitfullscreenchange',fsChange);
 $('fsb').onclick=()=>setFS(!fsOn);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&fsOn)setFS(false)});
+$('cnt').onclick=()=>{if(scenes[cur].label&&started)finish()};$('cnt').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('cnt').click()}};
 $('next').onclick=()=>jump(cur+1);$('back').onclick=()=>jump(cur-1);$('again').onclick=()=>jump(cur);
 $('mus').onclick=()=>{musicOn=!musicOn;$('mus').textContent=musicOn?'Music on':'Music off';$('mus').setAttribute('aria-pressed',musicOn);if(ctx)duck()};
 document.addEventListener('keydown',e=>{if(e.target.closest('input,select,button'))return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('back').click()});
@@ -616,7 +618,7 @@ const pickOne=a=>a[Math.floor(Math.random()*a.length)];
 const YES=['qyes1','qyes2','qyes3'],NO=['qno1','qno2'];
 function talk(id){if(!ctx||!CL[id])return;stopVoices();ctx.resume();caption(capOf(id));speaker='R';voice(id)}
 function quizFor(k){return quizOn&&QZ[k]&&!asked[k]?QZ[k]:null}
-function showQuiz(k){const Q=QZ[k];asked[k]=1;playing=false;$('play').textContent='Play';
+function showQuiz(k){const Q=QZ[k];asked[k]=1;playing=false;$('play').textContent='Play';duck();
  const ov=document.createElement('div');ov.className='yt';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Your turn');
  const opts=Q.opts.map((o,i)=>({...o,i})).sort(()=>Math.random()-.5);
  ov.innerHTML=`<div class="yt-box"><div class="yt-top"><span class="yt-tag">Your turn!</span><button class="yt-hear" aria-label="Hear the question again"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8a5 5 0 010 8M18.5 5.5a9 9 0 010 13" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></button></div>
@@ -643,7 +645,7 @@ if(L.order&&$('nqNow')&&NSTEP>2){
   $('ogSlots').innerHTML=[...Array(NSTEP)].map((_,i)=>`<div class="og-slot"><b>${i+1}</b></div>`).join('');
   let ks=[...Array(NSTEP)].map((_,i)=>i+1);do{ks.sort(()=>Math.random()-.5)}while(ks.every((v,i)=>v===i+1));
   $('ogPool').innerHTML=ks.map(k=>`<button class="nqo og-c" data-k="${k}" aria-label="${scenes[k].key}"><figure class="thumb">${th(k)}<figcaption>${scenes[k].key}</figcaption></figure></button>`).join('');
-  [...$('ogPool').children].forEach(bt=>bt.onclick=async()=>{await wake().catch(()=>{});const k=+bt.dataset.k;
+  [...$('ogPool').children].forEach(bt=>bt.onclick=async()=>{if(!started){started=true;await initAudio().catch(()=>{})}const k=+bt.dataset.k;
    if(k===nextK){const slot=$('ogSlots').children[k-1];slot.innerHTML=`<b>${k}</b><figure class="thumb">${th(k)}<figcaption>${scenes[k].key}</figcaption></figure>`;slot.classList.add('in');bt.remove();sfx('ding');
     if(nextK===NSTEP){addStar(3);talk('qorderdone');$('ogFb').textContent='All in order! 3 stars!';$('ogAgain').classList.remove('hide')}
     else{talk(pickOne(YES));$('ogFb').textContent='Yes! Step '+k+'. What comes next?'}nextK++}
