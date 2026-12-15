@@ -1,7 +1,7 @@
 # Builds index.html (all series), routine.html and own.html (series hubs), own-plan.html and own-chart.html.
 import re,html,sys,os
 sys.path.insert(0,os.path.dirname(__file__))
-from page import INTERACTIVE,PARTS,OWN,AWAY,DRESS,HYG,DAY,css,EXTRA_CSS,series
+from page import PANEL,INTERACTIVE,PARTS,OWN,AWAY,DRESS,HYG,DAY,css,EXTRA_CSS,series
 src=open('wiping.html').read()
 inst=re.search(r'(<script>\n\(function\(\)\{const b=document.getElementById\(\'inst\'\).*?</script>)',src,re.S).group(1)
 HEAD='''<!DOCTYPE html>
@@ -38,7 +38,8 @@ HEAD='''<!DOCTYPE html>
 </head>
 <body>
 '''
-TAIL='''<script>try{{const d=JSON.parse(localStorage.getItem('jay-done')||'{{}}');document.querySelectorAll('.card[data-id]').forEach(c=>{{if(d[c.dataset.id])c.querySelector('.done').hidden=false}})}}catch(e){{}}</script>
+TAIL='''<script src="personal.js"></script>
+<script>try{{const d=JSON.parse(localStorage.getItem('jay-done')||'{{}}');document.querySelectorAll('.card[data-id]').forEach(c=>{{if(d[c.dataset.id])c.querySelector('.done').hidden=false}})}}catch(e){{}}</script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{{}})</script>
 '''+inst.replace('{','{{').replace('}','}}')+'''
 </body>
@@ -56,7 +57,7 @@ write('index.html',"Jay & Rollie toilet lessons","Cartoon lessons that teach toi
 <h1>Jay &amp; Rollie toilet lessons</h1>
 {INSTALL}
 <p>Short cartoons with Jay and Rollie, the talking toilet roll, that teach toileting one small step at a time. Turn the sound on and pick a series.</p>
-<div class="play-note"><b>New: play along!</b> Every cartoon now stops a few times for Rollie's questions. Tap the right picture to earn a star. Under each cartoon there is a game: put the steps in order.</div>
+<div class="play-note"><b>New: play along!</b> Every cartoon now stops a few times for Rollie's questions. Tap the right picture to earn a star. Under each cartoon there is a game: put the steps in order. You can also <a href="#mine">record your child's name</a> so Rollie says it.</div>
 <div class="cards big">
 {card('routine.html','wiping','5 cartoons',"Jay's toilet routine","The whole routine, from noticing the body signal to washing hands.")}
 {card('own.html','buzzer','2 cartoons + plan + chart','Going on my own','Going to the toilet by himself, when the buzzer says or his body tells him, and staying dry.',alt=True)}
@@ -65,6 +66,7 @@ write('index.html',"Jay & Rollie toilet lessons","Cartoon lessons that teach toi
 {card('hygiene.html','shower','2 cartoons + charts','Shower and hygiene','Showering alone, step by step, and staying fresh every day.')}
 {card('day.html','morning','2 cartoons + schedules','Morning and bedtime','The same calm steps every morning and every night, including the toilet trips.',alt=True)}
 </div>
+<div class="me-card" id="mine"><h2>Make it yours</h2>{PANEL}</div>
 </div></header>
 <section class="band guide"><div class="wrap">
  <h2>For parents and teachers</h2>

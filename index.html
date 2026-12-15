@@ -106,6 +106,10 @@ button.nqo:hover{background:none;border-color:#ffc928}
 button.nqo.right{border-color:#2563eb}button.nqo.wrong{border-color:#d64045;opacity:.6}
 .nextp{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:14px;margin-top:8px}
 @media (max-width:700px){.series a span{display:none}.series a{padding:5px 6px}.series a.home{padding:5px 12px}}
+.me{margin:6px 0 10px}.me .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.me-lead{margin:4px 0;color:var(--soft)}.me-name{font:inherit;font-size:18px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;min-width:220px}
+.me label{font-weight:700}.me-st{font-weight:600;min-height:1.2em;margin:4px 0}.me.rec .me-st{color:#d64045}.me.rec .me-go{background:#d64045;color:#fff}
+.me-card{background:var(--panel);border-radius:18px;padding:14px 20px;margin:16px 0}.me-card h2{margin:0 0 4px}
 .cnt.btn{cursor:pointer;background:#3fae7c;color:#fff;font-weight:800;pointer-events:auto;z-index:3}
 .play-note{background:#fff3c4;border:3px solid #ffc928;border-radius:16px;padding:10px 16px;margin:0 0 14px;font-weight:600;color:#11313a}.play-note b{color:#d0570f}
 .yt{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,30,35,.55);z-index:5;container-type:inline-size}
@@ -168,7 +172,7 @@ button.nqo.right{border-color:#2563eb}button.nqo.wrong{border-color:#d64045;opac
 <button id="inst" hidden style="background:var(--accent);color:#fff;margin:0 0 12px">Install app</button>
 <div id="instTip" hidden style="background:var(--panel);border-radius:14px;padding:10px 14px;margin:0 0 12px;font-weight:600"></div>
 <p>Short cartoons with Jay and Rollie, the talking toilet roll, that teach toileting one small step at a time. Turn the sound on and pick a series.</p>
-<div class="play-note"><b>New: play along!</b> Every cartoon now stops a few times for Rollie's questions. Tap the right picture to earn a star. Under each cartoon there is a game: put the steps in order.</div>
+<div class="play-note"><b>New: play along!</b> Every cartoon now stops a few times for Rollie's questions. Tap the right picture to earn a star. Under each cartoon there is a game: put the steps in order. You can also <a href="#mine">record your child's name</a> so Rollie says it.</div>
 <div class="cards big">
 <a class="card" href="routine.html"><img src="thumbs/wiping.jpg" alt="" width="800" height="450" loading="lazy"><div class="ct"><span class="no">5 cartoons</span><h2>Jay's toilet routine</h2><p>The whole routine, from noticing the body signal to washing hands.</p></div></a>
 <a class="card" href="own.html"><img src="thumbs/buzzer.jpg" alt="" width="800" height="450" loading="lazy"><div class="ct"><span class="no alt">2 cartoons + plan + chart</span><h2>Going on my own</h2><p>Going to the toilet by himself, when the buzzer says or his body tells him, and staying dry.</p></div></a>
@@ -177,6 +181,12 @@ button.nqo.right{border-color:#2563eb}button.nqo.wrong{border-color:#d64045;opac
 <a class="card" href="hygiene.html"><img src="thumbs/shower.jpg" alt="" width="800" height="450" loading="lazy"><div class="ct"><span class="no">2 cartoons + charts</span><h2>Shower and hygiene</h2><p>Showering alone, step by step, and staying fresh every day.</p></div></a>
 <a class="card" href="day.html"><img src="thumbs/morning.jpg" alt="" width="800" height="450" loading="lazy"><div class="ct"><span class="no alt">2 cartoons + schedules</span><h2>Morning and bedtime</h2><p>The same calm steps every morning and every night, including the toilet trips.</p></div></a>
 </div>
+<div class="me-card" id="mine"><h2>Make it yours</h2><div class="me" data-personal>
+ <p class="me-lead">Type and record your child&#39;s name. Rollie will say it in the questions and when cheering. It is saved only on this phone or computer and never uploaded.</p>
+ <div class="row"><label for="meName">Name</label><input id="meName" class="me-name" maxlength="20" autocomplete="off" placeholder="Your child&#39;s name"></div>
+ <div class="row"><button class="me-go">Record the name</button><button class="me-play" hidden>Play</button><button class="me-del" hidden>Delete</button></div>
+ <p class="me-st" aria-live="polite"></p>
+</div></div>
 </div></header>
 <section class="band guide"><div class="wrap">
  <h2>For parents and teachers</h2>
@@ -192,6 +202,7 @@ button.nqo.right{border-color:#2563eb}button.nqo.wrong{border-color:#d64045;opac
   <li>Each cartoon also comes as an MP4 video for sharing.</li>
  </ul></div></div>
 </div></section>
+<script src="personal.js"></script>
 <script>try{const d=JSON.parse(localStorage.getItem('jay-done')||'{}');document.querySelectorAll('.card[data-id]').forEach(c=>{if(d[c.dataset.id])c.querySelector('.done').hidden=false})}catch(e){}</script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 <script>

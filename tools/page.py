@@ -4,9 +4,19 @@ src=open('wiping.html').read()
 css=re.search(r'<style>\n(:root.*?)</style>',src,re.S).group(1)
 defs=re.search(r'(<svg width="0" height="0".*?</svg>)',src,re.S).group(1)
 PARTS=[('alarm','Body alarm','Knowing when to go, and getting there'),('sit','Toilet sit','Pants down and the pro sitting position'),('go','Let it go','Peeing and pooping in the toilet'),('wiping','Clean finish','Wiping, step by step'),('fresh','Fresh finish','Get dressed, flush, wash hands')]
+PANEL='''<div class="me" data-personal>
+ <p class="me-lead">Type and record your child&#39;s name. Rollie will say it in the questions and when cheering. It is saved only on this phone or computer and never uploaded.</p>
+ <div class="row"><label for="meName">Name</label><input id="meName" class="me-name" maxlength="20" autocomplete="off" placeholder="Your child&#39;s name"></div>
+ <div class="row"><button class="me-go">Record the name</button><button class="me-play" hidden>Play</button><button class="me-del" hidden>Delete</button></div>
+ <p class="me-st" aria-live="polite"></p>
+</div>'''
 INTERACTIVE={'alarm','sit','go','wiping','fresh','buzzer','dry','out','stall','dress','zip','shower','clean','morning','bedtime'}
-PLAYNOTE='<div class="play-note"><b>New: play along!</b> Press Watch. Rollie stops the cartoon a few times and asks a question: tap the right picture to earn a star. After the cartoon, scroll down to <a href="#order">Put the steps in order</a>.</div>'
-EXTRA_CSS='''.cnt.btn{cursor:pointer;background:#3fae7c;color:#fff;font-weight:800;pointer-events:auto;z-index:3}
+PLAYNOTE='<div class="play-note"><b>New: play along!</b> Press Watch. Rollie stops the cartoon a few times and asks a question: tap the right picture to earn a star. After the cartoon, scroll down to <a href="#order">Put the steps in order</a>. Tip: open <b>Make it yours</b> under the cartoon and record your child&#39;s name, and Rollie will say it.</div>'
+EXTRA_CSS='''.me{margin:6px 0 10px}.me .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.me-lead{margin:4px 0;color:var(--soft)}.me-name{font:inherit;font-size:18px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;min-width:220px}
+.me label{font-weight:700}.me-st{font-weight:600;min-height:1.2em;margin:4px 0}.me.rec .me-st{color:#d64045}.me.rec .me-go{background:#d64045;color:#fff}
+.me-card{background:var(--panel);border-radius:18px;padding:14px 20px;margin:16px 0}.me-card h2{margin:0 0 4px}
+.cnt.btn{cursor:pointer;background:#3fae7c;color:#fff;font-weight:800;pointer-events:auto;z-index:3}
 .play-note{background:#fff3c4;border:3px solid #ffc928;border-radius:16px;padding:10px 16px;margin:0 0 14px;font-weight:600;color:#11313a}.play-note b{color:#d0570f}
 .yt{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,30,35,.55);z-index:5;container-type:inline-size}
 .yt-box{background:#fff;border-radius:22px;padding:2.2cqw 2.6cqw;width:86%;box-shadow:0 10px 40px rgba(0,0,0,.25);text-align:center}
@@ -128,9 +138,10 @@ def page(pid,title,blurb,guide,chartnote):
 </div>
 {nextlink(pid)}
 <details class="set">
- <summary>Make Jay look more like him</summary>
- <div class="row"><span>Skin</span><div id="skinSw" class="row" style="margin:0"></div></div>
- <div class="row"><span>Hoodie</span><div id="topSw" class="row" style="margin:0"></div></div>
+ <summary>Make it yours: name, voice and look</summary>
+{PANEL}
+ <div class="row"><span>Jay&#39;s skin</span><div id="skinSw" class="row" style="margin:0"></div></div>
+ <div class="row"><span>Jay&#39;s hoodie</span><div id="topSw" class="row" style="margin:0"></div></div>
 </details>
 </div></header>
 
@@ -158,6 +169,7 @@ def page(pid,title,blurb,guide,chartnote):
 <script src="{pid}-audio.js"></script>
 <script src="quiz-audio.js"></script>
 <script src="{pid}.js"></script>
+<script src="personal.js"></script>
 <script src="engine.js"></script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{{}})</script>
 </body>
