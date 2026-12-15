@@ -27,7 +27,10 @@ def gaps_of(a,minf):
             i=j
         else: i+=1
     return g
+# Words the voice misreads: spelled by sound for the voice only (captions keep the real spelling).
+SOUNDS={r'\bwind down\b':'wined down'}
 def say(text,voice,speed):
+    for pat,rep in SOUNDS.items(): text=re.sub(pat,rep,text)
     a,sr=k.create(text,voice=voice,speed=speed,lang='en-us'); return trim(a,sr,0.004)
 def build(text,voice,speed):
     # Pauses go ONLY where the voice already paused at a punctuation mark. Each sentence end is located
@@ -71,7 +74,9 @@ def build(text,voice,speed):
     out.append(a[last:]);return np.concatenate(out)
 for key,val in L[name].items():
     spk,text=(val if isinstance(val,tuple) else ('R',val))
-    sig=f'{spk}|{text}|aligned-pauses3'
+    said=text
+    for pat,rep in SOUNDS.items(): said=re.sub(pat,rep,said)
+    sig=f'{spk}|{text}|aligned-pauses3'+('' if said==text else '|'+said)
     if key in old and old[key]['sig']==sig: out[key]=old[key]; continue
     voice,speed=V[spk]
     # whole line in one take: natural pauses and intonation between sentences

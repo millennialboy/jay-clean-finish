@@ -62,13 +62,14 @@ K.introScene({title:'Good Morning!',sub:'Morning and bedtime, Part 1',lines:['t1
  root.innerHTML=closeBG('#e3f2fb','#cde4f2');
  addG(root,`<defs><clipPath id="mclip4"><ellipse cx="560" cy="430" rx="300" ry="390"/></clipPath></defs><ellipse cx="560" cy="430" rx="322" ry="412" fill="#e0b27a"/><ellipse cx="560" cy="430" rx="300" ry="390" fill="#d6f1fb"/>`);
  const mg=addG(root,'');mg.setAttribute('clip-path','url(#mclip4)');
- const J=jay(mg,{...STAND,x:540,y:540,s:1.1,mouth:'smile',it:1,item:BRUSH});
+ const F=K.brushFace(mg,{x:560,y:380,s:.95});F.S.paste=1;
  const cn=addG(root,`<circle r="100" fill="#fff"/><circle class="ring" r="86" fill="none" stroke="#3fae7c" stroke-width="18" stroke-linecap="round" transform="rotate(-90)" stroke-dasharray="0 541"/><text class="num" y="20" font-size="56" font-weight="800" text-anchor="middle" fill="#11313a" font-family="Lexend,system-ui,sans-serif">2:00</text>`);const ring=cn.querySelector('.ring'),num=cn.querySelector('.num');
- const L=label(root,'Two minutes, morning and night',1180,620,'#2563eb');
- const st={p:0,b:0};
- const a=b.say('g6a',.4);b.to(J,{ua:-150,fa:-120,mouth:'grin'},.5,a+1).set(st,{b:1},a+1.5).to(st,{p:1},dur('g6a')+1.8,a+1.5,'lin').to(L.S,{s:1},.35,a+2,'back');
- b.to(J,{ua:8,fa:-12},.5,a+dur('g6a')+3.4).set(st,{b:0},a+dur('g6a')+3.4).fx('ding',a+dur('g6a')+3.4).wait(.6);
- return t=>{if(st.b&&!RM)J.fa=-120+Math.sin(t*16)*10;J.draw(t);setT(cn,'translate(1180 300) scale(1.3)');ring.setAttribute('stroke-dasharray',`${st.p*541} 541`);const sec=Math.round(120*(1-st.p));num.textContent=`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;L.draw()}}},
+ const L=label(root,'Morning and night',1180,580,'#2563eb');
+ const st={p:0};const T=dur('g6a')+1.8;
+ const a=b.say('g6a',.4);b.to(L.S,{s:1},.35,a+2,'back').set(F.S,{scrub:1},a+1.5).to(st,{p:1},T,a+1.5,'lin');
+ for(let k=0;k<5;k++)F.zone(b,k,a+1+k*T/5,.45);
+ b.set(F.S,{scrub:0,glow:0,row:-1},a+1.5+T).set(F.S,{c:1},a+2+T).to(F.S,{by:330,bx:150,o:0},.5,a+1.5+T).fx('ding',a+1.5+T).wait(.6);
+ return t=>{F.draw(t);setT(cn,'translate(1180 300) scale(1.3)');ring.setAttribute('stroke-dasharray',`${st.p*541} 541`);const sec=Math.round(120*(1-st.p));num.textContent=`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;L.draw()}}},
 
 {key:'Check the schedule',build(root,b){
  root.innerHTML=closeBG('#fff8e1','#fbecc0');

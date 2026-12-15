@@ -35,16 +35,17 @@ K.introScene({title:'Bedtime',sub:'Morning and bedtime, Part 2',lines:['t1','t2'
  root.innerHTML=closeBG('#e3f2fb','#cde4f2');
  addG(root,`<defs><clipPath id="mclip5"><ellipse cx="460" cy="430" rx="280" ry="380"/></clipPath></defs><ellipse cx="460" cy="430" rx="302" ry="402" fill="#e0b27a"/><ellipse cx="460" cy="430" rx="280" ry="380" fill="#d6f1fb"/>`);
  const mg=addG(root,'');mg.setAttribute('clip-path','url(#mclip5)');
- const J=jay(mg,{...STAND,x:440,y:540,s:1.1,mouth:'smile',it:0,item:BRUSH});pyj(J);
- const pea=pop(root,`<rect x="-150" y="-26" width="300" height="52" rx="26" fill="#3f7cf4"/><rect x="-150" y="-26" width="70" height="52" rx="20" fill="#fff"/><ellipse cx="-100" cy="-40" rx="22" ry="16" fill="#7fe0c8"/>${tx(40,80,30,'pea size','#11313a',700)}`);pea.S.x=1150;pea.S.y=140;
+ const F=K.brushFace(mg,{x:460,y:380,s:.9,shirt:'#9ad8c8'});
+ const pea=pop(root,`<rect x="-120" y="-26" width="270" height="52" rx="22" fill="#3f7cf4"/><path d="M-120 -16 L-150 -10 V10 L-120 16Z" fill="#fff"/><circle cx="-178" cy="0" r="15" fill="#7fe0c8"/>${tx(0,80,30,'pea size','#11313a',700)}`);pea.S.x=1170;pea.S.y=140;
  const zones=['Top, outside','Top, inside','Bottom, outside','Bottom, inside','Chewing tops'];
- const Z=zones.map((w,k)=>pop(root,`<rect x="-200" y="-36" width="400" height="72" rx="20" fill="#fff"/><g transform="translate(-164 0)"><circle r="22" fill="#3fae7c"/>${tx(0,9,24,String(k+1),'#fff')}</g>${tx(-130,11,30,w,'#11313a',700,'start')}`));Z.forEach((z,k)=>{z.S.x=1150;z.S.y=280+k*88});
+ const Z=zones.map((w,k)=>pop(root,`<rect class="zb" x="-200" y="-36" width="400" height="72" rx="20" fill="#fff"/><g transform="translate(-164 0)"><circle r="22" fill="#3fae7c"/>${tx(0,9,24,String(k+1),'#fff')}</g>${tx(-130,11,30,w,'#11313a',700,'start')}`));Z.forEach((z,k)=>{z.S.x=1150;z.S.y=280+k*88});
  const spit=pop(root,`<rect x="-220" y="-46" width="440" height="92" rx="24" fill="#2563eb"/>${tx(0,13,36,'Spit. Rinse the brush.','#fff')}`);spit.S.x=1150;spit.S.y=760;
- const st={b:0};
- const a=b.say('b3a',.4);b.to(pea.S,{s:1},.35,a+1.4,'back').fx('squirt',a+1.8);
- const c=b.say('b3b');b.set(J,{it:1},c).to(J,{ua:-150,fa:-120,mouth:'grin'},.5,c+.2).set(st,{b:1},c+.7);const at=[1.6,2.6,3.6,4.6,5.6];Z.forEach((z,k)=>{b.to(z.S,{s:1},.3,c+at[k],'back').fx('tick',c+at[k])});
- const d=b.say('b3c');b.set(st,{b:0},d).to(J,{ua:8,fa:-12,it:0},.5,d+.2).to(spit.S,{s:1},.35,d+.6,'back').fx('water',d+1.4).fx('waterOff',d+2.6);
- return t=>{if(st.b&&!RM)J.fa=-120+Math.sin(t*16)*10;J.draw(t);pea.draw();Z.forEach(z=>z.draw());spit.draw()}}},
+ const st={on:-1};
+ const a=b.say('b3a',.4);b.to(pea.S,{s:1},.35,a+1.2,'back').to(F.S,{paste:1},.4,a+1.8,'back').fx('squirt',a+1.8);
+ const c=b.say('b3b');b.set(F.S,{scrub:1},c+.6);const at=[2.2,3.4,5.3,6.5,8.2].map(v=>v*dur('b3b')/9.1);
+ Z.forEach((z,k)=>{F.zone(b,k,c+at[k]-.35,.4);b.to(z.S,{s:1},.3,c+at[k],'back').set(st,{on:k},c+at[k]).fx('tick',c+at[k])});
+ const d=b.say('b3c');b.set(F.S,{scrub:0,glow:0,row:-1},d).set(F.S,{c:1},d+.5).set(st,{on:-1},d).to(F.S,{by:330,bx:150,o:0},.5,d+.2).to(spit.S,{s:1},.35,d+.6,'back').fx('water',d+1.4).fx('waterOff',d+2.6);
+ return t=>{F.draw(t);pea.draw();Z.forEach((z,k)=>{z.draw();z.g.querySelector('.zb').setAttribute('fill',k===st.on?'#dff5ea':'#fff')});spit.draw()}}},
 
 {key:'Last toilet trip',build(root,b){
  root.innerHTML=hallBG();
