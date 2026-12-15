@@ -1,7 +1,7 @@
 # Builds index.html (all series), routine.html and own.html (series hubs), own-plan.html and own-chart.html.
 import re,html,sys,os
 sys.path.insert(0,os.path.dirname(__file__))
-from page import PARTS,OWN,AWAY,DRESS,HYG,DAY,css,EXTRA_CSS,series
+from page import INTERACTIVE,PARTS,OWN,AWAY,DRESS,HYG,DAY,css,EXTRA_CSS,series
 src=open('wiping.html').read()
 inst=re.search(r'(<script>\n\(function\(\)\{const b=document.getElementById\(\'inst\'\).*?</script>)',src,re.S).group(1)
 HEAD='''<!DOCTYPE html>
@@ -58,7 +58,7 @@ write('index.html',"Jay & Rollie toilet lessons","Cartoon lessons that teach toi
 <p>Short cartoons with Jay and Rollie, the talking toilet roll, that teach toileting one small step at a time. Turn the sound on and pick a series.</p>
 <div class="cards big">
 {card('routine.html','wiping','5 cartoons',"Jay's toilet routine","The whole routine, from noticing the body signal to washing hands.")}
-{card('own.html','buzzer','2 cartoons + plan + chart','Going on my own','Going to the toilet by himself, when the buzzer says or his body tells him, and staying dry.',alt=True)}
+{card('own.html','buzzer','2 cartoons + plan + chart','Going on my own','Going to the toilet by himself, when the buzzer says or his body tells him, and staying dry. New: Part 1 is play-along, with questions and a game.',alt=True)}
 {card('away.html','out','2 cartoons + cards','Toilets away from home','Finding and using the toilet at the shops, school or anywhere: signs, asking, stalls, loud dryers.')}
 {card('dressing.html','dress','2 cartoons + checklist','Dressing myself','Getting dressed in order, the right way round, plus zips, buttons and straps.',alt=True)}
 {card('hygiene.html','shower','2 cartoons + charts','Shower and hygiene','Showering alone, step by step, and staying fresh every day.')}
@@ -106,7 +106,7 @@ write('routine.html',"Jay's toilet routine","A five-part cartoon series that tea
 ''')
 
 # own hub
-oc=''.join(card(f'{pid}.html',pid,f'Part {i}',t,d,did=pid) for i,(pid,t,d) in enumerate(OWN,1))
+oc=''.join(card(f'{pid}.html',pid,f'Part {i}'+(' · Play along' if pid in INTERACTIVE else ''),t,d,did=pid) for i,(pid,t,d) in enumerate(OWN,1))
 oc+=card('own-plan.html','plan','For you','Parent plan','The day-by-day plan: log, toilet times, buzzer, prompts, rewards, accidents.',alt=True)
 oc+=card('own-chart.html','chart','Print','Star chart','A week of toilet trips. Tap or colour a star for each success.',alt=True)
 write('own.html','Going on my own',"Cartoons, a parent plan and a star chart for going to the toilet independently.",f'''<header class="band"><div class="wrap">

@@ -4,7 +4,10 @@ src=open('wiping.html').read()
 css=re.search(r'<style>\n(:root.*?)</style>',src,re.S).group(1)
 defs=re.search(r'(<svg width="0" height="0".*?</svg>)',src,re.S).group(1)
 PARTS=[('alarm','Body alarm','Knowing when to go, and getting there'),('sit','Toilet sit','Pants down and the pro sitting position'),('go','Let it go','Peeing and pooping in the toilet'),('wiping','Clean finish','Wiping, step by step'),('fresh','Fresh finish','Get dressed, flush, wash hands')]
-EXTRA_CSS='''.yt{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,30,35,.55);z-index:5;container-type:inline-size}
+INTERACTIVE={'buzzer'}
+PLAYNOTE='<div class="play-note"><b>New: play along!</b> Press Watch. Rollie stops the cartoon a few times and asks a question: tap the right picture to earn a star. After the cartoon, scroll down to <a href="#order">Put the steps in order</a>.</div>'
+EXTRA_CSS='''.play-note{background:#fff3c4;border:3px solid #ffc928;border-radius:16px;padding:10px 16px;margin:0 0 14px;font-weight:600;color:#11313a}.play-note b{color:#d0570f}
+.yt{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,30,35,.55);z-index:5;container-type:inline-size}
 .yt-box{background:#fff;border-radius:22px;padding:2.2cqw 2.6cqw;width:86%;box-shadow:0 10px 40px rgba(0,0,0,.25);text-align:center}
 .yt-top{display:flex;justify-content:space-between;align-items:center}
 .yt-tag{background:#ff7a45;color:#fff;font-weight:800;border-radius:999px;padding:.25em .9em;font-size:max(15px,2.4cqw)}
@@ -100,6 +103,7 @@ def page(pid,title,blurb,guide,chartnote):
 {series(pid)}
 <h1>{html.escape(title)}</h1>
 <p>{html.escape(g['name'])}, part {n} of {N}. {blurb}</p>
+{PLAYNOTE if pid in INTERACTIVE else ''}
 
 <div class="tv">
  <div class="stage" id="stage">
