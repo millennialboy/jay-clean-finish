@@ -24,7 +24,7 @@ function B(tl){const b={c:.4,
  to(o,p,d=.6,at=b.c,e='io'){for(const k in p)tl.tw.push({o,k,to:p[k],t0:at,d,e});tl.end=Math.max(tl.end,at+d);return b},
  set(o,p,at=b.c){return b.to(o,p,0,at)},
  call(f,at=b.c){tl.calls.push({t:at,f});tl.end=Math.max(tl.end,at);return b},
- say(id,at=b.c,gap=.4){b.call(s=>{if(!s){caption(capOf(id));speaker=(CL[id]&&CL[id].v)||'R';voice(id)}},at);b.c=at+dur(id)+gap;tl.end=Math.max(tl.end,b.c);return at},
+ say(id,at=b.c,gap=.75){b.call(s=>{if(!s){caption(capOf(id));speaker=(CL[id]&&CL[id].v)||'R';voice(id)}},at);b.c=at+dur(id)+gap;tl.end=Math.max(tl.end,b.c);return at},
  fx(n,at=b.c){return b.call(s=>{if(!s)sfx(n)},at)},
  wait(s){b.c+=s;tl.end=Math.max(tl.end,b.c);return b}};return b}
 

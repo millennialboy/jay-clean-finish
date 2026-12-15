@@ -1,7 +1,7 @@
 /* Going on my own, Part 1: Jay's toilet buzzer */
 window.LESSON={id:'buzzer',scenes:K=>{
 const {tx,addG,setT,op,jay,rollie,room,closeBG,lounge,hallBG,toiletIcon,chip,check,STAND,SEAT,dur,clamp,RM}=K;
-const PAD='<g transform="translate(10 -10) rotate(-8)"><rect x="-46" y="-30" width="92" height="64" rx="6" fill="#fff" stroke="#cfd8de" stroke-width="3"/><path d="M-30 -6 q12 -14 24 0 t24 0" stroke="#ff7a45" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="20" cy="14" r="8" fill="#3fae7c"/></g>';
+const PAD='<g transform="translate(10 -12) rotate(-6)"><path d="M-50 -32 L0 -24 L50 -32 L50 30 L0 38 L-50 30Z" fill="#ff7a45"/><path d="M-44 -26 L0 -19 L0 32 L-44 25Z" fill="#fff"/><path d="M44 -26 L0 -19 L0 32 L44 25Z" fill="#f4f7f9"/><path d="M-36 -12 L-8 -8 M-36 0 L-8 4 M-36 12 L-8 16 M8 -8 L36 -12 M8 4 L36 0 M8 16 L36 12" stroke="#aab6bf" stroke-width="3"/></g>';
 const STAR=(r=30,f='#ffc928')=>{let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;d+=(i?'L':'M')+(Math.cos(a)*rr).toFixed(1)+' '+(Math.sin(a)*rr).toFixed(1)}return `<path d="${d}Z" fill="${f}" stroke="#e0a400" stroke-width="3" stroke-linejoin="round"/>`};
 function watchPanel(root){
  const g=addG(root,`<circle r="230" fill="#fff"/><path d="M-200 150 L-40 -40 L60 40 L-80 230Z" fill="var(--skin)"/><path d="M-260 260 L-150 90 L-30 200 L-110 300Z" fill="var(--top)"/>
@@ -21,7 +21,7 @@ K.introScene({title:"Jay's Toilet Buzzer",sub:'Going on my own, Part 1',lines:['
 {key:'Buzz! Toilet time',build(root,b){
  root.innerHTML=lounge();
  const R=rollie(root,{x:990,y:548,s:.55,hold:0,len:20});
- const J=jay(root,{x:560,y:556,ua:-52,fa:-78,it:1,item:PAD,look:.6,lookY:1,head:8,mouth:'smile'});
+ const J=jay(root,{x:560,y:556,pu:1,ua:-52,fa:-78,it:1,item:PAD,look:.6,lookY:1,head:8,mouth:'smile'});
  const W=watchPanel(root);const st={s:0,on:0};
  const a=b.say('o1a',.5);b.to(st,{s:1},.4,a+2.2,'back').set(st,{on:1},a+2.4).fx('buzz',a+2.4).fx('buzz',a+3.1).to(J,{look:1,lookY:0,head:0,mouth:'open',brow:1,shake:.5},.3,a+2.5).to(J,{shake:0,brow:0},.3,a+3.4).to(R,{hop:1},.2,a+2.6).to(R,{hop:0},.2,a+3.6);
  const c=b.say('o1b');b.set(st,{on:0},c+.4).to(J,{mouth:'grin'},.3,c+2).fx('buzz',c+3.6).set(st,{on:1},c+3.6).set(st,{on:0},c+4.4);
@@ -30,7 +30,7 @@ K.introScene({title:"Jay's Toilet Buzzer",sub:'Going on my own, Part 1',lines:['
 {key:'Stop and go',build(root,b){
  root.innerHTML=lounge();
  const R=rollie(root,{x:990,y:548,s:.55,hold:0,len:20});
- const J=jay(root,{x:560,y:556,ua:-52,fa:-78,it:1,item:PAD,mouth:'smile'});
+ const J=jay(root,{x:560,y:556,pu:1,ua:-52,fa:-78,it:1,item:PAD,mouth:'smile'});
  const pad=addG(root,`<g transform="translate(470 560) rotate(-6)">${PAD}</g>`);const PD={o:0};
  const a=b.say('o2a',.5);b.to(J,{ua:-20,fa:-40},.5,a+1.6).set(J,{it:0},a+2.1).set(PD,{o:1},a+2.1).fx('tick',a+2.1).to(J,{ua:-25,fa:-58},.4,a+2.3);
  const c=b.say('o2b');b.to(J,{x:860,y:STAND.y,th:90,sh:0,pu:1,ua:8,fa:-12,mouth:'grin'},1,c+.3,'io').fx('swish',c+.4).set(J,{walk:1},c+1.5).to(J,{x:1750},2.4,c+1.5,'in').to(R,{hop:1,look:1},.2,c+1.6).to(R,{hop:0},.2,c+3);
@@ -69,7 +69,7 @@ K.introScene({title:"Jay's Toilet Buzzer",sub:'Going on my own, Part 1',lines:['
 {key:'Body alarm too',build(root,b){
  root.innerHTML=lounge();
  const R=rollie(root,{x:990,y:548,s:.55,hold:0,len:20});
- const J=jay(root,{x:560,y:556,ua:-52,fa:-78,it:1,item:PAD,look:.6,lookY:1,head:8,mouth:'smile'});
+ const J=jay(root,{x:560,y:556,pu:1,ua:-52,fa:-78,it:1,item:PAD,look:.6,lookY:1,head:8,mouth:'smile'});
  const ring=bodyRings(root);const A={on:0};
  const lab=addG(root,`<rect x="-330" y="-56" width="660" height="112" rx="30" fill="#fff"/>${tx(0,16,42,'Body alarm = toilet time','#ff7a45')}`);const LB={s:0};
  const a=b.say('o6a',.5);b.to(R,{hop:.6},.2,a+.4).to(R,{hop:0},.2,a+1.4);

@@ -33,7 +33,7 @@ K.introScene({title:"Jay's Body Alarm",sub:'Part 1: know when to go',lines:['t1'
 {key:'Feel the signal',build(root,b){
  root.innerHTML=lounge();addG(root,tvSVG());const P={p:0,at:null};const tvd=tvDraw(root,P);
  const R=rollie(root,{x:990,y:548,s:.55,hold:0,len:20});
- const J=jay(root,{x:560,y:556,ua:-52,fa:-78,it:1,item:PAD,look:1,mouth:'smile'});
+ const J=jay(root,{x:560,y:556,pu:1,ua:-52,fa:-78,it:1,item:PAD,look:1,mouth:'smile'});
  const ring=alarmRings(root);const A={on:0};
  const lab=addG(root,`<rect x="40" y="130" width="1040" height="110" rx="26" fill="#fff" opacity=".92"/>`+['Full and heavy','Tummy rumble','Wiggly'].map((w,k)=>`<g class="ch">${chip(w,'#ff7a45',300,30)}</g>`).join(''));const CH=[...lab.querySelectorAll('.ch')];const cs=[0,0,0].map(()=>({s:0}));const LB={o:0};
  const a=b.say('a1a',.6);b.to(J,{mouth:'grin'},.3,a+.8);
@@ -44,7 +44,7 @@ K.introScene({title:"Jay's Body Alarm",sub:'Part 1: know when to go',lines:['t1'
 {key:'Pause, go now',build(root,b){
  root.innerHTML=lounge();addG(root,tvSVG());const P={p:0,at:null};const tvd=tvDraw(root,P);
  const R=rollie(root,{x:990,y:548,s:.55,hold:0,len:20});
- const J=jay(root,{x:560,y:556,ua:-52,fa:-78,it:1,item:PAD,look:1,mouth:'oops',brow:1});
+ const J=jay(root,{x:560,y:556,pu:1,ua:-52,fa:-78,it:1,item:PAD,look:1,mouth:'oops',brow:1});
  const ring=alarmRings(root);const A={on:1};
  const a=b.say('a2a',.5);b.set(P,{p:1},a+1.4).fx('click',a+1.4).to(J,{fa:-50,ua:-20},.4,a+2.2).set(J,{it:0},a+2.4).to(R,{sqz:1},.2,a+2.6).to(R,{sqz:0},.2,a+3.2);
  const c=b.say('a2b');b.to(J,{x:880,y:STAND.y,th:90,sh:0,pu:1,ua:8,fa:-12,lean:0,mouth:'smile',brow:0},1,c+.2,'io').fx('swish',c+.3).to(A,{on:0},.4,c+1).to(J,{walk:1},.2,c+1.5).to(J,{x:1700},2,c+1.6,'in').to(R,{hop:1,look:1},.2,c+1.6).to(R,{hop:0},.2,c+3);
