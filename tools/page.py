@@ -3,7 +3,7 @@ import re,html
 src=open('wiping.html').read()
 css=re.search(r'<style>\n(:root.*?)</style>',src,re.S).group(1)
 defs=re.search(r'(<svg width="0" height="0".*?</svg>)',src,re.S).group(1)
-PARTS=[('alarm','Body alarm','Knowing when to go, and getting there'),('sit','Toilet sit','Pants down and the pro sitting position'),('go','Let it go','Peeing and pooping in the toilet'),('wiping','Clean finish','Wiping, step by step'),('fresh','Fresh finish','Flush, get dressed, wash hands')]
+PARTS=[('alarm','Body alarm','Knowing when to go, and getting there'),('sit','Toilet sit','Pants down and the pro sitting position'),('go','Let it go','Peeing and pooping in the toilet'),('wiping','Clean finish','Wiping, step by step'),('fresh','Fresh finish','Get dressed, flush, wash hands')]
 EXTRA_CSS='''.series{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;align-items:center}
 .series a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);background:var(--panel);border:2px solid var(--line);padding:5px 12px 5px 6px;border-radius:999px;font-weight:600;font-size:15px;min-height:40px}
 .series a b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--line);color:var(--ink);font-size:14px}
@@ -184,7 +184,7 @@ GUIDES={
     <li>He pees sitting down, as in Part 2.</li>
     <li>The cartoon shows a cartoon poop in the bowl. It is plain and not silly, to show that this is where poop belongs.</li>
    </ul></div></div></div>'''),
-'fresh':dict(title="Jay's fresh finish",blurb="A short cartoon about the end of the routine: pull up underwear and pants, flush, check clothes, and wash hands properly with Sudsy the soap.",
+'fresh':dict(title="Jay's fresh finish",blurb="A short cartoon about the end of the routine: pull up underwear and pants, flush, wash hands properly with Sudsy the soap, then check clothes in the mirror.",
  chartnote="Keep this by the sink. The handwashing steps are the ones people most often skip.",
  guide=f'''<div class="cols"><div>
    <h3>How to use it</h3><ul>{COMMON_USE}</ul>

@@ -46,16 +46,6 @@ K.introScene({title:"Jay's Fresh Finish",sub:'Part 5: flush, dress, wash',lines:
  const c=b.say('d2b',a+3.3);b.to(J,{lean:0,ua:8,fa:-12,mouth:'grin'},.6,c).to(R,{hop:1,sqz:1},.2,c+.2).to(R,{hop:0,sqz:0},.3,c+1.6).to(W,{o:0},.6,c+1.4);
  return t=>{drawRoom(t);setT(wh,`translate(640 500) scale(${W.s}) translate(-640 -500)`);op(wh,W.o*(.75+.25*Math.sin(t*12)))}}},
 
-{key:'Check clothes',build(root,b){
- root.innerHTML=closeBG('#f3ecff','#e4d9fb');
- const J=mirrorJay(root,{...STAND,x:600,y:390,s:.85,mouth:'smile'});
- const items=['Pants all the way up','Shirt straight'];
- const CK=addG(root,items.map(w=>`<g><rect x="-280" y="-50" width="560" height="100" rx="26" fill="#fff"/><g class="c" transform="translate(-220 0)">${check(28)}</g>${tx(-180,12,32,w,'#11313a',700,'start')}</g>`).join(''));const CG=[...CK.children],cs=items.map(()=>({o:0,c:0}));
- const lg=addG(root,`<rect x="-230" y="-56" width="460" height="112" rx="30" fill="#ff7a45"/>${tx(0,16,44,'Looking good!','#fff')}`);const LG={s:0};
- const a=b.say('d3a',.4);b.to(J,{look:1,lookY:1,head:10},.4,a+.6).to(cs[0],{o:1},.3,a+2.2).to(cs[0],{c:1},.3,a+2.8).fx('tick',a+2.8).to(J,{ua:-40,fa:-60},.4,a+3.2).to(cs[1],{o:1},.3,a+3.6).to(cs[1],{c:1},.3,a+4.2).fx('tick',a+4.2).to(J,{ua:8,fa:-12,look:0,lookY:0,head:0},.4,a+4.4);
- const c=b.say('d3b');b.to(J,{mouth:'grin',head:-6},.3,c+1.2).to(LG,{s:1},.4,c+1.3,'back').fx('sparkle',c+1.3).to(J,{ua:-150,fa:-20,wave:1},.4,c+1.5).to(J,{ua:8,fa:-12,wave:0},.4,c+3);
- return t=>{J.draw(t);CG.forEach((g,k)=>{setT(g,`translate(1220 ${240+k*140})`);op(g,cs[k].o);setT(g.querySelector('.c'),`translate(-220 0) scale(${cs[k].c})`)});setT(lg,`translate(1220 640) scale(${LG.s})`)}}},
-
 {key:'Water and soap',build(root,b){
  const st={};const {S,draw}=sink(root,st);
  const a=b.say('d4a',.4);b.to(S,{hop:1},.2,a).to(S,{hop:0},.2,a+1.2).to(st,{w:1},.4,a+2.2).fx('water',a+2.2);
@@ -85,6 +75,16 @@ K.introScene({title:"Jay's Fresh Finish",sub:'Part 5: flush, dress, wash',lines:
  const c=b.say('d6b');b.to(st,{tw:0},.7,c+.2,'out').to(st,{dry:1},.2,c+.8).to(st,{dry:0},.2,c+2.6).to(st,{tw:1000},.7,c+2.8,'in').fx('ding',c+3.5).to(S,{hop:1},.2,c+3.5).to(S,{hop:0},.2,c+4.5).wait(.4);
  return draw}},
 
+{key:'Check clothes',build(root,b){
+ root.innerHTML=closeBG('#f3ecff','#e4d9fb');
+ const J=mirrorJay(root,{...STAND,x:600,y:390,s:.85,mouth:'smile'});
+ const items=['Pants all the way up','Shirt straight'];
+ const CK=addG(root,items.map(w=>`<g><rect x="-280" y="-50" width="560" height="100" rx="26" fill="#fff"/><g class="c" transform="translate(-220 0)">${check(28)}</g>${tx(-180,12,32,w,'#11313a',700,'start')}</g>`).join(''));const CG=[...CK.children],cs=items.map(()=>({o:0,c:0}));
+ const lg=addG(root,`<rect x="-230" y="-56" width="460" height="112" rx="30" fill="#ff7a45"/>${tx(0,16,44,'Looking good!','#fff')}`);const LG={s:0};
+ const a=b.say('d3a',.4);b.to(J,{look:1,lookY:1,head:10},.4,a+.6).to(cs[0],{o:1},.3,a+2.2).to(cs[0],{c:1},.3,a+2.8).fx('tick',a+2.8).to(J,{ua:-40,fa:-60},.4,a+3.2).to(cs[1],{o:1},.3,a+3.6).to(cs[1],{c:1},.3,a+4.2).fx('tick',a+4.2).to(J,{ua:8,fa:-12,look:0,lookY:0,head:0},.4,a+4.4);
+ const c=b.say('d3b');b.to(J,{mouth:'grin',head:-6},.3,c+1.2).to(LG,{s:1},.4,c+1.3,'back').fx('sparkle',c+1.3).to(J,{ua:-150,fa:-20,wave:1},.4,c+1.5).to(J,{ua:8,fa:-12,wave:0},.4,c+3);
+ return t=>{J.draw(t);CG.forEach((g,k)=>{setT(g,`translate(1220 ${240+k*140})`);op(g,cs[k].o);setT(g.querySelector('.c'),`translate(-220 0) scale(${cs[k].c})`)});setT(lg,`translate(1220 640) scale(${LG.s})`)}}},
+
 {key:'Last look',build(root,b){
  const {J,R,L,drawRoom}=room(root,{j:{x:1000,f:-1,...STAND,mouth:'smile'},lid:90});
  const door=addG(root,`<rect x="1440" y="140" width="160" height="620" fill="#7a5a3a"/><g class="dp"><rect x="0" y="0" width="150" height="610" rx="4" fill="#c4976a"/><rect x="14" y="24" width="122" height="250" rx="8" fill="rgba(0,0,0,.08)"/><rect x="14" y="320" width="122" height="260" rx="8" fill="rgba(0,0,0,.08)"/><circle cx="22" cy="330" r="11" fill="#e8d26a"/></g>`);const DP=door.querySelector('.dp');
@@ -95,6 +95,6 @@ K.introScene({title:"Jay's Fresh Finish",sub:'Part 5: flush, dress, wash',lines:
  const c=b.say('d7b');b.to(J,{f:1,look:0,lookY:0,head:0},.4,c+.2).to(J,{ua:-60,fa:-10},.3,c+.6).to(st,{dr:.12},.6,c+.8,'io').fx('door',c+.9).to(J,{ua:8,fa:-12},.3,c+1.2).set(J,{walk:1},c+1.3).to(J,{x:1650},1.4,c+1.3,'in').fx('click',c+2.8).to(st,{d:.7},.25,c+2.8).to(R,{sqz:1},.2,c+3).wait(1.2);
  return t=>{drawRoom(t);setT(DP,`translate(1445 145) scale(${st.dr} 1)`);setT(CK[0],`translate(495 245) scale(${ck[0].s})`);setT(CK[1],`translate(650 510) scale(${ck[1].s})`);op(dark,st.d)}}},
 
-K.recapScene({words:['Underwear up','Pants up','Flush','Check clothes','Water, soap','Scrub for 20','Rinse, dry','Light off'],ids:['r1','r2','r3','r4','r5','r6','r7','r8'],intro:'e1',outro:['e2','e3'],sudsy:{x:1060,y:680,s:.75}})
+K.recapScene({words:['Underwear up','Pants up','Flush','Water, soap','Scrub for 20','Rinse, dry','Check clothes','Light off'],ids:['r1','r2','r3','r4','r5','r6','r7','r8'],intro:'e1',outro:['e2','e3'],sudsy:{x:1060,y:680,s:.75}})
 ]},
 snapAt:{7:6}};
