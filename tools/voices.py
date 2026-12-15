@@ -14,43 +14,74 @@ def trim(a,sr,th=0.01):
     idx=np.where(np.abs(a)>th)[0]
     if len(idx)==0: return a
     return a[max(0,idx[0]-int(.03*sr)):idx[-1]+int(.12*sr)]
-def stretch_pauses(a,sr,text):
-    # Lengthen the natural gaps at sentence ends (and a little at commas) by inserting silence
-    # in the middle of each already-silent gap, so there are no clicks or joins.
-    n_sent=len([p for p in re.split(r'(?<=[.!?:])\s+',text.strip()) if p])-1
-    n_comma=text.count(',')
-    if n_sent+n_comma<=0: return a
-    hop=int(sr*.01);e=np.array([np.sqrt(np.mean(a[i:i+hop]**2)) for i in range(0,len(a)-hop,hop)])
-    quiet=e<max(.004,e.max()*.03)
-    gaps=[];i=0
-    while i<len(quiet):
-        if quiet[i]:
+REPORT=[]
+HOP=240  # 10 ms at 24 kHz
+def gaps_of(a,minf):
+    e=np.array([np.sqrt(np.mean(a[i:i+HOP]**2)) for i in range(0,len(a)-HOP,HOP)])
+    q=e<max(.004,e.max()*.03);g=[];i=0
+    while i<len(q):
+        if q[i]:
             j=i
-            while j<len(quiet) and quiet[j]: j+=1
-            if i>5 and j<len(quiet)-5 and j-i>=4: gaps.append((j-i,i,j))
+            while j<len(q) and q[j]: j+=1
+            if i>5 and j<len(q)-5 and j-i>=minf: g.append((i,j))
             i=j
         else: i+=1
-    gaps.sort(reverse=True)
-    pick=gaps[:n_sent+n_comma]
-    longest=set(g[1] for g in gaps[:n_sent])
+    return g
+def say(text,voice,speed):
+    a,sr=k.create(text,voice=voice,speed=speed,lang='en-us'); return trim(a,sr,0.004)
+def build(text,voice,speed):
+    # Pauses go ONLY where the voice already paused at a punctuation mark. Each sentence end is located
+    # by timing each sentence on its own (accurate to ~0.2 s) and needs a real silence of >=0.12 s there;
+    # gaps inside phrases or words ("favourite book", the t in "shut") are shorter and never touched.
+    # If the voice ran two sentences together, the line is split there and the parts joined with a pause.
+    sents=[x for x in re.split(r'(?<=[.!?:;])\s+',text.strip()) if x]
+    a=say(text,voice,speed);D=len(a)//HOP
+    found=[];split=[]
+    if len(sents)>1:
+        ds=[len(say(x,voice,speed)) for x in sents];cum=np.cumsum(ds)[:-1]/sum(ds)*D
+        G=gaps_of(a,12);win=max(25,.05*D);lo=-1
+        for n_,b in enumerate(cum):
+            c=[g for g in G if g[0]>lo and abs((g[0]+g[1])/2-b)<=win]
+            if c: g=max(c,key=lambda g:(g[1]-g[0])-.5*abs((g[0]+g[1])/2-b));found.append(g);lo=g[1]
+            else: split.append(n_)
+    if split:
+        parts=[];st=0
+        for n_ in split: parts.append(' '.join(sents[st:n_+1]));st=n_+1
+        parts.append(' '.join(sents[st:]))
+        REPORT.append(('SPLIT',text,' || '.join(parts)))
+        out=[]
+        for i,pt in enumerate(parts):
+            if i: out.append(np.zeros(int(24000*.45),dtype=np.float32))
+            out.append(build(pt,voice,speed))
+        return np.concatenate(out)
+    # commas: lengthen a little, only at a real >=0.15 s gap near the comma's place within its sentence
+    ins=[((g[0]+g[1])//2*HOP,.42) for g in found]
+    bounds=[0]+[(g[0]+g[1])/2 for g in found]+[D]
+    G=gaps_of(a,15);off=0
+    for si,x in enumerate(sents):
+        t0,t1=bounds[si],bounds[si+1]
+        for m in re.finditer(r',(?=\s)',x):
+            exp=t0+(t1-t0)*(m.start()+1)/len(x)
+            c=[g for g in G if g not in found and abs((g[0]+g[1])/2-exp)<=max(20,.1*(t1-t0))]
+            if c: g=max(c,key=lambda g:g[1]-g[0]);found.append(g);ins.append(((g[0]+g[1])//2*HOP,.12));REPORT.append(('comma',x[:m.start()+1]+'|'+x[m.start()+1:],g[1]-g[0]))
+    for g in found[:len(sents)-1]: REPORT.append(('sent',text,g[1]-g[0]))
     out=[];last=0
-    for L_,i,j in sorted(pick,key=lambda g:g[1]):
-        mid=((i+j)//2)*hop
-        out.append(a[last:mid]);out.append(np.zeros(int(sr*(.42 if i in longest else .12)),dtype=a.dtype));last=mid
+    for mid,sec in sorted(ins):
+        out.append(a[last:mid]);out.append(np.zeros(int(24000*sec),dtype=a.dtype));last=mid
     out.append(a[last:]);return np.concatenate(out)
 for key,val in L[name].items():
     spk,text=(val if isinstance(val,tuple) else ('R',val))
-    sig=f'{spk}|{text}|whole-pauses'
+    sig=f'{spk}|{text}|aligned-pauses3'
     if key in old and old[key]['sig']==sig: out[key]=old[key]; continue
     voice,speed=V[spk]
     # whole line in one take: natural pauses and intonation between sentences
-    a,sr=k.create(text,voice=voice,speed=speed,lang='en-us'); a=trim(a,sr,0.004)
-    a=stretch_pauses(a,sr,text)
+    a=build(text,voice,speed); sr=24000
     a=a/max(1e-6,np.abs(a).max())*0.89
     buf=io.BytesIO(); sf.write(buf,a,sr,format='WAV'); 
     mp3=subprocess.run(['ffmpeg','-loglevel','error','-f','wav','-i','-','-ac','1','-ar','24000','-b:a','48k','-f','mp3','-'],input=buf.getvalue(),capture_output=True).stdout
     out[key]={'d':round(len(a)/sr,2),'c':text,'s':'data:audio/mpeg;base64,'+base64.b64encode(mp3).decode(),'sig':sig,'v':spk}
     print(key,out[key]['d'],flush=True)
 json.dump(out,open(cache,'w'))
+open(f'/tmp/fix/report_{name}.txt','w').write('\n'.join('\t'.join(map(str,r)) for r in REPORT))
 clips={k2:dict({'d':v['d'],'c':v['c'],'s':v['s']},**({'v':'S'} if v['sig'].startswith('S|') else {})) for k2,v in out.items()}
 open(f'/home/user/repo/{name}-audio.js','w').write('window.CLIPS='+json.dumps(clips,separators=(',',':'))+';\n')
