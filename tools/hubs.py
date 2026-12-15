@@ -1,7 +1,7 @@
 # Builds index.html (all series), routine.html and own.html (series hubs), own-plan.html and own-chart.html.
 import re,html,sys,os
 sys.path.insert(0,os.path.dirname(__file__))
-from page import PARTS,OWN,AWAY,css,EXTRA_CSS,series
+from page import PARTS,OWN,AWAY,DRESS,css,EXTRA_CSS,series
 src=open('wiping.html').read()
 inst=re.search(r'(<script>\n\(function\(\)\{const b=document.getElementById\(\'inst\'\).*?</script>)',src,re.S).group(1)
 HEAD='''<!DOCTYPE html>
@@ -60,6 +60,7 @@ write('index.html',"Jay & Rollie toilet lessons","Cartoon lessons that teach toi
 {card('routine.html','wiping','5 cartoons',"Jay's toilet routine","The whole routine, from noticing the body signal to washing hands.")}
 {card('own.html','buzzer','2 cartoons + plan + chart','Going on my own','Going to the toilet by himself, when the buzzer says or his body tells him, and staying dry.',alt=True)}
 {card('away.html','out','2 cartoons + cards','Toilets away from home','Finding and using the toilet at the shops, school or anywhere: signs, asking, stalls, loud dryers.')}
+{card('dressing.html','dress','2 cartoons + checklist','Dressing myself','Getting dressed in order, the right way round, plus zips, buttons and straps.',alt=True)}
 </div>
 </div></header>
 <section class="band guide"><div class="wrap">
@@ -68,6 +69,7 @@ write('index.html',"Jay & Rollie toilet lessons","Cartoon lessons that teach toi
   <li><b>Toilet routine</b> teaches what to do once he is in the bathroom.</li>
   <li><b>Going on my own</b> teaches him to get there by himself, on time. Start it alongside the routine if accidents are the main problem.</li>
   <li><b>Toilets away from home</b> takes the routine out of the house, once it is going well at home.</li>
+  <li><b>Dressing myself</b> covers getting dressed alone, which also makes toilet trips quicker.</li>
  </ul></div><div><ul>
   <li>Stars are shared across all lessons and saved on this device.</li>
   <li>Each cartoon also comes as an MP4 video for sharing.</li>
@@ -317,3 +319,44 @@ write('away-cards.html','Toilets away from home: cards and checklist',"Printable
 </div>
 </div></header>
 ''',extra=CARDS_CSS)
+
+# dressing hub
+dc=''.join(card(f'{pid}.html',pid,f'Part {i}',t,d,did=pid) for i,(pid,t,d) in enumerate(DRESS,1))
+dc+=card('dress-chart.html','dresschart','Print','Dressing checklist','A picture checklist for the wardrobe door, with a tick for each day.',alt=True)
+write('dressing.html','Dressing myself',"Cartoons and a picture checklist for getting dressed independently.",f'''<header class="band"><div class="wrap">
+<nav class="series"><a class="home" href="./">All series</a></nav>
+<h1>Dressing myself</h1>
+{INSTALL}
+<p>Getting dressed alone, in the right order and the right way round. Two cartoons for him, plus a picture checklist for the wardrobe door.</p>
+<div class="cards">{dc}</div>
+</div></header>
+<section class="band guide"><div class="wrap">
+ <h2>For parents and teachers</h2>
+ <div class="cols"><div><ul>
+  <li>Start with Part 1. Part 2 is the fiddly finger work, so practise it a little each day at a calm time.</li>
+  <li>Easy clothes make a big difference while learning: elastic waists, wide necks, strap shoes.</li>
+ </ul></div><div><ul>
+  <li>Teach from the end: you do everything except the last step, and he finishes. Then the last two steps, and so on.</li>
+  <li>Allow extra time in the morning, so nobody has to rush him.</li>
+ </ul></div></div>
+</div></section>
+''')
+steps=['Lay it out','Underwear: tag at the back','Sit for trousers','Socks: heel on heel','T-shirt: head, arm, arm','Inside out? Flip it','Hoodie, then smiley shoes','Mirror check']
+dh=''.join(f'<th>{d}</th>' for d in days)
+rowsd=''.join(f'<tr><th><img src="thumbs/steps/dress-{k}.jpg" alt="" width="160" height="90"><span><b>{k}</b> {w}</span></th>'+'<td><span class="tk"></span></td>'*7+'</tr>' for k,w in enumerate(steps,1))
+DC_CSS='''.dc{border-collapse:separate;border-spacing:4px;width:100%}.dc th,.dc td{text-align:center}.dc thead th{font-weight:800}
+.dc tbody th{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;color:#11313a;border-radius:14px;padding:6px;font-size:18px}
+.dc img{border-radius:10px;width:160px;height:auto;flex:none}.dc b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;margin-right:4px}
+.dc td{background:#fff;border-radius:12px;min-width:40px}.tk{display:inline-block;width:30px;height:30px;border:3px solid #9fb0bb;border-radius:8px}
+.printbtn{background:var(--accent);color:#fff}
+@media(max-width:700px){.dc img{width:90px}.dc tbody th{font-size:14px}.tk{width:20px;height:20px}}
+@media print{@page{size:A4 portrait;margin:10mm}.series,.printbtn,#inst,#instTip{display:none!important}body{background:#fff;color:#000}.band{padding:0}.dc tbody th{font-size:14px;padding:3px;border:1px solid #ccc}.dc td{border:1px solid #ccc}.dc img{width:120px}}'''
+write('dress-chart.html','Dressing checklist',"A printable picture checklist for getting dressed.",f'''<header class="band"><div class="wrap">
+{series('dress-chart.html')}
+<div hidden>{INSTALL}</div>
+<h1>My dressing checklist</h1>
+<p>Print it and stick it inside the wardrobe door. He points to or ticks each step as he goes. Tick a box for each day he gets dressed by himself.</p>
+<button class="printbtn" onclick="print()">Print</button>
+<table class="dc"><thead><tr><th></th>{dh}</tr></thead><tbody>{rowsd}</tbody></table>
+</div></header>
+''',extra=DC_CSS)

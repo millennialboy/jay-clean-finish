@@ -22,9 +22,11 @@ button.nqo.right{border-color:#2563eb}button.nqo.wrong{border-color:#d64045;opac
 '''
 OWN=[('buzzer','Toilet buzzer','Going when the buzzer says, all by himself'),('dry','Staying dry','Dry checks, going early, going out, accidents')]
 AWAY=[('out','Find the toilet','Signs, arrows, asking for help, the right door'),('stall','Stall pro','Lock, seat check, loud flushes, sensor taps, dryers')]
+DRESS=[('dress','Get dressed','Order, tags, trousers, socks, inside out, shoes'),('zip','Zips and buttons','Elastic, buttons, zips, hoodie zips, straps')]
 SERIES={'routine':dict(hub='routine.html',name="Jay's toilet routine",parts=PARTS,extras=[]),
         'own':dict(hub='own.html',name='Going on my own',parts=OWN,extras=[('own-plan.html','Parent plan'),('own-chart.html','Star chart')]),
-        'away':dict(hub='away.html',name='Toilets away from home',parts=AWAY,extras=[('away-cards.html','Cards and checklist')])}
+        'away':dict(hub='away.html',name='Toilets away from home',parts=AWAY,extras=[('away-cards.html','Cards and checklist')]),
+        'dressing':dict(hub='dressing.html',name='Dressing myself',parts=DRESS,extras=[('dress-chart.html','Dressing checklist')])}
 def group(cur):
     for k,v in SERIES.items():
         if cur in [p[0] for p in v['parts']] or cur in [e[0] for e in v['extras']]: return v
@@ -298,6 +300,42 @@ GUIDES['stall']=dict(title="Jay, stall pro",blurb="A short cartoon about using a
    <div class="guess"><h3><span class="tag">Guess</span>What this part assumes</h3><ul>
     <li>He carries a small bag. If not, skip the hook step.</li>
     <li>"Back to your grown-up" means the meeting spot you agreed, right outside the toilet.</li>
+   </ul></div></div></div>''')
+GUIDES['dress']=dict(title="Jay gets dressed",blurb="A short cartoon about getting dressed in order: lay it out, tag at the back, sit for trousers, heel on heel, head-arm-arm, fixing inside-out clothes, smiley shoes and a mirror check.",
+ chartnote="Print this and stick it inside his wardrobe door, at his eye level.",
+ guide=f'''<div class="cols"><div>
+   <h3>How to use it</h3><ul>{COMMON_USE}</ul>
+   <h3>Set it up for success</h3><ul>
+    <li>Lay the clothes out the night before, in order, left to right. Later he does the laying out himself.</li>
+    <li>Choose easy clothes while learning: elastic waists, wide necks, slip-on or strap shoes, socks with a coloured heel.</li>
+    <li>Mark the back of clothes if tags are cut out or hard to find: a dot of fabric pen or a small iron-on label.</li>
+    <li>Put a sticker cut in half inside his shoes (one half each, on the inner side), so the right pair makes a whole picture.</li>
+   </ul></div><div>
+   <h3>Teaching tips</h3><ul>
+    <li>Try backward chaining: you do every step except the last, and he finishes. Then he does the last two, and so on. Every time ends with success.</li>
+    <li>Sitting down for trousers, socks and shoes keeps him steady and calm.</li>
+    <li>Use the <a href="dress-chart.html">dressing checklist</a> on the wardrobe door. He ticks or points as he goes.</li>
+    <li>Give him time. Getting dressed alone, even slowly, is the goal. Build in 10 extra minutes in the morning.</li>
+   </ul>
+   <div class="guess"><h3><span class="tag">Guess</span>What this part assumes</h3><ul>
+    <li>His clothes are underwear, trousers, socks, a T-shirt and a hoodie. Change the order on the checklist to match what he wears, for example a school uniform.</li>
+   </ul></div></div></div>''')
+GUIDES['zip']=dict(title="Jay's zips and buttons",blurb="A short cartoon about the fiddly parts: elastic waists, trouser buttons and zips, hoodie zips and shoe straps, with plenty of practice and no rush.",
+ chartnote="Keep this near where he practises.",
+ guide=f'''<div class="cols"><div>
+   <h3>How to use it</h3><ul>{COMMON_USE}</ul>
+   <h3>Practice without pressure</h3><ul>
+    <li>Practise on clothes laid on a table or on your lap first, where he can see his hands. Then on himself.</li>
+    <li>Start with big buttons and chunky zips. Move to smaller ones as his fingers get better.</li>
+    <li>Short, daily practice at a calm time works better than practising when you are about to leave.</li>
+   </ul></div><div>
+   <h3>Make it easier</h3><ul>
+    <li>Add a zip pull (a ring or a loop of ribbon) to small zips.</li>
+    <li>Choose elastic-waist trousers and strap shoes while he learns. Add buttons and laces later.</li>
+    <li>The trouser zip check ("zip up!") is part of leaving the toilet. Practise it every time.</li>
+   </ul>
+   <div class="guess"><h3><span class="tag">Guess</span>What this part assumes</h3><ul>
+    <li>Shoelaces are left out on purpose. Strap or slip-on shoes are fine for now; laces can come much later.</li>
    </ul></div></div></div>''')
 if __name__=='__main__':
     for pid,g in GUIDES.items():
