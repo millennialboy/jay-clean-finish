@@ -5,8 +5,12 @@
 const NS='http://www.w3.org/2000/svg';
 const $=id=>document.getElementById(id);
 const CL=Object.assign(window.CLIPS||{},window.QCLIPS||{});
-const dur=id=>CL[id]?CL[id].d:1;
-const capOf=id=>CL[id]?CL[id].c:'';
+// the child's own name (Make it yours): typed name for words, recorded name for Rollie's voice
+let nameBuf=null;const PZ=window.PERSONAL;const kidName=()=>PZ&&!REC?PZ.name():'';
+const withName=t=>{const n=kidName();return n&&t?t.replace(/\bJay\b/g,n):t};
+const named=id=>!!(nameBuf&&CL[id]&&CL[id].n);
+const dur=id=>!CL[id]?1:named(id)?CL[id].n.reduce((a,p)=>a+(p==='NAME'?nameBuf.duration+.15:(CL[p]?CL[p].d+.06:0)),0):CL[id].d;
+const capOf=id=>CL[id]?withName(CL[id].c):'';
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const E={lin:p=>p,io:p=>p<.5?2*p*p:1-(((-2*p+2)**2)/2),out:p=>1-((1-p)**3),in:p=>p*p*p,back:p=>{const c=1.70158;return 1+(c+1)*((p-1)**3)+c*((p-1)**2)}};
 const REC=/[?&]rec\b/.test(location.search);
@@ -454,7 +458,7 @@ async function setupAudio(AC){
  if(!REC)$('startTxt').textContent='Watch';
 }
 async function initAudio(){if(ctx)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=new AC();await setupAudio();if(typeof loadName==='function')await loadName()}
-function voice(id){if(!ctx||!bufs[id])return;const s=ctx.createBufferSource();s.buffer=bufs[id];s.connect(vbus);s.start(now());live.push(s);
+function voice(id){if(!REC&&named(id)){seq(CL[id].n);return}if(!ctx||!bufs[id])return;const s=ctx.createBufferSource();s.buffer=bufs[id];s.connect(vbus);s.start(now());live.push(s);
  if(REC){vlist.push({id,t0:renderT,end:renderT+bufs[id].duration});return}
  voiceActive++;duck();s.onended=()=>{voiceActive=Math.max(0,voiceActive-1);duck();live=live.filter(x=>x!==s)}}
 function duck(){if(!mbus)return;mbus.gain.setTargetAtTime(musicOn&&(playing||REC)?(voiceActive>0?.06:.16):0,now(),.15)}
@@ -578,7 +582,7 @@ const K={NS,$,dur,capOf,clamp,E,RM,PORC,bathBG,closeBG,toiletSVG,lidSVG,padSVG,h
 const scenes=L.scenes(K);
 const NSTEP=scenes.length-2;
 const svgRoot=$('root');let cur=0,inst=null,gT=0,lastF=0,started=false,earned=false;
-function build(i,root){root.innerHTML='';const tl=TL();const b=B(tl);const draw=scenes[i].build(root,b);return{tl,draw}}
+function build(i,root){root.innerHTML='';const tl=TL();const b=B(tl);const draw=scenes[i].build(root,b);if(kidName())root.querySelectorAll('text,tspan').forEach(t=>{if(!t.children.length&&/\bJay\b/.test(t.textContent))t.textContent=withName(t.textContent)});return{tl,draw}}
 function go(i,autoplay){
  document.querySelectorAll('.yt').forEach(e=>e.remove());stopVoices();cur=clamp(i,0,scenes.length-1);inst=build(cur,svgRoot);sceneT=0;caption('');
  const s=scenes[cur];$('pill').textContent=s.key;$('pill').classList.toggle('hide',!s.key);
@@ -661,14 +665,17 @@ if($('nqNow')&&NSTEP>2){
 const QZ=(!REC&&L.quiz)?L.quiz(K):{};let quizOn=Object.keys(QZ).length>0;const asked={};
 const pickOne=a=>a[Math.floor(Math.random()*a.length)];
 const YES=['qyes1','qyes2','qyes3'],NO=['qno1','qno2'];
-let nameBuf=null;const PZ=window.PERSONAL;const kidName=()=>PZ?PZ.name():'';
+
 async function loadName(){nameBuf=null;if(!ctx||!PZ||REC)return;try{const a=await PZ.audio();if(a)nameBuf=await new Promise((res,rej)=>ctx.decodeAudioData(a.slice(0),res,rej))}catch(e){nameBuf=null}}
 if(PZ)PZ.onChange(loadName);
 // play clips one after another; 'NAME' is the child's recorded name. Returns the total length in seconds.
-function talk(x){const ids=(Array.isArray(x)?x:[x]).filter(id=>id==='NAME'?nameBuf:(CL[id]&&bufs[id]));if(!ctx||!ids.length)return 0;stopVoices();ctx.resume();speaker='R';
- caption(ids.map((id,i)=>id==='NAME'?(kidName()||'')+(i<ids.length-1&&ids[i+1].startsWith('qn_turn')?',':'!'):capOf(id)).join(' ').replace(/ ([!,])/g,'$1'));
+function seq(list){const ids=list.flatMap(id=>id!=='NAME'&&named(id)?CL[id].n:[id]).filter(id=>id==='NAME'?nameBuf:bufs[id]);if(!ctx||!ids.length)return 0;
  let t=now()+.03;const t0=t;for(const id of ids){const b=id==='NAME'?nameBuf:bufs[id];const sN=ctx.createBufferSource();sN.buffer=b;sN.connect(vbus);sN.start(t);live.push(sN);voiceActive++;sN.onended=()=>{voiceActive=Math.max(0,voiceActive-1);duck();live=live.filter(z=>z!==sN)};t+=b.duration+(id==='NAME'?.15:.06)}
  duck();return t-t0}
+// play clips one after another; 'NAME' is the child's recorded name. Returns the total length in seconds.
+function talk(x){const ids=(Array.isArray(x)?x:[x]).filter(id=>id==='NAME'?nameBuf:(CL[id]&&bufs[id]));if(!ctx||!ids.length)return 0;stopVoices();ctx.resume();speaker='R';
+ caption(ids.map((id,i)=>id==='NAME'?(kidName()||'')+(i<ids.length-1&&ids[i+1].startsWith('qn_turn')?',':'!'):capOf(id)).join(' ').replace(/ ([!,])/g,'$1'));
+ return seq(ids)}
 const praise=()=>nameBuf?pickOne([['qn_yes1','NAME'],['qn_yes2','NAME'],['qn_yes3','NAME']]):[pickOne(YES)];
 function quizFor(k){return quizOn&&QZ[k]&&!asked[k]?QZ[k]:null}
 function showQuiz(k){const Q=QZ[k];asked[k]=1;playing=false;$('play').textContent='Play';duck();

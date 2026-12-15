@@ -5,7 +5,7 @@ css=re.search(r'<style>\n(:root.*?)</style>',src,re.S).group(1)
 defs=re.search(r'(<svg width="0" height="0".*?</svg>)',src,re.S).group(1)
 PARTS=[('alarm','Body alarm','Knowing when to go, and getting there'),('sit','Toilet sit','Pants down and the pro sitting position'),('go','Let it go','Peeing and pooping in the toilet'),('wiping','Clean finish','Wiping, step by step'),('fresh','Fresh finish','Get dressed, flush, wash hands')]
 PANEL='''<div class="me" data-personal>
- <p class="me-lead">Type and record your child&#39;s name. Rollie will say it in the questions and when cheering. It is saved only on this phone or computer and never uploaded.</p>
+ <p class="me-lead">Make your child the star: type and record their name, and the cartoons use it instead of Jay, in the words on screen and in Rollie&#39;s voice. It is saved only on this phone or computer and never uploaded.</p>
  <div class="row"><label for="meName">Name</label><input id="meName" class="me-name" maxlength="20" autocomplete="off" placeholder="Your child&#39;s name"></div>
  <div class="row"><button class="me-go">Record the name</button><button class="me-play" hidden>Play</button><button class="me-del" hidden>Delete</button></div>
  <p class="me-st" aria-live="polite"></p>

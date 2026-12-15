@@ -72,21 +72,42 @@ def build(text,voice,speed):
     for mid,sec in sorted(ins):
         out.append(a[last:mid]);out.append(np.zeros(int(24000*sec),dtype=a.dtype));last=mid
     out.append(a[last:]);return np.concatenate(out)
-for key,val in L[name].items():
-    spk,text=(val if isinstance(val,tuple) else ('R',val))
+def gen(key,spk,text):
     said=text
     for pat,rep in SOUNDS.items(): said=re.sub(pat,rep,said)
     sig=f'{spk}|{text}|aligned-pauses3'+('' if said==text else '|'+said)
-    if key in old and old[key]['sig']==sig: out[key]=old[key]; continue
+    if key in old and old[key]['sig']==sig: out[key]=old[key]; return
     voice,speed=V[spk]
     # whole line in one take: natural pauses and intonation between sentences
     a=build(text,voice,speed); sr=24000
     a=a/max(1e-6,np.abs(a).max())*0.89
-    buf=io.BytesIO(); sf.write(buf,a,sr,format='WAV'); 
+    buf=io.BytesIO(); sf.write(buf,a,sr,format='WAV')
     mp3=subprocess.run(['ffmpeg','-loglevel','error','-f','wav','-i','-','-ac','1','-ar','24000','-b:a','48k','-f','mp3','-'],input=buf.getvalue(),capture_output=True).stdout
     out[key]={'d':round(len(a)/sr,2),'c':text,'s':'data:audio/mpeg;base64,'+base64.b64encode(mp3).decode(),'sig':sig,'v':spk}
     print(key,out[key]['d'],flush=True)
+# A line that says "Jay" also gets its pieces around the name, so the web page can put the
+# child's own recorded name in Jay's place ('n' lists the pieces, NAME = the recording).
+def name_parts(text):
+    t=re.sub(r"\bJay's\b",'the',text);t=re.sub(r'(^|[.!?]\s+)the\b',lambda m:m.group(1)+'The',t)
+    bits=re.split(r'\bJay\b',t);seq=[]
+    for i,bit in enumerate(bits):
+        if i: seq.append('NAME')
+        bit=re.sub(r'^[\s,.!?:;]+','',bit).strip()
+        if re.search(r'[A-Za-z]',bit):
+            if bit[0].islower() and i==0: bit=bit[0].upper()+bit[1:]
+            seq.append(bit)
+    return seq
+NPARTS={}
+for key,val in L[name].items():
+    spk,text=(val if isinstance(val,tuple) else ('R',val))
+    gen(key,spk,text)
+    if spk=='R' and re.search(r'\bJay\b',text):
+        seq=[];j=0
+        for part in name_parts(text):
+            if part=='NAME': seq.append('NAME');continue
+            j+=1;pk=f'{key}~{j}';gen(pk,spk,part);seq.append(pk)
+        NPARTS[key]=seq
 json.dump(out,open(cache,'w'))
 open(f'/tmp/fix/report_{name}.txt','w').write('\n'.join('\t'.join(map(str,r)) for r in REPORT))
-clips={k2:dict({'d':v['d'],'c':v['c'],'s':v['s']},**({'v':v['sig'][0]} if v['sig'][0]!='R' else {})) for k2,v in out.items()}
+clips={k2:dict({'d':v['d'],'c':v['c'],'s':v['s']},**({'v':v['sig'][0]} if v['sig'][0]!='R' else {}),**({'n':NPARTS[k2]} if k2 in NPARTS else {})) for k2,v in out.items()}
 open(f'/home/user/repo/{name}-audio.js','w').write(('window.QCLIPS=' if name=='quiz' else 'window.CLIPS=')+json.dumps(clips,separators=(',',':'))+';\n')

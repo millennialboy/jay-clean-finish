@@ -50,6 +50,13 @@ function ui(box){
    catch(e){say("Sorry, that didn't work in this browser. Try Safari or Chrome.")}};
   mr.start();go.disabled=true;box.classList.add('rec');say('Say the name now, clearly, once...');setTimeout(()=>{if(mr.state!=='inactive')mr.stop()},REC_MS)};
 }
-const boot=()=>document.querySelectorAll('[data-personal]').forEach(ui);
+// words on the page: Jay -> the child's name (the original text is kept, so clearing the name brings Jay back)
+const orig=new Map();
+function applyName(){const n=P.name();
+ if(!orig.size){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:t=>{const p=t.parentElement;if(!p||p.closest('script,style,textarea,svg,.me'))return NodeFilter.FILTER_REJECT;return /\bJay\b/.test(t.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});let t;while((t=w.nextNode()))orig.set(t,t.nodeValue);
+  if(/\bJay\b/.test(document.title))orig.set('title',document.title)}
+ orig.forEach((v,t)=>{const nv=n?v.replace(/\bJay\b/g,n):v;if(t==='title')document.title=nv;else t.nodeValue=nv})}
+listeners.push(applyName);
+const boot=()=>{applyName();document.querySelectorAll('[data-personal]').forEach(ui)};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
