@@ -229,6 +229,12 @@ L['quiz']=dict(
  qno1="Hmm, not that one. Try again!",
  qno2="Nearly! Have another look.",
  qorderdone="You did it! All the steps, in the right order. Three stars!",
+ qn_yes1="Great job,",
+ qn_yes2="Yes! Well done,",
+ qn_yes3="That's right,",
+ qn_turn="your turn!",
+ qn_done1="You did it,",
+ qn_done2="All the steps, in the right order. Three stars!",
 )
 L['dry']=dict(
  t1="Rollie here! Jay is going to the toilet on his own. Now, let's keep those pants dry, all day long.",

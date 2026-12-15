@@ -453,7 +453,7 @@ async function setupAudio(AC){
  if(musicBuf){const m=ctx.createBufferSource();m.buffer=musicBuf;m.loop=true;m.loopStart=.05;m.loopEnd=Math.min(musicBuf.duration,21.868);m.connect(mbus);m.start(0)}
  if(!REC)$('startTxt').textContent='Watch';
 }
-async function initAudio(){if(ctx)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=new AC();await setupAudio()}
+async function initAudio(){if(ctx)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=new AC();await setupAudio();if(typeof loadName==='function')await loadName()}
 function voice(id){if(!ctx||!bufs[id])return;const s=ctx.createBufferSource();s.buffer=bufs[id];s.connect(vbus);s.start(now());live.push(s);
  if(REC){vlist.push({id,t0:renderT,end:renderT+bufs[id].duration});return}
  voiceActive++;duck();s.onended=()=>{voiceActive=Math.max(0,voiceActive-1);duck();live=live.filter(x=>x!==s)}}
@@ -661,12 +661,20 @@ if($('nqNow')&&NSTEP>2){
 const QZ=(!REC&&L.quiz)?L.quiz(K):{};let quizOn=Object.keys(QZ).length>0;const asked={};
 const pickOne=a=>a[Math.floor(Math.random()*a.length)];
 const YES=['qyes1','qyes2','qyes3'],NO=['qno1','qno2'];
-function talk(id){if(!ctx||!CL[id])return;stopVoices();ctx.resume();caption(capOf(id));speaker='R';voice(id)}
+let nameBuf=null;const PZ=window.PERSONAL;const kidName=()=>PZ?PZ.name():'';
+async function loadName(){nameBuf=null;if(!ctx||!PZ||REC)return;try{const a=await PZ.audio();if(a)nameBuf=await new Promise((res,rej)=>ctx.decodeAudioData(a.slice(0),res,rej))}catch(e){nameBuf=null}}
+if(PZ)PZ.onChange(loadName);
+// play clips one after another; 'NAME' is the child's recorded name. Returns the total length in seconds.
+function talk(x){const ids=(Array.isArray(x)?x:[x]).filter(id=>id==='NAME'?nameBuf:(CL[id]&&bufs[id]));if(!ctx||!ids.length)return 0;stopVoices();ctx.resume();speaker='R';
+ caption(ids.map((id,i)=>id==='NAME'?(kidName()||'')+(i<ids.length-1&&ids[i+1].startsWith('qn_turn')?',':'!'):capOf(id)).join(' ').replace(/ ([!,])/g,'$1'));
+ let t=now()+.03;const t0=t;for(const id of ids){const b=id==='NAME'?nameBuf:bufs[id];const sN=ctx.createBufferSource();sN.buffer=b;sN.connect(vbus);sN.start(t);live.push(sN);voiceActive++;sN.onended=()=>{voiceActive=Math.max(0,voiceActive-1);duck();live=live.filter(z=>z!==sN)};t+=b.duration+(id==='NAME'?.15:.06)}
+ duck();return t-t0}
+const praise=()=>nameBuf?pickOne([['qn_yes1','NAME'],['qn_yes2','NAME'],['qn_yes3','NAME']]):[pickOne(YES)];
 function quizFor(k){return quizOn&&QZ[k]&&!asked[k]?QZ[k]:null}
 function showQuiz(k){const Q=QZ[k];asked[k]=1;playing=false;$('play').textContent='Play';duck();
  const ov=document.createElement('div');ov.className='yt';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Your turn');
  const opts=Q.opts.map((o,i)=>({...o,i})).sort(()=>Math.random()-.5);
- ov.innerHTML=`<div class="yt-box"><div class="yt-top"><span class="yt-tag">Your turn!</span><button class="yt-hear" aria-label="Hear the question again"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8a5 5 0 010 8M18.5 5.5a9 9 0 010 13" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></button></div>
+ ov.innerHTML=`<div class="yt-box"><div class="yt-top"><span class="yt-tag">Your turn${kidName()?', '+kidName().replace(/[<>&"]/g,''):''}!</span><button class="yt-hear" aria-label="Hear the question again"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8a5 5 0 010 8M18.5 5.5a9 9 0 010 13" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></button></div>
   <div class="yt-q">${capOf(Q.q)}</div>
   <div class="yt-opts">${opts.map(o=>`<button class="yt-o" data-ok="${o.ok?1:0}"><span class="yt-pic">${o.pic}</span><b>${o.label}</b></button>`).join('')}</div>
   <button class="yt-skip">Skip</button></div>`;
@@ -675,9 +683,9 @@ function showQuiz(k){const Q=QZ[k];asked[k]=1;playing=false;$('play').textConten
  ov.querySelector('.yt-hear').onclick=()=>talk(Q.q);ov.querySelector('.yt-skip').onclick=()=>{stopVoices();close()};
  let done=false;
  [...ov.querySelectorAll('.yt-o')].forEach(bt=>bt.onclick=()=>{if(done)return;
-  if(bt.dataset.ok==='1'){done=true;bt.classList.add('right');ov.classList.add('win');addStar(1);sfx('ding');sfx('sparkle');const y=Q.yes||pickOne(YES);talk(y);setTimeout(close,Math.max(1800,dur(y)*1000+700))}
+  if(bt.dataset.ok==='1'){done=true;bt.classList.add('right');ov.classList.add('win');addStar(1);sfx('ding');sfx('sparkle');const d=talk(Q.yes||praise());setTimeout(close,Math.max(1800,d*1000+700))}
   else{bt.classList.add('wrong');sfx('boing');talk(Q.no||pickOne(NO));setTimeout(()=>bt.classList.remove('wrong'),700)}});
- setTimeout(()=>talk(Q.q),250)}
+ setTimeout(()=>talk(nameBuf?['NAME','qn_turn',Q.q]:Q.q),250)}
 window.__quiz=k=>{if(QZ[k])showQuiz(k)};window.__qk=()=>Object.keys(QZ);
 if(quizOn&&$('mus')){const qb=document.createElement('button');qb.id='qz';qb.setAttribute('aria-pressed','true');qb.textContent='Questions on';qb.onclick=()=>{quizOn=!quizOn;qb.textContent=quizOn?'Questions on':'Questions off';qb.setAttribute('aria-pressed',quizOn)};$('mus').after(qb)}
 
@@ -693,8 +701,8 @@ if(L.order&&NSTEP>2){
   $('ogPool').innerHTML=ks.map(k=>`<button class="nqo og-c" data-k="${k}" aria-label="${scenes[k].key}"><figure class="thumb">${th(k)}<figcaption>${scenes[k].key}</figcaption></figure></button>`).join('');
   [...$('ogPool').children].forEach(bt=>bt.onclick=async()=>{if(!started){started=true;await initAudio().catch(()=>{})}const k=+bt.dataset.k;
    if(k===nextK){const slot=$('ogSlots').children[k-1];slot.innerHTML=`<b>${k}</b><figure class="thumb">${th(k)}<figcaption>${scenes[k].key}</figcaption></figure>`;slot.classList.add('in');bt.remove();sfx('ding');
-    if(nextK===NSTEP){addStar(3);talk('qorderdone');$('ogFb').textContent='All in order! 3 stars!';$('ogAgain').classList.remove('hide')}
-    else{talk(pickOne(YES));$('ogFb').textContent='Yes! Step '+k+'. What comes next?'}nextK++}
+    if(nextK===NSTEP){addStar(3);talk(nameBuf?['qn_done1','NAME','qn_done2']:'qorderdone');$('ogFb').textContent='All in order'+(kidName()?', '+kidName():'')+'! 3 stars!';$('ogAgain').classList.remove('hide')}
+    else{talk(praise());$('ogFb').textContent='Yes'+(kidName()?', '+kidName():'')+'! Step '+k+'. What comes next?'}nextK++}
    else{bt.classList.add('wrong');sfx('boing');talk(pickOne(NO));$('ogFb').textContent='Not that one yet. Which step is number '+nextK+'?';setTimeout(()=>bt.classList.remove('wrong'),700)}})}
  $('ogAgain').onclick=og;og()}
 
