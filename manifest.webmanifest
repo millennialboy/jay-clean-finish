@@ -1,2 +1,32 @@
-{"name":"Jay's clean finish","short_name":"Jay","start_url":"./","scope":"./","display":"fullscreen","orientation":"landscape","background_color":"#0f2a30","theme_color":"#0f2a30",
-"icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}]}
+{
+ "name": "Jay's clean finish",
+ "short_name": "Jay",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "landscape",
+ "background_color": "#0f2a30",
+ "theme_color": "#0f2a30",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "/jay-clean-finish/",
+ "description": "A cartoon that teaches wiping after the toilet, step by step."
+}

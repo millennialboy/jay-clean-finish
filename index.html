@@ -107,6 +107,8 @@ body.fsopen{overflow:hidden}
 
 <header class="band"><div class="wrap">
 <h1>Jay's clean finish</h1>
+<button id="inst" hidden style="background:var(--accent);color:#fff;margin:0 0 12px">Install app</button>
+<div id="instTip" hidden style="background:var(--panel);border-radius:14px;padding:10px 14px;margin:0 0 12px;font-weight:600"></div>
 <p>A short cartoon about wiping after the toilet. Turn the sound on, press Watch, and learn the pro move with Jay and Rollie.</p>
 
 <div class="tv">
@@ -712,5 +714,18 @@ requestAnimationFrame(frame);
 }
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+<script>
+(function(){const b=document.getElementById('inst'),tip=document.getElementById('instTip');let ev=null;
+const standalone=matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone;
+if(standalone)return;
+const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua),wx=/MicroMessenger/i.test(ua);
+if(wx){tip.hidden=false;tip.textContent='To install: tap ··· at the top right, choose "Open in browser", then tap Install app.';return}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});
+window.addEventListener('appinstalled',()=>{b.hidden=true;tip.hidden=false;tip.textContent='Installed! Open "Jay" from your home screen.'});
+b.onclick=async()=>{if(ev){ev.prompt();await ev.userChoice.catch(()=>{});ev=null;b.hidden=true}else{tip.hidden=false;tip.textContent=ios?'Tap the Share button (square with an arrow), then "Add to Home Screen".':'Open the browser menu (⋮) and choose "Install app" or "Add to Home screen".'}};
+if(ios){b.hidden=false}
+setTimeout(()=>{if(!ev&&!ios&&/Android/.test(ua))b.hidden=false},4000);
+})();
+</script>
 </body>
 </html>
