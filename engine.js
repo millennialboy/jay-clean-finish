@@ -84,7 +84,7 @@ function jay(parent,init){
  const bunch=`<rect x="-16" y="-31" width="36" height="62" rx="15" fill="${DN}"/><path d="M-4 -26 V26 M8 -28 V28" stroke="${BL}" stroke-width="3"/><rect x="-24" y="-27" width="11" height="54" rx="5" fill="#fff"/><rect x="-24" y="-27" width="11" height="54" rx="5" fill="none" stroke="#cfd8de" stroke-width="2"/>`;
  const item=(init&&init.item)||'';
  g.innerHTML=`<g class="j-root">
- <g class="j-th">
+ <g class="j-far" style="filter:brightness(.8)"> <g class="j-th">
   <path d="M-14 -27 C60 -31 120 -27 168 -21 C186 -17 188 17 168 23 C120 27 60 29 -14 29Z" fill="var(--skin)"/>
   <path d="M-14 14 C60 20 120 20 168 18 C180 16 186 10 186 2 C188 16 182 22 168 23 C120 27 60 29 -14 29Z" fill="rgba(120,50,20,.14)"/>
   <rect class="j-thc" x="0" y="-30" width="0" height="60" rx="12" fill="${DN}"/>
@@ -98,6 +98,23 @@ function jay(parent,init){
    <g class="j-sb">${bunch}</g>
    <g class="j-shoe"><path d="M-24 -6 C-24 -26 6 -30 22 -20 L60 -8 C76 -3 78 14 64 19 L-24 19Z" fill="#e5484d"/><path d="M-24 4 L70 6 C76 10 74 16 64 19 L-24 19Z" fill="rgba(0,0,0,.12)"/><rect x="-26" y="13" width="94" height="11" rx="5.5" fill="#fff"/><path d="M2 -18 L12 -4 M14 -22 L24 -8" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></g>
   </g>
+ </g>
+ </g>
+ <g class="j-near"> <g class="j-th">
+  <path d="M-14 -27 C60 -31 120 -27 168 -21 C186 -17 188 17 168 23 C120 27 60 29 -14 29Z" fill="var(--skin)"/>
+  <path d="M-14 14 C60 20 120 20 168 18 C180 16 186 10 186 2 C188 16 182 22 168 23 C120 27 60 29 -14 29Z" fill="rgba(120,50,20,.14)"/>
+  <rect class="j-thc" x="0" y="-30" width="0" height="60" rx="12" fill="${DN}"/>
+  <g class="j-tb">${bunch}</g>
+  <g class="j-sh">
+   <path d="M-8 -23 C50 -23 120 -17 172 -14 L172 14 C120 17 50 21 -8 23Z" fill="var(--skin)"/>
+   <circle r="23" fill="var(--skin)"/>
+   <path d="M20 10 C80 14 130 14 172 12 L172 14 C120 17 50 21 -8 23Z" fill="rgba(120,50,20,.12)"/>
+   <rect x="146" y="-16" width="28" height="32" rx="7" fill="#fff"/>
+   <rect class="j-shc" x="0" y="-25" width="0" height="50" rx="11" fill="${DN}"/>
+   <g class="j-sb">${bunch}</g>
+   <g class="j-shoe"><path d="M-24 -6 C-24 -26 6 -30 22 -20 L60 -8 C76 -3 78 14 64 19 L-24 19Z" fill="#e5484d"/><path d="M-24 4 L70 6 C76 10 74 16 64 19 L-24 19Z" fill="rgba(0,0,0,.12)"/><rect x="-26" y="13" width="94" height="11" rx="5.5" fill="#fff"/><path d="M2 -18 L12 -4 M14 -22 L24 -8" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></g>
+  </g>
+ </g>
  </g>
  <g class="j-torso">
   <path d="M-40 -190 C-80 -196 -88 -148 -60 -124 C-52 -148 -46 -170 -40 -190Z" fill="var(--top)"/><path d="M-40 -190 C-80 -196 -88 -148 -60 -124 C-52 -148 -46 -170 -40 -190Z" fill="rgba(0,0,30,.2)"/>
@@ -147,26 +164,28 @@ function jay(parent,init){
  </g></g>`;
  const q=s=>g.querySelector(s);
  const J=Object.assign({x:600,y:560,s:.8,f:1,lean:0,head:0,ua:-25,fa:-58,th:0,sh:88,look:0,lookY:0,brow:0,mouth:'smile',pad:0,dirt:0,pu:0,wave:0,jump:0,o:1,breathe:1,back:0,it:0,walk:0,shake:0},init||{});
- const el={root:q('.j-root'),torso:q('.j-torso'),head:q('.j-head'),ua:q('.j-ua'),fa:q('.j-fa'),th:q('.j-th'),sh:q('.j-sh'),shoe:q('.j-shoe'),eyes:[...g.querySelectorAll('.j-eye')],pups:[...g.querySelectorAll('.j-pup')],brow:q('.j-brow'),thc:q('.j-thc'),shc:q('.j-shc'),tb:q('.j-tb'),sb:q('.j-sb'),pad:q('.j-pad'),padd:q('.j-padd'),item:q('.j-item'),ms:[...g.querySelectorAll('[data-m]')]};
+ const el={root:q('.j-root'),torso:q('.j-torso'),head:q('.j-head'),ua:q('.j-ua'),fa:q('.j-fa'),eyes:[...g.querySelectorAll('.j-eye')],pups:[...g.querySelectorAll('.j-pup')],brow:q('.j-brow'),pad:q('.j-pad'),padd:q('.j-padd'),item:q('.j-item'),ms:[...g.querySelectorAll('[data-m]')]};
  J.g=g;
+ const legs=['.j-near','.j-far'].map(w=>{const W=g.querySelector(w),f=c=>W.querySelector(c);return{th:f('.j-th'),sh:f('.j-sh'),shoe:f('.j-shoe'),thc:f('.j-thc'),shc:f('.j-shc'),tb:f('.j-tb'),sb:f('.j-sb')}});
  J.draw=t=>{
   const br=RM?0:Math.sin(t*2.1)*J.breathe;
-  const wk=J.walk&&!RM?J.walk:0,wp=Math.sin(t*9);
-  const bob=wk?Math.abs(wp)*10*wk:0,shk=J.shake&&!RM?Math.sin(t*38)*5*J.shake:0;
-  setT(el.root,`translate(${J.x+shk} ${J.y-J.jump-bob}) scale(${J.s*J.f} ${J.s})`);op(el.root,J.o);
-  setT(el.torso,`rotate(${J.lean+br*.7+wk*4})`);
+  const wk=J.walk&&!RM?J.walk:0,ph=t*8.5,wp=Math.sin(ph),wc=Math.cos(ph),SW=24*wk;
+  const drop=wk?337*(1-Math.cos(SW*Math.abs(wp)*Math.PI/180))*J.s:0,shk=J.shake&&!RM?Math.sin(t*38)*5*J.shake:0;
+  setT(el.root,`translate(${J.x+shk} ${J.y-J.jump+drop}) scale(${J.s*J.f} ${J.s})`);op(el.root,J.o);
+  setT(el.torso,`rotate(${J.lean+br*.7+wk*3})`);
   setT(el.head,`translate(10 -222) rotate(${J.head-br*.6+(RM?0:Math.sin(t*.8)*2.5)}) scale(1.22)`);
   const wv=J.wave&&!RM?Math.sin(t*9)*22*J.wave:0;
-  setT(el.ua,`translate(14 -178) rotate(${J.ua-wp*16*wk})`);setT(el.fa,`translate(0 100) rotate(${J.fa+wv})`);
-  const th=J.th+wp*16*wk,sh=J.sh+Math.max(0,-wp)*20*wk;
-  setT(el.th,`rotate(${th})`);setT(el.sh,`translate(165 0) rotate(${sh})`);setT(el.shoe,`translate(172 0) rotate(${-(th+sh)})`);
+  setT(el.ua,`translate(14 -178) rotate(${J.ua+wp*18*wk})`);setT(el.fa,`translate(0 100) rotate(${J.fa+wv})`);
+  legs.forEach((L,k)=>{const sg=k?1:-1,th=J.th+sg*wp*SW,sh=J.sh+Math.max(0,-sg*wc)*42*wk;
+   setT(L.th,`rotate(${th})`);setT(L.sh,`translate(165 0) rotate(${sh})`);setT(L.shoe,`translate(172 0) rotate(${-(th+sh)})`)});
   const bk=`scale(1 ${RM?1:blinkAt(t,1.7)})`;el.eyes.forEach(e=>setT(e,bk));const wd=RM?0:1,pt=`translate(${J.look*5+wd*Math.sin(t*.9)*2} ${J.lookY*5+wd*Math.sin(t*1.3)*1.5})`;el.pups.forEach(e=>setT(e,pt));setT(el.brow,`translate(0 ${-J.brow*12-(wd&&((t%6)<.6)?7:0)})`);
   el.ms.forEach(m=>m.style.display=m.dataset.m===J.mouth?'':'none');
   if(J.back!==J._b){J._b=J.back;if(J.back)el.torso.insertBefore(el.ua,el.torso.firstChild);else el.torso.appendChild(el.ua)}
   op(el.pad,J.pad*(J.dirt<1?1:0));op(el.padd,J.pad*(J.dirt>=1?1:0));op(el.item,J.it);
   const pos=30+J.pu*320;
+  legs.forEach(el=>{
   if(pos<=172){el.shc.setAttribute('x',172-pos);el.shc.setAttribute('width',pos);setT(el.sb,`translate(${172-pos} 0) scale(${1-J.pu*.55})`);op(el.sb,1);el.thc.setAttribute('width',0);op(el.tb,0)}
-  else{el.shc.setAttribute('x',-26);el.shc.setAttribute('width',198);op(el.sb,0);const tp=pos-172;el.thc.setAttribute('x',172-tp);el.thc.setAttribute('width',tp);setT(el.tb,`translate(${172-tp} 0) scale(${1-J.pu*.55})`);op(el.tb,J.pu>.97?0:1)}
+  else{el.shc.setAttribute('x',-26);el.shc.setAttribute('width',198);op(el.sb,0);const tp=pos-172;el.thc.setAttribute('x',172-tp);el.thc.setAttribute('width',tp);setT(el.tb,`translate(${172-tp} 0) scale(${1-J.pu*.55})`);op(el.tb,J.pu>.97?0:1)}});
  };
  return J;
 }
@@ -398,8 +417,8 @@ const save=()=>{try{localStorage.setItem('jay-set',JSON.stringify(S))}catch(e){}
 function addStar(n){S.stars+=n;$('starN').textContent=S.stars;save();if(!REC&&L.id){try{const d=JSON.parse(localStorage.getItem('jay-done')||'{}');d[L.id]=1;localStorage.setItem('jay-done',JSON.stringify(d))}catch(e){}}}
 K.addStar=addStar;
 $('starN').textContent=S.stars;
-function snap(k,t){const sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','0 0 1600 900');sv.setAttribute('preserveAspectRatio','xMidYMid slice');const g=document.createElementNS(NS,'g');sv.appendChild(g);
- try{const r=build(k,g);tstep(r.tl,t===undefined?r.tl.end+5:t,true);r.draw(3.3)}catch(e){console.error(e)}return sv.outerHTML}
+function snap(k,t,gt=3.3){const sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','0 0 1600 900');sv.setAttribute('preserveAspectRatio','xMidYMid slice');const g=document.createElementNS(NS,'g');sv.appendChild(g);
+ try{const r=build(k,g);tstep(r.tl,t===undefined?r.tl.end+5:t,true);r.draw(gt)}catch(e){console.error(e)}return sv.outerHTML}
 K.snap=snap;
 function renderChart(){if(!$('chart'))return;const out=[];for(let k=1;k<=NSTEP;k++){const at=L.snapAt&&L.snapAt[k];out.push(`<figure class="thumb">${snap(k,at)}<figcaption><b>${k}</b>${scenes[k].key}</figcaption></figure>`)}$('chart').innerHTML=out.join('')}
 const skins=['#f6d0b1','#e8b48a','#b9784c','#7a4a2c'],tops=['#3f7cf4','#ff7a45','#d64045','#4b5563'];
