@@ -87,4 +87,9 @@ K.introScene({title:'Zips and Buttons',sub:'Dressing myself, Part 2',lines:['t1'
 
 K.recapScene({words:['Stretch and pull','Push the button','Zip up slowly','Pin in the box','Pull and press','Practice, no rush'],ids:['r1','r2','r3','r4','r5','r6'],intro:'e1',outro:['e2']})
 ]},
-snapAt:{}};
+snapAt:{},
+order:1,
+quiz:K=>{const I=K.icons;return {
+ 3:{q:'q1',opts:[{pic:K.snap(3),label:"Slowly",ok:1},{pic:I.sad,label:"Fast and yank it"}]},
+ 4:{q:'q2',opts:[{pic:K.snap(4),label:"Into the box",ok:1},{pic:I.none,label:"Nowhere, just pull"}]},
+ 6:{q:'q3',opts:[{pic:I.yes,label:"Breathe and try again",ok:1},{pic:I.sad,label:"Pull really hard"}]}}}};

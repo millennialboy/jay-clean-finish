@@ -97,4 +97,9 @@ K.introScene({title:"Jay's Fresh Finish",sub:'Part 5: flush, dress, wash',lines:
 
 K.recapScene({words:['Underwear up','Pants up','Flush','Water, soap','Scrub for 20','Rinse, dry','Check clothes','Light off'],ids:['r1','r2','r3','r4','r5','r6','r7','r8'],intro:'e1',outro:['e2','e3'],sudsy:{x:1060,y:680,s:.75}})
 ]},
-snapAt:{7:6}};
+snapAt:{7:6},
+order:1,
+quiz:K=>{const I=K.icons;return {
+ 1:{q:'q1',opts:[{pic:I.undies,label:"Underwear",ok:1},{pic:I.pants,label:"Trousers"}]},
+ 3:{q:'q2',opts:[{pic:I.soap,label:"Water and soap",ok:1},{pic:I.drop,label:"Just water"}]},
+ 6:{q:'q3',opts:[{pic:I.yes,label:"Yes",ok:1},{pic:I.no,label:"No"}]}}}};

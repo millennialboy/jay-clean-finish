@@ -27,6 +27,10 @@ L['alarm']=dict(
  e1="Great job, Jay! Let's say the whole thing.",
  r1="Feel the alarm.", r2="Pause.", r3="Say it.", r4="Walk there.", r5="Light on, door shut.", r6="Lid up.", r7="Try at toilet times.",
  e2="Next time: pants down, and sit down. See you there!",
+ q1="Your tummy feels full and tight. What does it mean?",
+ q2="You're playing a game, and you need to go. What do you do?",
+ q3="You get to the bathroom. What do you do first?",
+ q4="When do you try the toilet?",
 )
 L['sit']=dict(
  t1="Hi again! Rollie here. Just hanging around, as usual.",
@@ -50,6 +54,9 @@ L['sit']=dict(
  e1="Perfect sit, Jay! Let's run through it.",
  r1="Turn around.", r2="Pants to your knees.", r3="Sit all the way back.", r4="Feet on the stool.", r5="Point it down.", r6="Relax.",
  e2="Next time: letting it all out. See you there!",
+ q1="How far do your pants go down?",
+ q2="Should your feet dangle in the air?",
+ q3="You feel worried on the toilet. What helps?",
 )
 L['go']=dict(
  t1="Rollie here! Jay is sitting like a pro. Now comes the main event.",
@@ -76,6 +83,10 @@ L['go']=dict(
  e1="You did it, Jay! Let's review.",
  r1="Wait and relax.", r2="Let the pee out.", r3="Lean and breathe.", r4="Push gently.", r5="Plop!", r6="Give it time.", r7="Accident? Tell someone.",
  e2="Next up: the clean finish, with yours truly. See you there!",
+ q1="Should you rush on the toilet?",
+ q2="A poo is coming. What helps?",
+ q3="Nothing came out yet. What do you do?",
+ q4="Oops, an accident. What do you do?",
 )
 L['fresh']=dict(
  t1="Rollie here! Jay is all wiped and clean. High roll!",
@@ -103,6 +114,9 @@ L['fresh']=dict(
  e2=("S","And you smell like flowers!"),
  e3="That's the whole routine, Jay. You're a toilet pro! High roll!",
  **{k:("S",v) for k,v in NUM.items()},
+ q1="What goes up first?",
+ q2="How do you wash your hands?",
+ q3="Should you check your clothes before you go?",
 )
 
 # Part 4 (wiping), lines taken from the original clips
@@ -173,7 +187,12 @@ L['wiping']={
  "n20": "Twenty.",
  "s3c": "Oops! Sometimes it tears too soon, and you only get two squares.",
  "s3d": "That's okay! Pull one more square, and tear it off.",
- "s3e": "Now count them. One, two, three. Three squares total. Perfect!"
+ "s3e": "Now count them. One, two, three. Three squares total. Perfect!",
+ "q1": "Do you stand up before you wipe?",
+ "q2": "How many squares of paper?",
+ "q3": "Which way do you wipe?",
+ "q4": "Where does the used paper go?",
+ "q5": "You flushed. What comes next?"
 }
 
 # Series 2: Going on my own
@@ -229,6 +248,9 @@ L['dry']=dict(
  e1="Dry and proud, Jay! Let's review.",
  r1="Check: dry?", r2="Go early.", r3="Toilet before going out.", r4="Accident? Tell and change.", r5="Stars add up.",
  e2="You're doing it on your own. I'm so proud, I could unroll!",
+ q1="When is the best time to go?",
+ q2="You're going out soon. What do you do first?",
+ q3="You had an accident. Is it okay to tell someone?",
 )
 
 # Series 3: Toilets away from home
@@ -254,6 +276,10 @@ L['out']=dict(
  e1="You found it, Jay! Let's say the steps.",
  r1="Look for the sign.", r2="Follow the arrows.", r3="Ask: where is the toilet?", r4="Find the right door.", r5="Pick a green stall.",
  e2="Next time: what to do inside the stall. See you there!",
+ q1="Which sign shows the toilet?",
+ q2="You can't find the toilet. What do you do?",
+ q3="Which door is for you?",
+ q4="Which stall can you use?",
 )
 L['stall']=dict(
  t1="Rollie here! Jay found the toilet. Now, let's be a pro inside the stall.",
@@ -279,6 +305,10 @@ L['stall']=dict(
  e1="Stall pro, Jay! Let's review.",
  r1="Lock it: red.", r2="Check the seat.", r3="Your usual routine.", r4="Pants up, then flush.", r5="Hands under the tap.", r6="Dry your hands.", r7="Back to your grown-up.",
  e2="Shops, school, anywhere. You've got this. And I've got my sunglasses!",
+ q1="You're in the stall. What do you do first?",
+ q2="Which comes first: pants up, or flush?",
+ q3="The hand dryer is loud. Is that okay?",
+ q4="All done. Where do you go?",
 )
 
 # Series 4: Dressing myself
@@ -305,6 +335,10 @@ L['dress']=dict(
  e1="Dressed like a pro! Let's review.",
  r1="Lay it out.", r2="Tag at the back.", r3="Sit for trousers.", r4="Heel on heel.", r5="Head, arm, arm.", r6="Inside out? Flip it.", r7="Smiley shoes.", r8="Mirror check.",
  e2="Next time: zips and buttons. See you then!",
+ q1="Where does the tag go?",
+ q2="How do you put trousers on?",
+ q3="How does a T-shirt go on?",
+ q4="Do the smiley stickers make a smile?",
 )
 L['zip']=dict(
  t1="Hey, it's Rollie! Today: the tricky bits. Zips, buttons, and straps.",
@@ -325,6 +359,9 @@ L['zip']=dict(
  e1="Zipped, buttoned, and ready! Let's review.",
  r1="Stretch and pull.", r2="Push the button.", r3="Zip up slowly.", r4="Pin in the box.", r5="Pull and press.", r6="Practice, no rush.",
  e2="You're dressing like a pro. I'm so proud, I could unroll!",
+ q1="How do you zip up?",
+ q2="On a jacket, where does the pin go first?",
+ q3="It's stuck. What do you do?",
 )
 
 # Series 5: Shower and hygiene
@@ -350,6 +387,10 @@ L['shower']=dict(
  e1="Squeaky clean, Jay! Let's review.",
  r1="Get ready.", r2="Warm, not hot.", r3="Shampoo, eyes shut.", r4="Soap, top to bottom.", r5="Rinse it all off.", r6="Dry off.", r7="Clean clothes on.",
  e2=('S',"You smell amazing, Jay. That's the power of bubbles!"),
+ q1="The water should be...",
+ q2="Do you close your eyes for shampoo?",
+ q3="How do you soap?",
+ q4="After the shower, what do you wear?",
 )
 L['clean']=dict(
  t1="Rollie here! Growing up means a few new jobs, to stay fresh all day.",
@@ -368,6 +409,9 @@ L['clean']=dict(
  e1="Fresh all day, Jay! Let's review.",
  r1="Deodorant.", r2="Clean every day.", r3="Brush your hair.", r4="Short, clean nails.", r5="Fresh check.",
  e2=('S',"Bubbles and fresh. That's the dream team!"),
+ q1="Where does deodorant go?",
+ q2="Wear the same socks as yesterday?",
+ q3="Your nails are long and dirty. What do you do?",
 )
 
 # Series 6: Morning and bedtime
@@ -390,6 +434,10 @@ L['morning']=dict(
  e1="What a morning, Jay! Let's review.",
  r1="Alarm: up you get.", r2="Toilet first.", r3="Wash your face.", r4="Get dressed.", r5="Breakfast.", r6="Brush your teeth.", r7="Check your schedule.",
  e2="Same steps, every morning. That's how pros start the day!",
+ q1="The alarm rings. What do you do?",
+ q2="What do you do first in the morning?",
+ q3="How long do you brush your teeth?",
+ q4="All done? What do you check?",
 )
 L['bedtime']=dict(
  t1="Rollie here, in my slippers. It's nearly bedtime!",
@@ -411,4 +459,8 @@ L['bedtime']=dict(
  e1="Ready for sleep! Let's review.",
  r1="Screens off.", r2="Pyjamas on.", r3="Brush your teeth.", r4="Last toilet trip.", r5="Lay out tomorrow.", r6="Lights out.",
  e2="Sweet dreams. See you in the morning!",
+ q1="It's nearly bedtime. What about screens?",
+ q2="Do you brush your teeth at night too?",
+ q3="What's the last thing before bed?",
+ q4="What do you lay out for tomorrow?",
 )

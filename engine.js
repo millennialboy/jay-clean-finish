@@ -529,7 +529,52 @@ function brushFace(parent,{x=560,y=400,s=1,shirt='var(--top)'}={}){
   br.innerHTML=h}
  return{g,S,zone(b,k,at,d=.5){const z=BZ[k];b.set(S,{c:0},at);b.to(S,{o:z.o,bx:z.bx,by:z.by,glow:1},d,at,'io').set(S,{bd:z.bd,row:z.row},at+d*.5)},
   draw(t){setT(g,`translate(${S.x} ${S.y}) scale(${S.s})`);drawMouth();drawBrush(t)}}}
-const K={NS,$,dur,capOf,clamp,E,RM,PORC,bathBG,closeBG,toiletSVG,lidSVG,padSVG,handUp,handG,tx,setT,op,blinkAt,addG,chip,check,cross,jay,rollie,sudsy,room,sinkBG,confetti,lounge,hallBG,toiletIcon,introScene,recapScene,manIcon,womanIcon,wheelIcon,arrowIcon,toiletSign,mallBG,corridorBG,restroomBG,stallBG,rollieInset,bubble,person,bedroomBG,brushFace,get talk(){return talkAmp},STAND,SEAT,sfx,sfxLive,get sceneT(){return sceneT}};
+/* ---------- picture answers for the play-along questions ---------- */
+const icons=(()=>{const ic=(bg,b)=>`<svg viewBox="-34 0 268 150" aria-hidden="true"><rect x="-34" width="268" height="150" fill="${bg}"/>${b}</svg>`;
+ const tee=(c,extra='')=>`<path d="M60 30 L84 20 Q100 32 116 20 L140 30 L162 58 L142 70 L136 60 V132 H64 V60 L58 70 L38 58Z" fill="${c}" stroke="rgba(0,0,0,.15)" stroke-width="3"/>${extra}`;
+ const tap=c=>`<path d="M60 40 H120 Q140 40 140 60 V70 H120 V60 H60Z" fill="#9aa6b2"/><rect x="80" y="24" width="30" height="16" rx="6" fill="${c}"/>`;
+ return{
+ toilet:ic('#e3f4f1',`<rect x="62" y="20" width="76" height="40" rx="10" fill="#fff" stroke="#9fb7c0" stroke-width="4"/><path d="M48 66 H152 Q150 104 112 110 L118 134 H82 L88 110 Q50 104 48 66Z" fill="#fff" stroke="#9fb7c0" stroke-width="4"/><ellipse cx="100" cy="68" rx="44" ry="9" fill="#cfe7ef"/>`),
+ cookie:ic('#fff4e0',`<circle cx="100" cy="75" r="50" fill="#d79a52"/><circle cx="80" cy="60" r="8" fill="#5b3a1e"/><circle cx="118" cy="70" r="7" fill="#5b3a1e"/><circle cx="92" cy="96" r="7" fill="#5b3a1e"/><circle cx="122" cy="98" r="5" fill="#5b3a1e"/>`),
+ yes:ic('#e6f6ea',`<path d="M62 128 V74 H84 L108 26 Q124 26 122 46 L116 70 H150 Q164 72 160 88 L150 120 Q146 130 134 130 Z" fill="#ffc928" stroke="#d99a00" stroke-width="5" stroke-linejoin="round"/><rect x="38" y="72" width="26" height="60" rx="6" fill="#3fae7c"/>`),
+ no:ic('#fde8e8',`<circle cx="100" cy="75" r="52" fill="#d64045"/><path d="M76 51 L124 99 M124 51 L76 99" stroke="#fff" stroke-width="14" stroke-linecap="round"/>`),
+ sad:ic('#fde8e8',`<circle cx="100" cy="75" r="52" fill="#ffd36b"/><circle cx="82" cy="64" r="7" fill="#11313a"/><circle cx="118" cy="64" r="7" fill="#11313a"/><path d="M76 104 Q100 84 124 104" stroke="#11313a" stroke-width="7" fill="none" stroke-linecap="round"/>`),
+ smile:ic('#e6f6ea',`<circle cx="100" cy="75" r="52" fill="#ffd36b"/><circle cx="82" cy="64" r="7" fill="#11313a"/><circle cx="118" cy="64" r="7" fill="#11313a"/><path d="M74 88 Q100 112 126 88" stroke="#11313a" stroke-width="7" fill="none" stroke-linecap="round"/>`),
+ star:ic('#fff6d6',`<path d="M100 16l17 37 40 4-30 27 9 40-36-21-36 21 9-40-30-27 40-4z" fill="#ffc928" stroke="#e0a400" stroke-width="5" stroke-linejoin="round"/>`),
+ none:ic('#eef1f4',`<circle cx="100" cy="75" r="46" fill="none" stroke="#9aa6b2" stroke-width="10"/><path d="M68 107 L132 43" stroke="#9aa6b2" stroke-width="10" stroke-linecap="round"/>`),
+ watch:ic('#eef4ff',`<rect x="80" y="6" width="40" height="138" rx="12" fill="#2b2f38"/><rect x="62" y="38" width="76" height="76" rx="20" fill="#2b2f38"/><rect x="70" y="46" width="60" height="60" rx="14" fill="#9fd3ff"/><circle cx="100" cy="76" r="14" fill="#fff"/>`),
+ wait:ic('#f1ecfa',`<circle cx="70" cy="48" r="22" fill="#d9a37a"/><path d="M36 140 Q36 80 70 76 Q104 80 104 140Z" fill="#2f9e6e"/><circle cx="148" cy="66" r="34" fill="#fff" stroke="#6b5aa6" stroke-width="7"/><path d="M148 66 V44 M148 66 L164 74" stroke="#6b5aa6" stroke-width="7" stroke-linecap="round"/>`),
+ game:ic('#eef4ff',`<path d="M40 60 Q40 40 64 40 H136 Q160 40 160 60 L170 110 Q172 126 156 126 Q146 126 136 110 H64 Q54 126 44 126 Q28 126 30 110Z" fill="#3a4250"/><path d="M66 64 V92 M52 78 H80" stroke="#fff" stroke-width="8" stroke-linecap="round"/><circle cx="128" cy="70" r="7" fill="#ff7a45"/><circle cx="144" cy="86" r="7" fill="#3fae7c"/>`),
+ clock:ic('#eef4ff',`<circle cx="100" cy="75" r="56" fill="#fff" stroke="#2563eb" stroke-width="9"/><path d="M100 75 V38 M100 75 L126 88" stroke="#11313a" stroke-width="8" stroke-linecap="round"/>`),
+ bed:ic('#eef1fb',`<rect x="26" y="40" width="18" height="96" rx="6" fill="#7a4a28"/><rect x="156" y="70" width="18" height="66" rx="6" fill="#7a4a28"/><rect x="40" y="84" width="124" height="30" fill="#8fb8f5"/><ellipse cx="66" cy="78" rx="22" ry="12" fill="#fff"/><circle cx="66" cy="66" r="14" fill="#e8b48a"/><text x="130" y="56" font-size="26" font-weight="800" fill="#6b5aa6" font-family="Lexend,sans-serif">z z</text>`),
+ screen:ic('#eef4ff',`<rect x="34" y="24" width="132" height="84" rx="10" fill="#2b2f38"/><rect x="42" y="32" width="116" height="68" rx="4" fill="#57b0ff"/><rect x="88" y="108" width="24" height="16" fill="#2b2f38"/><rect x="66" y="124" width="68" height="8" rx="4" fill="#2b2f38"/>`),
+ soap:ic('#e8f6ff',`<rect x="62" y="58" width="76" height="76" rx="18" fill="#7fd1c3"/><rect x="90" y="30" width="20" height="30" fill="#9aa6b2"/><path d="M90 30 H132" stroke="#9aa6b2" stroke-width="10" stroke-linecap="round"/><circle cx="150" cy="56" r="12" fill="#fff" stroke="#9fd3ff" stroke-width="4"/><circle cx="160" cy="88" r="8" fill="#fff" stroke="#9fd3ff" stroke-width="4"/>`),
+ drop:ic('#e8f6ff',`<path d="M100 22 Q140 76 140 96 A40 40 0 0 1 60 96 Q60 76 100 22Z" fill="#57b0ff"/>`),
+ hot:ic('#fde8e8',tap('#d64045')+`<path d="M78 82 Q70 100 82 112 M100 82 Q92 100 104 112 M122 82 Q114 100 126 112" stroke="#d64045" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M82 128 Q100 108 118 128" fill="#ff7a45"/>`),
+ warm:ic('#e6f6ea',tap('#3fae7c')+`<path d="M86 80 v10 M100 84 v14 M114 80 v10 M93 102 v12 M107 102 v12" stroke="#57b0ff" stroke-width="6" stroke-linecap="round"/>`),
+ down:ic('#e6f6ea',`<path d="M100 20 V112 M64 80 L100 118 L136 80" stroke="#3fae7c" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),
+ up:ic('#fde8e8',`<path d="M100 130 V38 M64 70 L100 32 L136 70" stroke="#d64045" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),
+ paper3:ic('#f4f7f8',[0,1,2].map(i=>`<rect x="${40+i*42}" y="44" width="36" height="62" rx="4" fill="#fff" stroke="#9fb7c0" stroke-width="4"/>`).join('')+`<text x="100" y="138" font-size="26" font-weight="800" text-anchor="middle" fill="#11313a" font-family="Lexend,sans-serif">1 2 3</text>`),
+ pile:ic('#fde8e8',[...Array(9)].map((_,i)=>`<rect x="${30+(i%5)*30+(i>4?15:0)}" y="${i>4?40:70}" width="44" height="56" rx="6" fill="#fff" stroke="#c9b8b8" stroke-width="3" transform="rotate(${(i*37)%30-15} ${52+(i%5)*30} ${i>4?68:98})"/>`).join('')),
+ undies:ic('#eef4ff',`<path d="M50 40 H150 V62 Q128 70 116 110 H84 Q72 70 50 62Z" fill="#fff" stroke="#9fb7c0" stroke-width="5" stroke-linejoin="round"/>`),
+ pants:ic('#eef1f4',`<path d="M62 20 H138 L148 132 H112 L100 60 L88 132 H52Z" fill="#2f4572"/><rect x="62" y="20" width="76" height="12" fill="#263a61"/>`),
+ lock:ic('#e6f6ea',`<rect x="58" y="66" width="84" height="66" rx="12" fill="#3fae7c"/><path d="M74 66 V46 A26 26 0 0 1 126 46 V66" stroke="#3fae7c" stroke-width="12" fill="none"/><circle cx="100" cy="96" r="9" fill="#fff"/>`),
+ open:ic('#fde8e8',`<rect x="56" y="14" width="88" height="124" fill="#11313a"/><path d="M56 14 L110 26 V150 L56 138Z" fill="#b07a4a"/><circle cx="100" cy="86" r="5" fill="#ffd36b"/>`),
+ sign:ic('#e8efff',`<rect x="30" y="34" width="140" height="82" rx="14" fill="#1f4fbf"/><g transform="translate(78 96) scale(.48)">${manIcon('#fff')}</g><g transform="translate(122 96) scale(.48)">${womanIcon('#fff')}</g>`),
+ exit:ic('#e9f7ee',`<rect x="30" y="44" width="140" height="62" rx="10" fill="#1f8f4e"/><text x="100" y="88" font-size="34" font-weight="800" text-anchor="middle" fill="#fff" font-family="Lexend,sans-serif">EXIT</text>`),
+ ask:ic('#fff6d6',`<path d="M40 30 H160 Q172 30 172 42 V94 Q172 106 160 106 H90 L66 128 L70 106 H40 Q28 106 28 94 V42 Q28 30 40 30Z" fill="#fff" stroke="#ffc928" stroke-width="6"/><text x="100" y="80" font-size="44" font-weight="800" text-anchor="middle" fill="#ff7a45" font-family="Lexend,sans-serif">?</text>`),
+ man:ic('#e8efff',`<g transform="translate(100 82) scale(.9)">${manIcon('#2563eb')}</g>`),
+ woman:ic('#fde8ee',`<g transform="translate(100 82) scale(.9)">${womanIcon('#d64045')}</g>`),
+ green:ic('#e6f6ea',`<rect x="40" y="40" width="120" height="70" rx="14" fill="#fff" stroke="#9aa6b2" stroke-width="4"/><rect x="60" y="56" width="80" height="38" rx="10" fill="#3fae7c"/>`),
+ red:ic('#fde8e8',`<rect x="40" y="40" width="120" height="70" rx="14" fill="#fff" stroke="#9aa6b2" stroke-width="4"/><rect x="60" y="56" width="80" height="38" rx="10" fill="#d64045"/>`),
+ tagBack:ic('#e6f6ea',tee('#3f7cf4',`<rect x="92" y="24" width="16" height="12" fill="#fff"/><path d="M100 36 V50" stroke="#fff" stroke-width="3" stroke-dasharray="4 3"/><text x="100" y="104" font-size="22" font-weight="800" text-anchor="middle" fill="#fff" font-family="Lexend,sans-serif">BACK</text>`)),
+ tagFront:ic('#fde8e8',tee('#3f7cf4',`<rect x="92" y="60" width="16" height="12" fill="#fff"/><text x="100" y="104" font-size="22" font-weight="800" text-anchor="middle" fill="#fff" font-family="Lexend,sans-serif">FRONT</text>`)),
+ shirt:ic('#e6f6ea',tee('#3fae7c','<path d="M150 20 l6 12 12 2 -9 8 2 12 -11 -6 -11 6 2 -12 -9 -8 12 -2z" fill="#ffc928"/>')),
+ dirty:ic('#fde8e8',tee('#9aa6b2','<circle cx="86" cy="84" r="10" fill="#7a5a3a" opacity=".6"/><circle cx="118" cy="104" r="13" fill="#7a5a3a" opacity=".6"/><path d="M150 30 q6 -10 12 0 M160 46 q6 -10 12 0" stroke="#9aa6b2" stroke-width="4" fill="none"/>')),
+ shoes:ic('#eef1f4',`<path d="M30 110 Q32 80 60 78 L80 84 Q96 96 100 110Z" fill="#d64045"/><path d="M100 110 Q102 80 130 78 L150 84 Q166 96 170 110Z" fill="#d64045"/><rect x="28" y="108" width="74" height="10" rx="4" fill="#fff"/><rect x="98" y="108" width="74" height="10" rx="4" fill="#fff"/>`),
+ tooth:ic('#e8f6ff',`<path d="M70 40 Q100 26 130 40 Q140 70 128 100 Q122 126 114 126 Q108 100 100 100 Q92 100 86 126 Q78 126 72 100 Q60 70 70 40Z" fill="#fff" stroke="#9fb7c0" stroke-width="5"/>`),
+ hold:ic('#fde8e8',`<circle cx="100" cy="75" r="52" fill="#ffd36b"/><path d="M80 62 l10 6 M120 62 l-10 6" stroke="#11313a" stroke-width="7" stroke-linecap="round"/><path d="M82 100 H118" stroke="#11313a" stroke-width="7" stroke-linecap="round"/><path d="M40 30 q6 10 0 20 M160 30 q-6 10 0 20" stroke="#57b0ff" stroke-width="6" fill="none"/>`)}})();
+const K={NS,$,dur,capOf,clamp,E,RM,PORC,bathBG,closeBG,toiletSVG,lidSVG,padSVG,handUp,handG,tx,setT,op,blinkAt,addG,chip,check,cross,jay,rollie,sudsy,room,sinkBG,confetti,lounge,hallBG,toiletIcon,introScene,recapScene,manIcon,womanIcon,wheelIcon,arrowIcon,toiletSign,mallBG,corridorBG,restroomBG,stallBG,rollieInset,bubble,person,bedroomBG,brushFace,icons,get talk(){return talkAmp},STAND,SEAT,sfx,sfxLive,get sceneT(){return sceneT}};
 const scenes=L.scenes(K);
 const NSTEP=scenes.length-2;
 const svgRoot=$('root');let cur=0,inst=null,gT=0,lastF=0,started=false,earned=false;
@@ -633,13 +678,14 @@ function showQuiz(k){const Q=QZ[k];asked[k]=1;playing=false;$('play').textConten
   if(bt.dataset.ok==='1'){done=true;bt.classList.add('right');ov.classList.add('win');addStar(1);sfx('ding');sfx('sparkle');const y=Q.yes||pickOne(YES);talk(y);setTimeout(close,Math.max(1800,dur(y)*1000+700))}
   else{bt.classList.add('wrong');sfx('boing');talk(Q.no||pickOne(NO));setTimeout(()=>bt.classList.remove('wrong'),700)}});
  setTimeout(()=>talk(Q.q),250)}
+window.__quiz=k=>{if(QZ[k])showQuiz(k)};window.__qk=()=>Object.keys(QZ);
 if(quizOn&&$('mus')){const qb=document.createElement('button');qb.id='qz';qb.setAttribute('aria-pressed','true');qb.textContent='Questions on';qb.onclick=()=>{quizOn=!quizOn;qb.textContent=quizOn?'Questions on':'Questions off';qb.setAttribute('aria-pressed',quizOn)};$('mus').after(qb)}
 
 /* ---------- practice: put the steps in order ---------- */
-if(L.order&&$('nqNow')&&NSTEP>2){
+if(L.order&&NSTEP>2){
  const sec=document.createElement('section');sec.className='band quiz nq og';sec.id='order';
  sec.innerHTML=`<div class="wrap"><h2>Put the steps in order</h2><p>Tap the pictures in order. What does Jay do first?</p><div class="og-slots" id="ogSlots"></div><div class="og-pool" id="ogPool"></div><div class="fb" id="ogFb" aria-live="polite"></div><button id="ogAgain" class="og-again hide">Play again</button></div>`;
- $('nqNow').closest('section').before(sec);
+ const anc=($('nqNow')&&$('nqNow').closest('section'))||document.querySelector('header.band').nextElementSibling;anc.before(sec);
  const thumbs={};const th=k=>thumbs[k]||(thumbs[k]=snap(k,L.snapAt&&L.snapAt[k]));
  function og(){let nextK=1;$('ogFb').textContent='';$('ogAgain').classList.add('hide');
   $('ogSlots').innerHTML=[...Array(NSTEP)].map((_,i)=>`<div class="og-slot"><b>${i+1}</b></div>`).join('');

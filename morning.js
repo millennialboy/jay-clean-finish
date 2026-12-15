@@ -84,4 +84,10 @@ K.introScene({title:'Good Morning!',sub:'Morning and bedtime, Part 1',lines:['t1
 
 K.recapScene({words:['Alarm: up','Toilet first','Wash face','Get dressed','Breakfast','Brush teeth','Check schedule'],ids:['r1','r2','r3','r4','r5','r6','r7'],intro:'e1',outro:['e2']})
 ]},
-snapAt:{}};
+snapAt:{},
+order:1,
+quiz:K=>{const I=K.icons;return {
+ 1:{q:'q1',opts:[{pic:K.snap(1),label:"Get up",ok:1},{pic:I.bed,label:"Stay in bed"}]},
+ 2:{q:'q2',opts:[{pic:I.toilet,label:"Go to the toilet",ok:1},{pic:I.game,label:"Play a game"}]},
+ 6:{q:'q3',opts:[{pic:I.clock,label:"Two minutes",ok:1},{pic:I.none,label:"Two seconds"}]},
+ 7:{q:'q4',opts:[{pic:K.snap(7),label:"My schedule",ok:1},{pic:I.screen,label:"The TV"}]}}}};

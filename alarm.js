@@ -112,4 +112,10 @@ K.introScene({title:"Jay's Body Alarm",sub:'Part 1: know when to go',lines:['t1'
 
 K.recapScene({words:['Feel the alarm','Pause','Say it','Walk there','Light, door','Lid up','Toilet times'],ids:['r1','r2','r3','r4','r5','r6','r7'],intro:'e1',outro:['e2']})
 ]},
-snapAt:{2:6.5,4:6}};
+snapAt:{2:6.5,4:6},
+order:1,
+quiz:K=>{const I=K.icons;return {
+ 1:{q:'q1',opts:[{pic:I.toilet,label:"Toilet time",ok:1},{pic:I.cookie,label:"Snack time"}]},
+ 2:{q:'q2',opts:[{pic:K.snap(2),label:"Pause and go now",ok:1},{pic:I.game,label:"Keep playing"}]},
+ 4:{q:'q3',opts:[{pic:K.snap(5),label:"Light on, door shut",ok:1},{pic:I.open,label:"Leave the door open"}]},
+ 7:{q:'q4',opts:[{pic:I.clock,label:"At my toilet times",ok:1},{pic:I.hold,label:"Only when I am bursting"}]}}}};

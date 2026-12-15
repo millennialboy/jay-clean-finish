@@ -56,9 +56,10 @@ write('index.html',"Jay & Rollie toilet lessons","Cartoon lessons that teach toi
 <h1>Jay &amp; Rollie toilet lessons</h1>
 {INSTALL}
 <p>Short cartoons with Jay and Rollie, the talking toilet roll, that teach toileting one small step at a time. Turn the sound on and pick a series.</p>
+<div class="play-note"><b>New: play along!</b> Every cartoon now stops a few times for Rollie's questions. Tap the right picture to earn a star. Under each cartoon there is a game: put the steps in order.</div>
 <div class="cards big">
 {card('routine.html','wiping','5 cartoons',"Jay's toilet routine","The whole routine, from noticing the body signal to washing hands.")}
-{card('own.html','buzzer','2 cartoons + plan + chart','Going on my own','Going to the toilet by himself, when the buzzer says or his body tells him, and staying dry. New: Part 1 is play-along, with questions and a game.',alt=True)}
+{card('own.html','buzzer','2 cartoons + plan + chart','Going on my own','Going to the toilet by himself, when the buzzer says or his body tells him, and staying dry.',alt=True)}
 {card('away.html','out','2 cartoons + cards','Toilets away from home','Finding and using the toilet at the shops, school or anywhere: signs, asking, stalls, loud dryers.')}
 {card('dressing.html','dress','2 cartoons + checklist','Dressing myself','Getting dressed in order, the right way round, plus zips, buttons and straps.',alt=True)}
 {card('hygiene.html','shower','2 cartoons + charts','Shower and hygiene','Showering alone, step by step, and staying fresh every day.')}
@@ -82,7 +83,7 @@ write('index.html',"Jay & Rollie toilet lessons","Cartoon lessons that teach toi
 ''')
 
 # routine hub
-cards=''.join(card(f'{pid}.html',pid,f'Part {i}',t,d,did=pid) for i,(pid,t,d) in enumerate(PARTS,1))
+cards=''.join(card(f'{pid}.html',pid,f'Part {i}'+(' · Play along' if pid in INTERACTIVE else ''),t,d,did=pid) for i,(pid,t,d) in enumerate(PARTS,1))
 write('routine.html',"Jay's toilet routine","A five-part cartoon series that teaches the whole toilet routine, step by step.",f'''<header class="band"><div class="wrap">
 <nav class="series"><a class="home" href="./">All series</a></nav>
 <h1>Jay's toilet routine</h1>
@@ -235,7 +236,7 @@ $('clr').onclick=()=>{{S.c={{}};save();paint()}};paint()}})();
 ''',extra=CHART_CSS)
 
 # away hub
-ac=''.join(card(f'{pid}.html',pid,f'Part {i}',t,d,did=pid) for i,(pid,t,d) in enumerate(AWAY,1))
+ac=''.join(card(f'{pid}.html',pid,f'Part {i}'+(' · Play along' if pid in INTERACTIVE else ''),t,d,did=pid) for i,(pid,t,d) in enumerate(AWAY,1))
 ac+=card('away-cards.html','cards','Print','Cards and checklist','Pocket cards he can show, toilet signs to learn, and an outing checklist for you.',alt=True)
 write('away.html','Toilets away from home',"Cartoons and printable cards for using toilets in shops, school and other public places.",f'''<header class="band"><div class="wrap">
 <nav class="series"><a class="home" href="./">All series</a></nav>
@@ -325,7 +326,7 @@ write('away-cards.html','Toilets away from home: cards and checklist',"Printable
 ''',extra=CARDS_CSS)
 
 # dressing hub
-dc=''.join(card(f'{pid}.html',pid,f'Part {i}',t,d,did=pid) for i,(pid,t,d) in enumerate(DRESS,1))
+dc=''.join(card(f'{pid}.html',pid,f'Part {i}'+(' · Play along' if pid in INTERACTIVE else ''),t,d,did=pid) for i,(pid,t,d) in enumerate(DRESS,1))
 dc+=card('dress-chart.html','dresschart','Print','Dressing checklist','A picture checklist for the wardrobe door, with a tick for each day.',alt=True)
 write('dressing.html','Dressing myself',"Cartoons and a picture checklist for getting dressed independently.",f'''<header class="band"><div class="wrap">
 <nav class="series"><a class="home" href="./">All series</a></nav>
@@ -366,7 +367,7 @@ write('dress-chart.html','Dressing checklist',"A printable picture checklist for
 ''',extra=DC_CSS)
 
 # hygiene hub
-hc=''.join(card(f'{pid}.html',pid,f'Part {i}',t,d,did=pid) for i,(pid,t,d) in enumerate(HYG,1))
+hc=''.join(card(f'{pid}.html',pid,f'Part {i}'+(' · Play along' if pid in INTERACTIVE else ''),t,d,did=pid) for i,(pid,t,d) in enumerate(HYG,1))
 hc+=card('hygiene-chart.html','hygchart','Print','Shower steps and fresh chart','Shower steps for the bathroom wall, and a weekly fresh chart.',alt=True)
 write('hygiene.html','Shower and hygiene',"Cartoons and charts for showering independently and daily teen hygiene.",f"""<header class="band"><div class="wrap">
 <nav class="series"><a class="home" href="./">All series</a></nav>
@@ -415,7 +416,7 @@ write('hygiene-chart.html','Shower steps and fresh chart',"A printable shower st
 """,extra=HC_CSS)
 
 # day hub
-yc=''.join(card(f'{pid}.html',pid,f'Part {i}',t,d,did=pid) for i,(pid,t,d) in enumerate(DAY,1))
+yc=''.join(card(f'{pid}.html',pid,f'Part {i}'+(' · Play along' if pid in INTERACTIVE else ''),t,d,did=pid) for i,(pid,t,d) in enumerate(DAY,1))
 yc+=card('day-chart.html','daychart','Print','Picture schedules','Morning and bedtime picture schedules with a tick for each step.',alt=True)
 write('day.html','Morning and bedtime',"Cartoons and picture schedules for morning and bedtime routines.",f"""<header class="band"><div class="wrap">
 <nav class="series"><a class="home" href="./">All series</a></nav>

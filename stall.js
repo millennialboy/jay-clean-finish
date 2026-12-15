@@ -120,4 +120,10 @@ K.introScene({title:'Stall Pro',sub:'Toilets away from home, Part 2',lines:['t1'
 
 K.recapScene({words:['Lock: red','Check the seat','Usual routine','Pants up, flush','Hands under tap','Dry your hands','Back to grown-up'],ids:['r1','r2','r3','r4','r5','r6','r7'],intro:'e1',outro:['e2']})
 ]},
-snapAt:{}};
+snapAt:{},
+order:1,
+quiz:K=>{const I=K.icons;return {
+ 1:{q:'q1',opts:[{pic:I.lock,label:"Lock the door",ok:1},{pic:I.open,label:"Leave it open"}]},
+ 4:{q:'q2',opts:[{pic:K.snap(4),label:"Pants up, then flush",ok:1},{pic:I.none,label:"Flush, then pants up"}]},
+ 6:{q:'q3',opts:[{pic:I.yes,label:"Yes",ok:1},{pic:I.no,label:"No"}]},
+ 7:{q:'q4',opts:[{pic:K.snap(7),label:"Back to my grown-up",ok:1},{pic:I.none,label:"Wander off"}]}}}};

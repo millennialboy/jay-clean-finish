@@ -63,4 +63,9 @@ K.introScene({title:'Fresh Every Day',sub:'Shower and hygiene, Part 2',lines:['t
 
 K.recapScene({words:['Deodorant','Clean every day','Brush hair','Short nails','Fresh check'],ids:['r1','r2','r3','r4','r5'],intro:'e1',outro:['e2'],sudsy:{x:1060,y:680,s:.75}})
 ]},
-snapAt:{}};
+snapAt:{},
+order:1,
+quiz:K=>{const I=K.icons;return {
+ 1:{q:'q1',opts:[{pic:K.snap(1),label:"Under my arms",ok:1},{pic:I.none,label:"On my face"}]},
+ 2:{q:'q2',opts:[{pic:I.yes,label:"Yes"},{pic:I.no,label:"No",ok:1}]},
+ 4:{q:'q3',opts:[{pic:K.snap(4),label:"Cut them short",ok:1},{pic:I.sad,label:"Leave them"}]}}}};

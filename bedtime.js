@@ -80,4 +80,10 @@ K.introScene({title:'Bedtime',sub:'Morning and bedtime, Part 2',lines:['t1','t2'
 
 K.recapScene({words:['Screens off','Pyjamas on','Brush teeth','Last toilet','Lay out clothes','Lights out'],ids:['r1','r2','r3','r4','r5','r6'],intro:'e1',outro:['e2']})
 ]},
-snapAt:{}};
+snapAt:{},
+order:1,
+quiz:K=>{const I=K.icons;return {
+ 1:{q:'q1',opts:[{pic:K.snap(1),label:"Screens off",ok:1},{pic:I.game,label:"One more game"}]},
+ 3:{q:'q2',opts:[{pic:I.yes,label:"Yes",ok:1},{pic:I.no,label:"No"}]},
+ 4:{q:'q3',opts:[{pic:I.toilet,label:"A toilet trip",ok:1},{pic:I.cookie,label:"A snack"}]},
+ 5:{q:'q4',opts:[{pic:I.shirt,label:"My clothes",ok:1},{pic:I.none,label:"Nothing"}]}}}};

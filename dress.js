@@ -128,4 +128,10 @@ K.introScene({title:'Get Dressed',sub:'Dressing myself, Part 1',lines:['t1','t2'
 
 K.recapScene({words:['Lay it out','Tag at the back','Sit for trousers','Heel on heel','Head, arm, arm','Inside out? Flip','Smiley shoes','Mirror check'],ids:['r1','r2','r3','r4','r5','r6','r7','r8'],intro:'e1',outro:['e2']})
 ]},
-snapAt:{}};
+snapAt:{},
+order:1,
+quiz:K=>{const I=K.icons;return {
+ 2:{q:'q1',opts:[{pic:I.tagBack,label:"At the back",ok:1},{pic:I.tagFront,label:"At the front"}]},
+ 3:{q:'q2',opts:[{pic:K.snap(3),label:"Sitting down",ok:1},{pic:I.none,label:"Hopping on one leg"}]},
+ 5:{q:'q3',opts:[{pic:K.snap(5),label:"Head, arm, arm",ok:1},{pic:I.sad,label:"Arms first, then stuck"}]},
+ 7:{q:'q4',opts:[{pic:I.yes,label:"Yes",ok:1},{pic:I.no,label:"No"}]}}}};
