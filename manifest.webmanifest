@@ -1,5 +1,5 @@
 {
- "name": "Jay's clean finish",
+ "name": "Jay & Rollie toilet lessons",
  "short_name": "Jay",
  "start_url": "./",
  "scope": "./",
@@ -27,6 +27,6 @@
    "purpose": "maskable"
   }
  ],
- "id": "/jay-clean-finish/",
- "description": "A cartoon that teaches wiping after the toilet, step by step."
+ "id": "/jay-toilet-lessons/",
+ "description": "Cartoon lessons that teach toileting step by step."
 }

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jay's clean finish (Part 4)</title>
+<meta name="claude:search" content="An animated, narrated cartoon that teaches how to wipe after using the toilet, step by step. A teenager named Jay learns the routine from Rollie, a funny talking toilet roll: pull and count three squares, tear, fold, wipe front to back, check the paper, flush and wash hands. It plays like a short video with music, sound effects and captions, and adds a clean-or-wipe-again practice game, a picture checklist of every step, and notes for parents and teachers. Also known as a social story, video model or visual schedule for toileting.">
+<style>@font-face{font-family:Lexend;font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/lexend.woff2) format('woff2')}</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f2a30">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Jay">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e6f5f2,#0d2226);--panel:light-dark(#ffffff,#15323a);--ink:light-dark(#11313a,#e7f5f3);--soft:light-dark(#4a6870,#a9c6c9);--line:light-dark(#c9e2de,#2a4b52);--accent:#ff7a45;--star:#ffc928;--ok:#2563eb;--skin:#e8b48a;--top:#3f7cf4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,4vw,56px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 8px;font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:0 0 12px}
+h3{font-size:20px;margin:22px 0 6px}
+p{max-width:68ch}
+header p{margin:0 0 18px;color:var(--soft);font-size:18px}
+.tv{background:#0f2a30;border-radius:24px;overflow:hidden;box-shadow:0 18px 50px rgba(10,40,45,.25)}
+.stage{position:relative;aspect-ratio:16/9;width:100%;background:#cfeee8;overflow:hidden}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pill{position:absolute;left:2.2%;top:3.5%;background:var(--accent);color:#fff;font-weight:800;font-size:clamp(16px,2.6vw,30px);padding:.25em .7em;border-radius:.6em;box-shadow:0 4px 0 rgba(0,0,0,.15);transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .3s}
+.pill.hide{opacity:0;transform:scale(.6)}
+.cnt{position:absolute;right:2.2%;top:3.5%;background:rgba(255,255,255,.92);color:#11313a;font-weight:600;font-size:clamp(12px,1.4vw,16px);padding:.35em .8em;border-radius:1em}
+.cap{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);width:max-content;max-width:88%;background:rgba(12,32,38,.82);color:#fff;font-weight:600;font-size:clamp(15px,2.3vw,27px);line-height:1.3;padding:.35em .8em;border-radius:.6em;text-align:center;transition:opacity .25s}
+.cap:empty{opacity:0}
+.start{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,30,35,.35);border:0;border-radius:0;cursor:pointer;padding:0;width:100%;height:100%}
+.start:hover{background:rgba(10,30,35,.25)}
+.start span{display:flex;align-items:center;gap:.5em;background:var(--accent);color:#fff;font-weight:800;font-size:clamp(20px,3vw,34px);padding:.5em 1.1em;border-radius:1em;box-shadow:0 8px 0 rgba(0,0,0,.18)}
+.start svg{width:1.1em;height:1.1em}
+.start small{display:block;color:#fff;font-size:15px;margin-top:10px;text-align:center}
+.start.hide{display:none}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;align-items:center;background:#0f2a30}
+button{font:inherit;font-weight:600;min-height:46px;padding:8px 18px;border-radius:14px;border:0;background:#1d4048;color:#e7f5f3;cursor:pointer}
+button:hover{background:#25505a}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.main{background:var(--accent);color:#fff;min-width:120px}
+.ctl .sp{flex:1}
+.stars{font-weight:700;color:#fff;display:flex;align-items:center;gap:6px;padding-right:6px}
+.stars svg{width:24px;height:24px}
+.steps{display:flex;gap:6px;overflow-x:auto;padding:4px 14px 14px;background:#0f2a30;scrollbar-width:thin}
+.steps button{flex:none;min-height:40px;padding:6px 12px;font-size:14px;font-weight:600;background:#163840;color:#bcd7d6;border-radius:12px}
+.steps button b{color:var(--star);margin-right:5px}
+.steps button.on{background:#e7f5f3;color:#11313a}
+.steps button.done{color:#fff}
+details.set{margin-top:14px;background:var(--panel);border-radius:18px;padding:12px 20px}
+details.set summary{cursor:pointer;font-weight:600;min-height:32px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.row>span{width:8em}
+.sw{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;border:2px solid var(--line)}
+.sw.on{outline:3px solid var(--ink);outline-offset:2px}
+.quiz{background:#11313a;color:#e7f5f3}
+.quiz .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:center}
+@media(min-width:800px){.quiz .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.paper{background:#cfeee8;border-radius:22px;max-width:460px;width:100%;overflow:hidden}
+.paper svg{display:block;width:100%}
+.quiz button{font-size:20px;min-height:60px}
+.quiz .fb{font-size:22px;font-weight:600;min-height:2.6em;margin-top:14px}
+.chart{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:16px}
+.thumb{background:var(--panel);border-radius:16px;overflow:hidden;margin:0}
+.thumb svg{display:block;width:100%;aspect-ratio:16/9}
+.thumb figcaption{padding:8px 12px;font-weight:600;font-size:16px}
+.thumb figcaption b{color:var(--accent);margin-right:6px}
+.guide{background:var(--panel)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 48px}
+@media(min-width:860px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.guide li{margin:6px 0}
+.guess{background:var(--bg);border-radius:18px;padding:6px 22px 14px;margin-top:22px}
+.tag{display:inline-block;background:var(--star);color:#11313a;font-size:13px;font-weight:700;padding:1px 8px;border-radius:8px;margin-right:6px}
+small{color:var(--soft);font-size:14px}
+.stage{container-type:inline-size}
+.pill{font-size:clamp(14px,2.6cqw,30px)}.cnt{font-size:clamp(11px,1.4cqw,16px)}.cap{font-size:clamp(14px,2.4cqw,27px)}.start span{font-size:clamp(18px,3.2cqw,34px)}
+#fsb svg{width:20px;height:20px;vertical-align:-4px}
+.tv.fs{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100dvh;z-index:100;border-radius:0;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#000;container-type:size}
+.tv.fs .stage{width:min(100cqw,calc((100cqh - 62px)*16/9));flex:none}
+.tv.fs .ctl{width:min(100cqw,calc((100cqh - 62px)*16/9));padding:6px 8px;gap:6px;flex-wrap:nowrap;background:#000}
+.tv.fs .ctl button{min-height:44px;padding:6px 12px;font-size:15px}
+.tv.fs .steps,.tv.fs #again,.tv.fs .stars{display:none}
+@media (orientation:portrait){.tv.fs.rot{width:100vh;width:100dvh;height:100vw;transform:translateX(100vw) rotate(90deg);transform-origin:top left}}
+body.fsopen{overflow:hidden}
+@media (max-width:700px){.band{padding-left:10px;padding-right:10px}header h1{font-size:30px}header p{font-size:16px;margin-bottom:12px}.tv{border-radius:16px}.ctl{gap:6px;padding:8px}.ctl button{padding:8px 12px}#again{display:none}}
+@media (orientation:landscape) and (max-height:560px){header.band{padding-top:0}header h1,header>.wrap>p{display:none}.tv:not(.fs){display:flex;flex-direction:column;align-items:center;height:100vh;height:100dvh;border-radius:0;margin:0 calc(-1*max(4vw,16px));container-type:size}.tv:not(.fs) .stage{width:min(100cqw,calc((100cqh - 62px)*16/9));flex:none}.tv:not(.fs) .ctl{width:min(100cqw,calc((100cqh - 62px)*16/9));padding:6px 8px;gap:6px;flex-wrap:nowrap}.tv:not(.fs) .ctl button{min-height:44px;padding:6px 12px;font-size:15px}.tv:not(.fs) .steps,.tv:not(.fs) #again,.tv:not(.fs) .stars{display:none}}
+.series{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;align-items:center}
+.series a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);background:var(--panel);border:2px solid var(--line);padding:5px 12px 5px 6px;border-radius:999px;font-weight:600;font-size:15px;min-height:40px}
+.series a b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--line);color:var(--ink);font-size:14px}
+.series a.on{border-color:var(--accent)}.series a.on b{background:var(--accent);color:#fff}
+.series a.home{padding:5px 14px}
+.series a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.nq .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+@media(min-width:800px){.nq .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}}
+.nq .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nq .thumb{color:#11313a;background:#fff}
+button.nqo{padding:0;background:none;border-radius:16px;min-height:0;border:4px solid transparent;text-align:left}
+button.nqo:hover{background:none;border-color:#ffc928}
+button.nqo.right{border-color:#2563eb}button.nqo.wrong{border-color:#d64045;opacity:.6}
+.nextp{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:14px;margin-top:8px}
+@media (max-width:700px){.series a span{display:none}.series a{padding:5px 6px}.series a.home{padding:5px 12px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3f6f2"/><stop offset="1" stop-color="#c7ebe4"/></linearGradient>
+<linearGradient id="gFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6cfb3"/><stop offset="1" stop-color="#d6bb99"/></linearGradient>
+<linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfe8ff"/><stop offset="1" stop-color="#f2fbff"/></linearGradient>
+<linearGradient id="gPorc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#dfe7ec"/><stop offset=".55" stop-color="#ffffff"/><stop offset="1" stop-color="#f1f5f7"/></linearGradient>
+<linearGradient id="gRoll" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe6eb"/></linearGradient>
+<linearGradient id="gWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fdcf2"/><stop offset="1" stop-color="#5fb6dc"/></linearGradient>
+<linearGradient id="gChrome" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d9aa3"/><stop offset=".5" stop-color="#eef2f4"/><stop offset="1" stop-color="#9aa7b0"/></linearGradient>
+<radialGradient id="gVig" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#0a2a2a" stop-opacity="0"/><stop offset="1" stop-color="#0a2a2a" stop-opacity=".28"/></radialGradient>
+</defs></svg>
+
+<header class="band"><div class="wrap">
+<nav class="series" aria-label="Lessons in the series"><a class="home" href="./">All series</a><a class="home" href="routine.html">Jay&#x27;s toilet routine</a><a href="alarm.html"><b>1</b><span>Body alarm</span></a><a href="sit.html"><b>2</b><span>Toilet sit</span></a><a href="go.html"><b>3</b><span>Let it go</span></a><a href="wiping.html" class="on" aria-current="page"><b>4</b><span>Clean finish</span></a><a href="fresh.html"><b>5</b><span>Fresh finish</span></a></nav>
+<h1>Jay's clean finish</h1>
+<button id="inst" hidden style="background:var(--accent);color:#fff;margin:0 0 12px">Install app</button>
+<div id="instTip" hidden style="background:var(--panel);border-radius:14px;padding:10px 14px;margin:0 0 12px;font-weight:600"></div>
+<p>Jay's toilet routine, part 4 of 5. A short cartoon about wiping after the toilet. Turn the sound on, press Watch, and learn the pro move with Jay and Rollie.</p>
+
+<div class="tv">
+ <div class="stage" id="stage">
+  <svg id="scr" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Cartoon scene"><g id="root"></g></svg>
+  <div class="pill hide" id="pill"></div>
+  <div class="cnt" id="cnt">Intro</div>
+  <div class="cap" id="cap"></div>
+  <button class="start" id="start" aria-label="Watch the cartoon with sound"><div><span><svg viewBox="0 0 20 20"><path d="M5 3l12 7-12 7z" fill="#fff"/></svg><b id="startTxt">Watch</b></span><small>Sound on for the voice and music</small></div></button>
+ </div>
+ <div class="ctl">
+  <button id="back" aria-label="Previous step">Back</button>
+  <button id="play" class="main">Play</button>
+  <button id="next" aria-label="Next step">Next</button>
+  <button id="again">Replay step</button>
+  <button id="mus" aria-pressed="true">Music on</button>
+  <button id="fsb" aria-label="Full screen"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5"/></svg> <span id="fsTxt">Full screen</span></button>
+  <span class="sp"></span>
+  <div class="stars" title="Stars earned"><svg viewBox="0 0 40 40"><path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="var(--star)"/></svg><span id="starN">0</span></div>
+ </div>
+ <nav class="steps" id="steps" aria-label="Jump to a step"></nav>
+</div>
+<a class="nextp" href="fresh.html">Next: Part 5, Fresh finish →</a>
+
+<details class="set">
+ <summary>Make Jay look more like him</summary>
+ <div class="row"><span>Skin</span><div id="skinSw" class="row" style="margin:0"></div></div>
+ <div class="row"><span>Hoodie</span><div id="topSw" class="row" style="margin:0"></div></div>
+</details>
+</div></header>
+
+<section class="band quiz"><div class="wrap grid">
+ <div>
+  <h2>Clean, or wipe again?</h2>
+  <p>Look at the paper. Any brown means wipe again. White paper means clean.</p>
+  <div class="row">
+   <button id="qa" style="background:var(--accent);color:#fff">Wipe again</button>
+   <button id="qb" style="background:var(--ok);color:#fff">Clean, all done</button>
+  </div>
+  <div class="fb" id="fb" aria-live="polite"></div>
+ </div>
+ <div class="paper" id="qpaper"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2>The whole pro move on one page</h2>
+ <p>Keep this picture checklist by the toilet. He can point to each step as he does it.</p>
+ <div class="chart" id="chart"></div>
+</div></section>
+
+<section class="band guide"><div class="wrap">
+ <h2>For parents and teachers</h2>
+ <div class="cols">
+  <div>
+   <h3>How to use it</h3>
+   <ul>
+    <li>Watch it together once a day at a calm time. Watching the same cartoon many times is how it sinks in.</li>
+    <li>Right before a toilet visit, watch the step he finds hardest, then do the real thing straight away.</li>
+    <li>Use Rollie's words every time: "Pull three. Tear. Fold, fold. Front to back. Look. Drop." Fewer words help.</li>
+    <li>Help as much as he needs at first, such as your hand over his hand. Then help less: a tap on the elbow, then just pointing at the picture, then nothing.</li>
+    <li>Praise the exact step right away ("You checked the paper. Pro move."), and give the reward he likes best after handwashing.</li>
+    <li>Let him finish the last step on his own first (washing hands), then the last two, and so on. Each visit then ends with a success he did himself.</li>
+   </ul>
+   <h3>Practice without pressure</h3>
+   <ul>
+    <li>Do a dry run fully dressed: pull, tear, fold, reach back, wipe, look, drop, flush.</li>
+    <li>Practice wiping a smear of chocolate spread or paint off a plate or a balloon. He learns one-way wiping and checking until the paper comes away white.</li>
+    <li>If the paper tears early and he has fewer than three squares, that's fine: he pulls and tears more until he has three in total. The cartoon shows this.</li>
+    <li>Mark three squares on the roll with a pen, or keep pre-folded pads in a box at first.</li>
+    <li>A small step stool under his feet makes leaning forward and reaching easier.</li>
+   </ul>
+  </div>
+  <div>
+   <h3>Why it is built this way</h3>
+   <ul>
+    <li><b>Task analysis:</b> the skill is split into 12 small, concrete steps.</li>
+    <li><b>Video modeling:</b> Jay shows each step, so he can copy what he sees.</li>
+    <li><b>Social story language:</b> short, repeated cue phrases he can say along.</li>
+    <li><b>Visual supports:</b> a big key word on screen and a picture checklist to keep.</li>
+    <li><b>Reinforcement:</b> praise, stars and a celebration at the end.</li>
+   </ul>
+   <p><small>All of these are listed as evidence-based practices for autistic and developmentally delayed learners in the National Clearinghouse on Autism Evidence and Practice review (2020).</small></p>
+   <h3>Good to know</h3>
+   <ul>
+    <li>Wiping front to back keeps germs away from the front. It matters for everyone.</li>
+    <li>Only toilet paper goes in the toilet. Put wet wipes in a bin, even "flushable" ones, because they block pipes.</li>
+    <li>If wiping stays very messy, if his skin gets red, or if reaching is hard, ask his doctor or occupational therapist. Soft stool, constipation and reach can all be helped.</li>
+   </ul>
+  </div>
+ </div>
+ <div class="guess">
+  <h3><span class="tag">Guess</span>What this version assumes</h3>
+  <ul>
+   <li>He follows short spoken sentences, and may or may not read. Every step has a voice, captions, a big key word and pictures.</li>
+   <li>He sits to poop and reaches behind his back with his right hand.</li>
+   <li>Three long squares is the right amount for his hand.</li>
+   <li>He enjoys some silliness. The character is a younger kid called Jay, and uses a step stool; the voice says "Jay", not his own name.</li>
+  </ul>
+ </div>
+</div></section>
+
+<script src="music.js"></script>
+<script src="wiping-audio.js"></script>
+<script src="wiping.js"></script>
+<script src="engine.js"></script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+<script>
+(function(){const b=document.getElementById('inst'),tip=document.getElementById('instTip');let ev=null;
+const standalone=matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone;
+if(standalone)return;
+const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua),wx=/MicroMessenger/i.test(ua);
+if(wx){tip.hidden=false;tip.textContent='To install: tap ··· at the top right, choose "Open in browser", then tap Install app.';return}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});
+window.addEventListener('appinstalled',()=>{b.hidden=true;tip.hidden=false;tip.textContent='Installed! Open "Jay" from your home screen.'});
+b.onclick=async()=>{if(ev){ev.prompt();await ev.userChoice.catch(()=>{});ev=null;b.hidden=true}else{tip.hidden=false;tip.textContent=ios?'Tap the Share button (square with an arrow), then "Add to Home Screen".':'Open the browser menu (⋮) and choose "Install app" or "Add to Home screen".'}};
+if(ios){b.hidden=false}
+setTimeout(()=>{if(!ev&&!ios&&/Android/.test(ua))b.hidden=false},4000);
+})();
+</script>
+</body>
+</html>
