@@ -21,8 +21,10 @@ button.nqo.right{border-color:#2563eb}button.nqo.wrong{border-color:#d64045;opac
 @media (max-width:700px){.series a span{display:none}.series a{padding:5px 6px}.series a.home{padding:5px 12px}}
 '''
 OWN=[('buzzer','Toilet buzzer','Going when the buzzer says, all by himself'),('dry','Staying dry','Dry checks, going early, going out, accidents')]
+AWAY=[('out','Find the toilet','Signs, arrows, asking for help, the right door'),('stall','Stall pro','Lock, seat check, loud flushes, sensor taps, dryers')]
 SERIES={'routine':dict(hub='routine.html',name="Jay's toilet routine",parts=PARTS,extras=[]),
-        'own':dict(hub='own.html',name='Going on my own',parts=OWN,extras=[('own-plan.html','Parent plan'),('own-chart.html','Star chart')])}
+        'own':dict(hub='own.html',name='Going on my own',parts=OWN,extras=[('own-plan.html','Parent plan'),('own-chart.html','Star chart')]),
+        'away':dict(hub='away.html',name='Toilets away from home',parts=AWAY,extras=[('away-cards.html','Cards and checklist')])}
 def group(cur):
     for k,v in SERIES.items():
         if cur in [p[0] for p in v['parts']] or cur in [e[0] for e in v['extras']]: return v
@@ -254,6 +256,48 @@ GUIDES['dry']=dict(title="Jay stays dry",blurb="A short cartoon about dry-pants 
    </ul>
    <div class="guess"><h3><span class="tag">Guess</span>What this part assumes</h3><ul>
     <li>Ten stars for a prize suits him. Start lower (five) if he needs quicker wins.</li>
+   </ul></div></div></div>''')
+GUIDES['out']=dict(title="Jay finds the toilet",blurb="A short cartoon about finding the toilet in a shop or any public place: look for the sign, follow the arrows, ask a staff member, pick the right door and a free stall.",
+ chartnote="Take this on outings, or keep it with his pocket cards.",
+ guide=f'''<div class="cols"><div>
+   <h3>How to use it</h3><ul>{COMMON_USE}</ul>
+   <h3>Practice in real places</h3><ul>
+    <li>Start with a quiet shop or library you know well, at a quiet time. Walk the route together: sign, arrow, door, stall.</li>
+    <li>Play "spot the toilet sign" on every outing, even when he doesn't need to go. Praise every sign he finds.</li>
+    <li>Practice asking at home first: "Excuse me, where is the toilet, please?" Then let him ask a real staff member while you stand close by. Step further back each time.</li>
+    <li>If speaking is hard, he can show the "Where is the toilet?" card from the <a href="away-cards.html">cards page</a>.</li>
+   </ul></div><div>
+   <h3>Which door?</h3><ul>
+    <li>Teach him to use the men's door, and a stall rather than a urinal while he is learning. A stall is private and it's the same routine as at home.</li>
+    <li>If you need to help him and you are not a man, use the "everyone" (accessible or family) toilet together. Many places allow a carer to go in.</li>
+   </ul>
+   <h3>Safety</h3><ul>
+    <li>Agree on one meeting spot, right outside the toilet door, and wait there. He comes straight back to you.</li>
+    <li>Teach the rule: pants down only inside a locked stall, and pants all the way up before he unlocks the door.</li>
+   </ul>
+   <div class="guess"><h3><span class="tag">Guess</span>What this part assumes</h3><ul>
+    <li>Signs differ by country. The cartoon shows the common man and woman pictures, "Toilets" and "WC". Point out the signs used where you live.</li>
+    <li>He uses a vibrating watch or phone buzzer, as in "Going on my own".</li>
+   </ul></div></div></div>''')
+GUIDES['stall']=dict(title="Jay, stall pro",blurb="A short cartoon about using a public toilet stall: lock it, check the seat, do the usual routine, cope with loud flushes, sensor taps and hand dryers, then go back to his grown-up.",
+ chartnote="Keep this with his pocket cards, or look at it in the car before going in.",
+ guide=f'''<div class="cols"><div>
+   <h3>How to use it</h3><ul>{COMMON_USE}</ul>
+   <h3>Locks</h3><ul>
+    <li>Public locks vary: slides, turn knobs, and red or green windows. Practice on a few real ones together.</li>
+    <li>Make sure he can also open the lock again from the inside. Practice that first, with you right outside.</li>
+   </ul></div><div>
+   <h3>Loud noises</h3><ul>
+    <li>Automatic flushes and hand dryers often startle learners. Tell him before it happens: "It will be loud. It's just noise."</li>
+    <li>Ear defenders or headphones in his bag are fine. So is drying his hands on a paper towel or on his trousers.</li>
+    <li>If a noise really upsets him, practice with a recording at home at low volume, getting a little louder each day.</li>
+   </ul>
+   <h3>Sensor taps and soap</h3><ul>
+    <li>Show him to hold his hands still under the tap for a moment, and to move them a little if nothing happens.</li>
+   </ul>
+   <div class="guess"><h3><span class="tag">Guess</span>What this part assumes</h3><ul>
+    <li>He carries a small bag. If not, skip the hook step.</li>
+    <li>"Back to your grown-up" means the meeting spot you agreed, right outside the toilet.</li>
    </ul></div></div></div>''')
 if __name__=='__main__':
     for pid,g in GUIDES.items():

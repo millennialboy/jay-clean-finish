@@ -301,6 +301,101 @@ function hallBG(){
  <rect x="1280" y="340" width="150" height="150" rx="22" fill="#fff"/><g transform="translate(1356 440) scale(.95)">${toiletIcon(1,'#2563eb')}</g></g>`;
 }
 
+/* ---------- out and about (shared by the "Toilets away from home" lessons) ---------- */
+function manIcon(fill='#2563eb',s=1){return `<g transform="scale(${s})" fill="${fill}"><circle cx="0" cy="-62" r="15"/><path d="M-22 -42 H22 Q30 -42 30 -32 V4 Q30 10 24 10 L18 10 L16 66 H3 L0 18 L-3 66 H-16 L-18 10 L-24 10 Q-30 10 -30 4 V-32 Q-30 -42 -22 -42Z"/></g>`}
+function womanIcon(fill='#d64045',s=1){return `<g transform="scale(${s})" fill="${fill}"><circle cx="0" cy="-62" r="15"/><path d="M-16 -42 H16 Q24 -42 27 -32 L40 18 H16 L14 66 H3 L0 22 L-3 66 H-14 L-16 18 H-40 L-27 -32 Q-24 -42 -16 -42Z"/></g>`}
+function wheelIcon(fill='#11313a',s=1){return `<g transform="scale(${s})"><circle cx="-6" cy="-60" r="13" fill="${fill}"/><path d="M-10 -42 L-8 0 L26 0 L40 40" stroke="${fill}" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-4 -22 L20 -22" stroke="${fill}" stroke-width="11" stroke-linecap="round"/><path d="M-26 -14 A36 36 0 1 0 22 30" stroke="${fill}" stroke-width="10" fill="none" stroke-linecap="round"/></g>`}
+function arrowIcon(fill='#fff',dir=1,s=1){return `<g transform="scale(${dir*s} ${s})"><path d="M-40 -12 H8 V-34 L44 0 L8 34 V12 H-40Z" fill="${fill}"/></g>`}
+/* hanging or wall sign: man + woman + "Toilets" + optional arrow */
+function toiletSign(arrow=1,w=420){return `<rect x="${-w/2}" y="-70" width="${w}" height="140" rx="22" fill="#1f4fbf"/><rect x="${-w/2+8}" y="-62" width="${w-16}" height="124" rx="16" fill="none" stroke="#fff" stroke-width="4" opacity=".5"/>
+ <g transform="translate(${-w/2+62} 6) scale(.62)">${manIcon('#fff')}</g><g transform="translate(${-w/2+122} 6) scale(.62)">${womanIcon('#fff')}</g>
+ ${tx(arrow?-w/2+250:-w/2+270,18,48,'Toilets','#fff',800)}${arrow?`<g transform="translate(${w/2-50} 0) scale(.8)">${arrowIcon('#ffc928',arrow)}</g>`:''}`}
+function mallBG(o={}){
+ let tiles='';for(let x=-200;x<1800;x+=160)tiles+=`<line x1="${x}" y1="720" x2="${800+(x-800)*1.5}" y2="900"/>`;
+ const shop=(x,c,name,goods)=>`<g transform="translate(${x} 0)"><rect x="0" y="190" width="420" height="530" fill="#fff"/><rect x="20" y="300" width="380" height="420" fill="#d9eef7"/><path d="M20 300 L120 300 L60 720 L20 720Z" fill="#fff" opacity=".35"/>
+  <path d="M-10 190 H430 V250 H-10Z" fill="${c}"/>${Array.from({length:7},(_,k)=>`<path d="M${-10+k*63} 250 q31 34 63 0" fill="${c}"/>`).join('')}${Array.from({length:4},(_,k)=>`<rect x="${10+k*110}" y="190" width="50" height="60" fill="#fff" opacity=".25"/>`).join('')}
+  ${tx(210,236,40,name,'#fff',800)}${goods}<rect x="20" y="600" width="380" height="24" fill="#c7dbe5"/></g>`;
+ const shirts=[60,160,260].map((x,k)=>`<path d="M${x} 410 l30 -20 h40 l30 20 l-16 26 l-14 -8 v80 h-60 v-80 l-14 8z" fill="${['#ff7a45','#3fae7c','#ffc928'][k]}"/>`).join('');
+ const toys=`<circle cx="110" cy="540" r="44" fill="#ff8fa0"/><path d="M66 540 H154 M110 496 V584" stroke="#fff" stroke-width="6"/><rect x="200" y="470" width="90" height="110" rx="12" fill="#5b8def"/><rect x="216" y="486" width="58" height="40" rx="6" fill="#bfe3ff"/><circle cx="330" cy="430" r="26" fill="#ffc928"/><path d="M330 456 V580" stroke="#aab6bf" stroke-width="4"/>`;
+ const books=[0,1,2,3,4,5].map(k=>`<rect x="${60+k*52}" y="${430+(k%2)*20}" width="40" height="${150-(k%2)*20}" rx="4" fill="${['#d64045','#2563eb','#3fae7c','#ffc928','#8a5cf6','#ff7a45'][k]}"/>`).join('');
+ return `<rect width="1600" height="900" fill="#f3efe8"/><rect width="1600" height="120" fill="#e6e0d6"/>
+ ${[200,600,1000,1400].map(x=>`<rect x="${x-70}" y="104" width="140" height="16" rx="8" fill="#fffbe6"/><path d="M${x-70} 120 L${x-160} 260 L${x+160} 260 L${x+70} 120Z" fill="#fffbe6" opacity=".25"/>`).join('')}
+ ${shop(40,'#ff7a45','SHOES',shirts)}${shop(590,'#3fae7c','TOYS',toys)}${shop(1140,'#8a5cf6','BOOKS',books)}
+ <rect y="720" width="1600" height="180" fill="#e9e2d6"/><g stroke="rgba(110,90,60,.12)" stroke-width="3">${tiles}<line x1="0" y1="780" x2="1600" y2="780"/><line x1="0" y1="850" x2="1600" y2="850"/></g><rect y="712" width="1600" height="12" fill="#d7cfc2"/>
+ <ellipse cx="520" cy="760" rx="60" ry="10" fill="rgba(0,0,0,.08)"/><rect x="500" y="640" width="40" height="110" rx="8" fill="#b5835a"/><circle cx="520" cy="620" r="46" fill="#3fae7c"/><circle cx="490" cy="600" r="30" fill="#4cc48c"/><circle cx="552" cy="596" r="28" fill="#36a070"/>`;
+}
+function corridorBG(){
+ let tiles='';for(let x=-200;x<1800;x+=160)tiles+=`<line x1="${x}" y1="720" x2="${800+(x-800)*1.5}" y2="900"/>`;
+ const door=(x,col,sign,label)=>`<g transform="translate(${x} 0)"><rect x="-150" y="250" width="300" height="470" rx="8" fill="#fff"/><rect x="-136" y="264" width="272" height="456" rx="6" fill="${col}"/><rect x="-136" y="264" width="30" height="456" fill="rgba(0,0,0,.06)"/><rect x="90" y="470" width="16" height="70" rx="8" fill="#dfe6ea"/>
+  <rect x="-90" y="300" width="180" height="200" rx="20" fill="#fff"/><g transform="translate(0 404)">${sign}</g>${tx(0,580,30,label,'#fff',800)}</g>`;
+ return `<rect width="1600" height="900" fill="#eef3f6"/><rect width="1600" height="200" fill="#e1e9ee"/><rect y="190" width="1600" height="12" fill="#d0dbe2"/>
+ ${door(300,'#3f7cf4',`<g transform="scale(.95)">${manIcon('#1f4fbf')}</g>`,'MEN')}
+ ${door(800,'#e06a8a',`<g transform="scale(.95)">${womanIcon('#c03060')}</g>`,'WOMEN')}
+ ${door(1300,'#3fae9c',`<g transform="translate(-46 0) scale(.6)">${manIcon('#11313a')}</g><g transform="translate(0 0) scale(.6)">${womanIcon('#11313a')}</g><g transform="translate(50 6) scale(.6)">${wheelIcon('#11313a')}</g>`,'EVERYONE')}
+ <rect y="720" width="1600" height="180" fill="#dfe5e9"/><g stroke="rgba(60,80,100,.1)" stroke-width="3">${tiles}<line x1="0" y1="790" x2="1600" y2="790"/></g><rect y="712" width="1600" height="12" fill="#c9d3da"/>`;
+}
+/* inside a public restroom: three stall doors with lock indicators (classes .ind0..2) */
+function restroomBG(){
+ let tl='';for(let x=0;x<1600;x+=80)tl+=`<line x1="${x}" y1="0" x2="${x}" y2="720"/>`;for(let y=80;y<720;y+=80)tl+=`<line x1="0" y1="${y}" x2="1600" y2="${y}"/>`;
+ const stall=(x,k)=>`<g transform="translate(${x} 0)"><rect x="-8" y="150" width="16" height="540" fill="#9fb0bb"/><rect x="12" y="170" width="236" height="500" rx="6" fill="#6f8796"/><rect x="12" y="170" width="236" height="16" fill="rgba(255,255,255,.18)"/><rect x="200" y="400" width="14" height="60" rx="7" fill="#dfe6ea"/>
+  <rect x="170" y="340" width="56" height="30" rx="8" fill="#22313a"/><rect class="ind${k}" x="176" y="345" width="44" height="20" rx="6" fill="#3fbf6a"/></g>`;
+ return `<rect width="1600" height="900" fill="#dce8ee"/><g stroke="#c9dae3" stroke-width="3">${tl}</g>
+ ${[0,1,2].map(k=>stall(80+k*260,k)).join('')}<rect x="852" y="150" width="16" height="540" fill="#9fb0bb"/>
+ <rect x="1000" y="140" width="520" height="220" rx="12" fill="#bfe0ef" stroke="#fff" stroke-width="10"/><path d="M1060 330 L1170 170 M1130 340 L1240 180" stroke="#fff" stroke-width="14" opacity=".5" stroke-linecap="round"/>
+ <rect x="980" y="470" width="560" height="40" rx="8" fill="#f4f7f9"/><ellipse cx="1130" cy="476" rx="90" ry="14" fill="#cfd9df"/><ellipse cx="1390" cy="476" rx="90" ry="14" fill="#cfd9df"/>
+ <path d="M1130 456 V420 Q1130 404 1146 404 H1166" stroke="url(#gChrome)" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M1390 456 V420 Q1390 404 1406 404 H1426" stroke="url(#gChrome)" stroke-width="18" fill="none" stroke-linecap="round"/>
+ <rect x="980" y="506" width="560" height="160" fill="#e7edf0"/>
+ <rect y="720" width="1600" height="180" fill="#b9c7cf"/><g stroke="rgba(0,40,60,.1)" stroke-width="3">${Array.from({length:12},(_,k)=>`<line x1="${k*160-200}" y1="720" x2="${(k*160-200-800)*1.5+800}" y2="900"/>`).join('')}</g><rect y="712" width="1600" height="12" fill="#a3b4be"/>`;
+}
+/* inside a stall: grey partitions, toilet (toiletSVG), door on the right with a lock (.lockInd) and hook */
+function stallBG(){
+ let tl='';for(let x=0;x<1600;x+=80)tl+=`<line x1="${x}" y1="0" x2="${x}" y2="760"/>`;for(let y=80;y<760;y+=80)tl+=`<line x1="0" y1="${y}" x2="1600" y2="${y}"/>`;
+ return `<rect width="1600" height="900" fill="#dce8ee"/><g stroke="#c9dae3" stroke-width="3">${tl}</g>
+ <rect x="0" y="120" width="120" height="600" fill="#8aa0ad"/><rect x="104" y="120" width="16" height="600" fill="#7790a0"/>
+ <rect y="760" width="1600" height="140" fill="#b9c7cf"/><rect y="752" width="1600" height="10" fill="#a3b4be"/>
+ <g><rect x="1180" y="100" width="300" height="640" rx="6" fill="#6f8796"/><rect x="1180" y="100" width="300" height="16" fill="rgba(255,255,255,.18)"/><rect x="1180" y="100" width="30" height="640" fill="rgba(0,0,0,.08)"/>
+ <rect x="1230" y="420" width="16" height="70" rx="8" fill="#dfe6ea"/>
+ <rect x="1226" y="330" width="90" height="44" rx="10" fill="#22313a"/><rect class="lockInd" x="1234" y="337" width="74" height="30" rx="7" fill="#3fbf6a"/><rect class="lockBolt" x="1236" y="344" width="30" height="16" rx="5" fill="#dfe6ea"/>
+ <path d="M1380 220 V250 Q1380 270 1400 270 Q1420 270 1420 252" stroke="#dfe6ea" stroke-width="10" fill="none" stroke-linecap="round"/><rect x="1368" y="206" width="24" height="24" rx="6" fill="#dfe6ea"/></g>`;
+}
+/* a corner circle with Rollie in it, for scenes away from the bathroom */
+function rollieInset(root,x=1470,y=200,glasses=0){
+ addG(root,`<circle cx="${x}" cy="${y}" r="112" fill="#fff" stroke="#ffc928" stroke-width="8"/>`);
+ const R=rollie(root,{x,y:y+10,s:.62,hold:0,len:14});
+ if(glasses)root.lastChild.querySelector('.r-face').insertAdjacentHTML('beforeend','<g><path d="M-48 -22 H-6 Q-4 4 -26 4 Q-48 4 -48 -22Z M6 -22 H48 Q48 4 26 4 Q4 4 6 -22Z" fill="#1b2430"/><path d="M-6 -18 H6" stroke="#1b2430" stroke-width="5"/><path d="M-40 -16 L-30 -16" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/></g>');
+ return R;
+}
+/* speech bubble for Jay's words (he doesn't speak aloud; the words are shown) */
+function bubble(root,text,tailX=-1){const w=Math.max(220,text.length*21+70);
+ const g=addG(root,`<g><path d="M${-w/2} -60 H${w/2} Q${w/2+30} -60 ${w/2+30} -30 V30 Q${w/2+30} 60 ${w/2} 60 H${tailX<0?-w/2+90:w/2-50} L${tailX<0?-w/2+40:w/2-10} 104 L${tailX<0?-w/2+50:w/2-90} 60 H${-w/2} Q${-w/2-30} 60 ${-w/2-30} 30 V-30 Q${-w/2-30} -60 ${-w/2} -60Z" fill="#fff" stroke="#11313a" stroke-width="5"/>${tx(0,14,40,text,'#11313a',700)}</g>`);
+ const S={s:0,x:0,y:0};return{S,draw(){setT(g,`translate(${S.x} ${S.y}) scale(${S.s})`)}}}
+/* a grown-up: shop staff (badge) or Jay's grown-up. Speaks as voice 'H' when talk=1 */
+function person(parent,init){
+ const P=Object.assign({x:1200,y:740,s:1,f:-1,shirt:'#2f9e6e',pants:'#3a4250',hair:'#2a1a10',skin:'#d9a37a',badge:1,pa:0,o:1,talk:1,look:0},init||{});
+ const g=document.createElementNS(NS,'g');parent.appendChild(g);
+ g.innerHTML=`<g class="p-root"><ellipse cx="0" cy="4" rx="110" ry="14" fill="rgba(0,0,0,.1)"/>
+  <rect x="-52" y="-330" width="46" height="330" rx="16" fill="${P.pants}"/><rect x="6" y="-330" width="46" height="330" rx="16" fill="${P.pants}"/><path d="M-60 -16 h60 v16 h-64z M0 -16 h66 v16 h-62z" fill="#2b2f38"/>
+  <g class="p-arm2"><rect x="-18" y="0" width="36" height="200" rx="18" fill="${P.shirt}"/><circle cx="0" cy="206" r="20" fill="${P.skin}"/></g>
+  <path d="M-80 -300 Q-84 -520 -40 -560 H40 Q84 -520 80 -300Z" fill="${P.shirt}"/><path d="M-30 -560 L0 -520 L30 -560" fill="#fff" opacity=".85"/>
+  ${P.badge?`<g transform="translate(36 -470) scale(${P.f} 1)"><rect x="-30" y="-16" width="60" height="38" rx="6" fill="#fff"/><rect x="-30" y="-16" width="60" height="12" rx="4" fill="#ffc928"/>${tx(0,16,13,'STAFF','#11313a',800)}</g>`:''}
+  <g class="p-head" transform="translate(0 -640)"><rect x="-18" y="40" width="36" height="50" fill="${P.skin}"/><ellipse cx="0" cy="0" rx="72" ry="80" fill="${P.skin}"/>
+   <path d="M-74 -6 Q-80 -86 0 -92 Q80 -86 74 -6 Q60 -50 0 -56 Q-60 -50 -74 -6Z" fill="${P.hair}"/>
+   <g class="p-eyes"><ellipse cx="-26" cy="4" rx="8" ry="10" fill="#24313b"/><ellipse cx="26" cy="4" rx="8" ry="10" fill="#24313b"/></g>
+   <path d="M-40 -22 Q-26 -30 -12 -22 M12 -22 Q26 -30 40 -22" stroke="${P.hair}" stroke-width="6" fill="none" stroke-linecap="round"/>
+   <ellipse cx="-44" cy="30" rx="12" ry="7" fill="#ff8a80" opacity=".4"/><ellipse cx="44" cy="30" rx="12" ry="7" fill="#ff8a80" opacity=".4"/>
+   <path class="p-mouth" fill="#7a2e2a"/></g>
+  <g class="p-arm" transform="translate(-60 -540)"><rect x="-18" y="0" width="36" height="200" rx="18" fill="${P.shirt}"/><circle cx="0" cy="206" r="20" fill="${P.skin}"/><rect x="-6" y="206" width="12" height="40" rx="6" fill="${P.skin}" class="p-finger"/></g>
+ </g>`;
+ const q=s=>g.querySelector(s);const el={root:q('.p-root'),arm:q('.p-arm'),arm2:q('.p-arm2'),mouth:q('.p-mouth'),eyes:q('.p-eyes'),head:q('.p-head')};
+ P.draw=t=>{const a=P.talk&&speaker==='H'?talkAmp:0;
+  setT(el.root,`translate(${P.x} ${P.y}) scale(${P.s*P.f} ${P.s})`);op(el.root,P.o);
+  setT(el.arm,`translate(-60 -540) rotate(${12+P.pa*120+(RM?0:Math.sin(t*1.5)*2)})`);setT(el.arm2,`translate(60 -540) rotate(${-10+(RM?0:Math.sin(t*1.5+1)*2)})`);
+  setT(el.head,`translate(0 ${-640-(RM?0:Math.sin(t*2)*2)}) rotate(${RM?0:Math.sin(t*.9)*2})`);
+  setT(el.eyes,`translate(${P.look*5} 0) scale(1 ${RM?1:blinkAt(t,3.1)})`);
+  const h=2+a*24,w=16+a*4;el.mouth.setAttribute('d',`M${-w} 38 Q0 ${38+h*1.4} ${w} 38 Q0 ${42+h*.3} ${-w} 38Z`)};
+ return P;
+}
+
 /* confetti burst helper: returns draw(t) */
 function confetti(root,n=70){
  const conf=addG(root,Array.from({length:n},(_,k)=>`<rect x="-7" y="-12" width="14" height="24" rx="3" fill="${['#ff7a45','#ffc928','#2563eb','#3fae7c','#ff8fa0'][k%5]}"/>`).join(''));const CF=[...conf.children];
@@ -383,6 +478,8 @@ function sfx(n){if(!ctx||(!REC&&ctx.state!=='running'))return;
  if(n==='step'){tone(140,90,.07,'sine',.35)}
  if(n==='inhale')nz(1.4,'bandpass',600,1400,.18,0,.8);
  if(n==='exhale')nz(1.8,'bandpass',1200,500,.2,0,.8);
+ if(n==='dryer'){nz(2.4,'bandpass',700,900,.55,0,.6);nz(2.4,'lowpass',400,300,.5,0,.7)}
+ if(n==='bigflush'){nz(1.2,'lowpass',3000,800,1,0,.7);nz(2.6,'lowpass',2000,300,.9,.2,.8);tone(90,50,.8,'sine',.6)}
  if(n==='buzz'){[0,.25].forEach(d=>tone(150,150,.18,'sawtooth',.18,d))}
 }
 function sfxLive(n){if(playing||REC)sfx(n)}
@@ -390,7 +487,7 @@ function caption(t){$('cap').textContent=t}
 
 /* ---------- player ---------- */
 const L=window.LESSON;
-const K={NS,$,dur,capOf,clamp,E,RM,PORC,bathBG,closeBG,toiletSVG,lidSVG,padSVG,handUp,handG,tx,setT,op,blinkAt,addG,chip,check,cross,jay,rollie,sudsy,room,sinkBG,confetti,lounge,hallBG,toiletIcon,introScene,recapScene,STAND,SEAT,sfx,sfxLive,get sceneT(){return sceneT}};
+const K={NS,$,dur,capOf,clamp,E,RM,PORC,bathBG,closeBG,toiletSVG,lidSVG,padSVG,handUp,handG,tx,setT,op,blinkAt,addG,chip,check,cross,jay,rollie,sudsy,room,sinkBG,confetti,lounge,hallBG,toiletIcon,introScene,recapScene,manIcon,womanIcon,wheelIcon,arrowIcon,toiletSign,mallBG,corridorBG,restroomBG,stallBG,rollieInset,bubble,person,get talk(){return talkAmp},STAND,SEAT,sfx,sfxLive,get sceneT(){return sceneT}};
 const scenes=L.scenes(K);
 const NSTEP=scenes.length-2;
 const svgRoot=$('root');let cur=0,inst=null,gT=0,lastF=0,started=false,earned=false;

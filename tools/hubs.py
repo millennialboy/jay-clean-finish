@@ -1,7 +1,7 @@
 # Builds index.html (all series), routine.html and own.html (series hubs), own-plan.html and own-chart.html.
 import re,html,sys,os
 sys.path.insert(0,os.path.dirname(__file__))
-from page import PARTS,OWN,css,EXTRA_CSS,series
+from page import PARTS,OWN,AWAY,css,EXTRA_CSS,series
 src=open('wiping.html').read()
 inst=re.search(r'(<script>\n\(function\(\)\{const b=document.getElementById\(\'inst\'\).*?</script>)',src,re.S).group(1)
 HEAD='''<!DOCTYPE html>
@@ -59,6 +59,7 @@ write('index.html',"Jay & Rollie toilet lessons","Cartoon lessons that teach toi
 <div class="cards big">
 {card('routine.html','wiping','5 cartoons',"Jay's toilet routine","The whole routine, from noticing the body signal to washing hands.")}
 {card('own.html','buzzer','2 cartoons + plan + chart','Going on my own','Going to the toilet by himself, when the buzzer says or his body tells him, and staying dry.',alt=True)}
+{card('away.html','out','2 cartoons + cards','Toilets away from home','Finding and using the toilet at the shops, school or anywhere: signs, asking, stalls, loud dryers.')}
 </div>
 </div></header>
 <section class="band guide"><div class="wrap">
@@ -66,6 +67,7 @@ write('index.html',"Jay & Rollie toilet lessons","Cartoon lessons that teach toi
  <div class="cols"><div><ul>
   <li><b>Toilet routine</b> teaches what to do once he is in the bathroom.</li>
   <li><b>Going on my own</b> teaches him to get there by himself, on time. Start it alongside the routine if accidents are the main problem.</li>
+  <li><b>Toilets away from home</b> takes the routine out of the house, once it is going well at home.</li>
  </ul></div><div><ul>
   <li>Stars are shared across all lessons and saved on this device.</li>
   <li>Each cartoon also comes as an MP4 video for sharing.</li>
@@ -225,3 +227,93 @@ document.querySelectorAll(".starchart .st").forEach(b=>b.onclick=()=>{{const k=b
 $('clr').onclick=()=>{{S.c={{}};save();paint()}};paint()}})();
 </script>
 ''',extra=CHART_CSS)
+
+# away hub
+ac=''.join(card(f'{pid}.html',pid,f'Part {i}',t,d,did=pid) for i,(pid,t,d) in enumerate(AWAY,1))
+ac+=card('away-cards.html','cards','Print','Cards and checklist','Pocket cards he can show, toilet signs to learn, and an outing checklist for you.',alt=True)
+write('away.html','Toilets away from home',"Cartoons and printable cards for using toilets in shops, school and other public places.",f'''<header class="band"><div class="wrap">
+<nav class="series"><a class="home" href="./">All series</a></nav>
+<h1>Toilets away from home</h1>
+{INSTALL}
+<p>For taking the toilet routine out of the house: shops, school, the park. Two cartoons for him, plus pocket cards and an outing checklist.</p>
+<div class="cards">{ac}</div>
+</div></header>
+<section class="band guide"><div class="wrap">
+ <h2>For parents and teachers</h2>
+ <div class="cols"><div><ul>
+  <li>Start once the routine is going well at home. Public toilets add noise, strangers and new locks, so take it slowly.</li>
+  <li>Watch the cartoon in the car or right outside, then go in and do it for real.</li>
+ </ul></div><div><ul>
+  <li>Practice in the same quiet place a few times before trying new places.</li>
+  <li>The <a href="away-cards.html">cards page</a> has a step-by-step plan for helping less each time.</li>
+ </ul></div></div>
+</div></section>
+''')
+
+# away cards
+TI=lambda c='#1f4fbf':f'<svg viewBox="-60 -80 120 150" width="90" height="110" aria-hidden="true"><g fill="{c}"><rect x="-40" y="-70" width="34" height="56" rx="8"/><path d="M-22 -16 H44 C44 18 22 34 2 36 L6 60 H-20 L-16 32 C-26 20 -22 0 -22 -16Z"/></g></svg>'
+MAN='<g><circle cx="0" cy="-62" r="15"/><path d="M-22 -42 H22 Q30 -42 30 -32 V4 Q30 10 24 10 L18 10 L16 66 H3 L0 18 L-3 66 H-16 L-18 10 L-24 10 Q-30 10 -30 4 V-32 Q-30 -42 -22 -42Z"/></g>'
+WOM='<g><circle cx="0" cy="-62" r="15"/><path d="M-16 -42 H16 Q24 -42 27 -32 L40 18 H16 L14 66 H3 L0 22 L-3 66 H-14 L-16 18 H-40 L-27 -32 Q-24 -42 -16 -42Z"/></g>'
+MW=f'<svg viewBox="-110 -90 220 170" width="130" height="100" aria-hidden="true"><g fill="#fff"><g transform="translate(-45 0)">{MAN}</g><g transform="translate(45 0)">{WOM}</g></g></svg>'
+CARDS_CSS='''.pc{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:16px 0}
+.pcard{background:#fff;color:#11313a;border:4px dashed #9fb0bb;border-radius:22px;padding:18px;display:flex;gap:16px;align-items:center;min-height:150px;break-inside:avoid}
+.pcard b{font-size:30px;line-height:1.15}.pcard .ic{flex:none;display:grid;place-items:center;width:120px;height:120px;border-radius:18px;background:#e8f0ff}
+.signs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin:12px 0}
+.sg{background:#1f4fbf;color:#fff;border-radius:18px;min-height:130px;display:grid;place-items:center;text-align:center;font-weight:800;font-size:30px;padding:10px}
+.sg small{display:block;font-size:15px;font-weight:600;opacity:.9}
+.box{background:var(--panel);border-radius:20px;padding:6px 22px 14px;margin:18px 0}
+.ladder{border-collapse:collapse;width:100%;background:#fff;color:#11313a}.ladder td{border:1.5px solid #c9e2de;padding:8px 10px}.ladder td:first-child{font-weight:800;color:var(--accent);width:3em;text-align:center}
+.printbtn{background:var(--accent);color:#fff}
+@media print{.series,.printbtn,#inst,#instTip{display:none!important}body{background:#fff;color:#000;font-size:13px}.band{padding:6px 0}.box{break-inside:avoid;border:1px solid #ccc}.pc{grid-template-columns:1fr 1fr}.sg{-webkit-print-color-adjust:exact;print-color-adjust:exact}.pcard .ic{-webkit-print-color-adjust:exact;print-color-adjust:exact}.p2{break-before:page}}'''
+write('away-cards.html','Toilets away from home: cards and checklist',"Printable pocket cards, toilet signs and an outing checklist for using public toilets.",f'''<header class="band"><div class="wrap">
+{series('away-cards.html')}
+<div hidden>{INSTALL}</div>
+<h1>Cards and outing checklist</h1>
+<p>Print this page. Cut out the pocket cards and keep them in his wallet or on a keyring. He can show a card if speaking is hard, or read it out.</p>
+<button class="printbtn" onclick="print()">Print</button>
+<h2>Pocket cards</h2>
+<div class="pc">
+ <div class="pcard"><span class="ic">{TI()}</span><b>I need the toilet.</b></div>
+ <div class="pcard"><span class="ic" style="background:#1f4fbf">{MW}</span><b>Excuse me, where is the toilet, please?</b></div>
+ <div class="pcard"><span class="ic" style="font-size:64px">&#9203;</span><b>Please wait for me outside. I'll be right back.</b></div>
+ <div class="pcard"><span class="ic" style="font-size:64px">&#128075;</span><b>I need help, please.</b></div>
+</div>
+<h2>Toilet signs to know</h2>
+<p>Play "spot the sign" on every outing. These all mean toilets:</p>
+<div class="signs">
+ <div class="sg">{TI('#fff')}</div>
+ <div class="sg">{MW}</div>
+ <div class="sg">Toilets<small>or Restrooms, Washroom</small></div>
+ <div class="sg">WC</div>
+ <div class="sg" style="background:#3f7cf4"><svg viewBox="-60 -90 120 170" width="70" height="100" aria-hidden="true"><g fill="#fff">{MAN}</g></svg><small>Men: this is his door</small></div>
+ <div class="sg" style="background:#3fae9c">Everyone<small>accessible or family toilet</small></div>
+</div>
+<div class="p2">
+<div class="box"><h2>Before you go out</h2><ul>
+ <li>Toilet stop at home right before leaving.</li>
+ <li>In his bag: spare underwear and trousers, wipes, a plastic bag for wet clothes, his pocket cards, and ear defenders if loud dryers bother him.</li>
+ <li>Watch <a href="out.html">Find the toilet</a> or <a href="stall.html">Stall pro</a> together, in the car or right outside.</li>
+</ul></div>
+<div class="box"><h2>When you arrive</h2><ul>
+ <li>Find the toilets together first, so he knows where they are.</li>
+ <li>Agree on one meeting spot, right outside the toilet door. He comes straight back to you there.</li>
+ <li>Keep his buzzer times going, and go after meals and before leaving.</li>
+</ul></div>
+<div class="box"><h2>Helping less, step by step</h2>
+<p>Move to the next step after a few outings that go well. Go back a step for a while if needed. That is normal.</p>
+<table class="ladder"><tbody>
+ <tr><td>1</td><td>Use the "everyone" (accessible or family) toilet together. You help with the lock, the tap and the dryer.</td></tr>
+ <tr><td>2</td><td>Same toilet, but you only point and remind. He does every step.</td></tr>
+ <tr><td>3</td><td>He goes into the men's toilet alone. You wait right by the door. (A trusted man can go in with him the first few times.)</td></tr>
+ <tr><td>4</td><td>He finds the sign himself, and you walk a few steps behind.</td></tr>
+ <tr><td>5</td><td>He asks a staff member where the toilet is, with you nearby.</td></tr>
+ <tr><td>6</td><td>He goes on his own and meets you at the agreed spot.</td></tr>
+</tbody></table></div>
+<div class="box"><h2>Rules to practice every time</h2><ul>
+ <li>Pants down only inside a locked stall. Pants all the way up before unlocking.</li>
+ <li>Use a stall, not a urinal, while learning.</li>
+ <li>Straight back to the meeting spot. If he can't find you, he stays there, or shows the "I need help" card to a staff member.</li>
+</ul></div>
+</div>
+</div></header>
+''',extra=CARDS_CSS)
