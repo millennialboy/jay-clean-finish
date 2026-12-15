@@ -136,7 +136,7 @@ function jay(parent,init){
    <ellipse cx="270" cy="214" rx="9" ry="7" fill="rgba(150,70,30,.14)"/><ellipse cx="206" cy="228" rx="16" ry="10" fill="#ff8a80" opacity=".5"/><ellipse cx="310" cy="224" rx="12" ry="7.5" fill="#ff8a80" opacity=".5"/>
    <g transform="translate(262 250) scale(1.6)">
     <path data-m="smile" d="M-12 -3 Q0 10 12 -3" stroke="#7a2e2a" stroke-width="4" fill="none" stroke-linecap="round"/>
-    <g data-m="grin"><path d="M-15 -4 Q0 16 15 -4Z" fill="#7a2e2a"/><path d="M-12 -3 L12 -3 L10 2 L-10 2Z" fill="#fff"/><ellipse cy="8" rx="6" ry="3" fill="#e46a6a"/></g>
+    <g data-m="grin"><path d="M-15 -4 Q0 13 15 -4" stroke="#7a2e2a" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M-17 -7 Q-15 -3 -13 -2 M17 -7 Q15 -3 13 -2" stroke="#7a2e2a" stroke-width="3" fill="none" stroke-linecap="round"/></g>
     <g data-m="open"><ellipse cy="2" rx="7" ry="9" fill="#7a2e2a"/><ellipse cy="7" rx="4.5" ry="2.8" fill="#e46a6a"/></g>
     <ellipse data-m="hmm" rx="6" ry="7.5" fill="#7a2e2a"/>
     <path data-m="oops" d="M-13 2 Q-6 -5 0 2 Q6 8 13 0" stroke="#7a2e2a" stroke-width="4.5" fill="none" stroke-linecap="round"/>
