@@ -6,7 +6,7 @@ from scripts import L
 from kokoro_onnx import Kokoro
 name=sys.argv[1]; md=sys.argv[2] if len(sys.argv)>2 else '/home/user/tts'
 k=Kokoro(f'{md}/kokoro-v1.0.onnx',f'{md}/voices-v1.0.bin')
-V={'R':('af_heart',0.9),'S':('am_puck',0.95)}
+V={'R':('af_heart',0.9),'S':('am_puck',0.95),'H':('am_michael',0.95)}
 out={}
 cache=f'/home/user/tts/cache_{name}.json'
 old=json.load(open(cache)) if os.path.exists(cache) else {}
@@ -83,5 +83,5 @@ for key,val in L[name].items():
     print(key,out[key]['d'],flush=True)
 json.dump(out,open(cache,'w'))
 open(f'/tmp/fix/report_{name}.txt','w').write('\n'.join('\t'.join(map(str,r)) for r in REPORT))
-clips={k2:dict({'d':v['d'],'c':v['c'],'s':v['s']},**({'v':'S'} if v['sig'].startswith('S|') else {})) for k2,v in out.items()}
+clips={k2:dict({'d':v['d'],'c':v['c'],'s':v['s']},**({'v':v['sig'][0]} if v['sig'][0]!='R' else {})) for k2,v in out.items()}
 open(f'/home/user/repo/{name}-audio.js','w').write('window.CLIPS='+json.dumps(clips,separators=(',',':'))+';\n')

@@ -1,7 +1,7 @@
 # Builds index.html (all series), routine.html and own.html (series hubs), own-plan.html and own-chart.html.
 import re,html,sys,os
 sys.path.insert(0,os.path.dirname(__file__))
-from page import PARTS,OWN,css,EXTRA_CSS,series
+from page import PARTS,OWN,AWAY,DRESS,HYG,DAY,css,EXTRA_CSS,series
 src=open('wiping.html').read()
 inst=re.search(r'(<script>\n\(function\(\)\{const b=document.getElementById\(\'inst\'\).*?</script>)',src,re.S).group(1)
 HEAD='''<!DOCTYPE html>
@@ -59,6 +59,10 @@ write('index.html',"Jay & Rollie toilet lessons","Cartoon lessons that teach toi
 <div class="cards big">
 {card('routine.html','wiping','5 cartoons',"Jay's toilet routine","The whole routine, from noticing the body signal to washing hands.")}
 {card('own.html','buzzer','2 cartoons + plan + chart','Going on my own','Going to the toilet by himself, when the buzzer says or his body tells him, and staying dry.',alt=True)}
+{card('away.html','out','2 cartoons + cards','Toilets away from home','Finding and using the toilet at the shops, school or anywhere: signs, asking, stalls, loud dryers.')}
+{card('dressing.html','dress','2 cartoons + checklist','Dressing myself','Getting dressed in order, the right way round, plus zips, buttons and straps.',alt=True)}
+{card('hygiene.html','shower','2 cartoons + charts','Shower and hygiene','Showering alone, step by step, and staying fresh every day.')}
+{card('day.html','morning','2 cartoons + schedules','Morning and bedtime','The same calm steps every morning and every night, including the toilet trips.',alt=True)}
 </div>
 </div></header>
 <section class="band guide"><div class="wrap">
@@ -66,6 +70,10 @@ write('index.html',"Jay & Rollie toilet lessons","Cartoon lessons that teach toi
  <div class="cols"><div><ul>
   <li><b>Toilet routine</b> teaches what to do once he is in the bathroom.</li>
   <li><b>Going on my own</b> teaches him to get there by himself, on time. Start it alongside the routine if accidents are the main problem.</li>
+  <li><b>Toilets away from home</b> takes the routine out of the house, once it is going well at home.</li>
+  <li><b>Dressing myself</b> covers getting dressed alone, which also makes toilet trips quicker.</li>
+  <li><b>Shower and hygiene</b> covers showering alone and the daily jobs of a growing teen.</li>
+  <li><b>Morning and bedtime</b> puts it all together into two daily routines.</li>
  </ul></div><div><ul>
   <li>Stars are shared across all lessons and saved on this device.</li>
   <li>Each cartoon also comes as an MP4 video for sharing.</li>
@@ -225,3 +233,220 @@ document.querySelectorAll(".starchart .st").forEach(b=>b.onclick=()=>{{const k=b
 $('clr').onclick=()=>{{S.c={{}};save();paint()}};paint()}})();
 </script>
 ''',extra=CHART_CSS)
+
+# away hub
+ac=''.join(card(f'{pid}.html',pid,f'Part {i}',t,d,did=pid) for i,(pid,t,d) in enumerate(AWAY,1))
+ac+=card('away-cards.html','cards','Print','Cards and checklist','Pocket cards he can show, toilet signs to learn, and an outing checklist for you.',alt=True)
+write('away.html','Toilets away from home',"Cartoons and printable cards for using toilets in shops, school and other public places.",f'''<header class="band"><div class="wrap">
+<nav class="series"><a class="home" href="./">All series</a></nav>
+<h1>Toilets away from home</h1>
+{INSTALL}
+<p>For taking the toilet routine out of the house: shops, school, the park. Two cartoons for him, plus pocket cards and an outing checklist.</p>
+<div class="cards">{ac}</div>
+</div></header>
+<section class="band guide"><div class="wrap">
+ <h2>For parents and teachers</h2>
+ <div class="cols"><div><ul>
+  <li>Start once the routine is going well at home. Public toilets add noise, strangers and new locks, so take it slowly.</li>
+  <li>Watch the cartoon in the car or right outside, then go in and do it for real.</li>
+ </ul></div><div><ul>
+  <li>Practice in the same quiet place a few times before trying new places.</li>
+  <li>The <a href="away-cards.html">cards page</a> has a step-by-step plan for helping less each time.</li>
+ </ul></div></div>
+</div></section>
+''')
+
+# away cards
+TI=lambda c='#1f4fbf':f'<svg viewBox="-60 -80 120 150" width="90" height="110" aria-hidden="true"><g fill="{c}"><rect x="-40" y="-70" width="34" height="56" rx="8"/><path d="M-22 -16 H44 C44 18 22 34 2 36 L6 60 H-20 L-16 32 C-26 20 -22 0 -22 -16Z"/></g></svg>'
+MAN='<g><circle cx="0" cy="-62" r="15"/><path d="M-22 -42 H22 Q30 -42 30 -32 V4 Q30 10 24 10 L18 10 L16 66 H3 L0 18 L-3 66 H-16 L-18 10 L-24 10 Q-30 10 -30 4 V-32 Q-30 -42 -22 -42Z"/></g>'
+WOM='<g><circle cx="0" cy="-62" r="15"/><path d="M-16 -42 H16 Q24 -42 27 -32 L40 18 H16 L14 66 H3 L0 22 L-3 66 H-14 L-16 18 H-40 L-27 -32 Q-24 -42 -16 -42Z"/></g>'
+MW=f'<svg viewBox="-110 -90 220 170" width="130" height="100" aria-hidden="true"><g fill="#fff"><g transform="translate(-45 0)">{MAN}</g><g transform="translate(45 0)">{WOM}</g></g></svg>'
+CARDS_CSS='''.pc{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:16px 0}
+.pcard{background:#fff;color:#11313a;border:4px dashed #9fb0bb;border-radius:22px;padding:18px;display:flex;gap:16px;align-items:center;min-height:150px;break-inside:avoid}
+.pcard b{font-size:30px;line-height:1.15}.pcard .ic{flex:none;display:grid;place-items:center;width:120px;height:120px;border-radius:18px;background:#e8f0ff}
+.signs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin:12px 0}
+.sg{background:#1f4fbf;color:#fff;border-radius:18px;min-height:130px;display:grid;place-items:center;text-align:center;font-weight:800;font-size:30px;padding:10px}
+.sg small{display:block;font-size:15px;font-weight:600;opacity:.9}
+.box{background:var(--panel);border-radius:20px;padding:6px 22px 14px;margin:18px 0}
+.ladder{border-collapse:collapse;width:100%;background:#fff;color:#11313a}.ladder td{border:1.5px solid #c9e2de;padding:8px 10px}.ladder td:first-child{font-weight:800;color:var(--accent);width:3em;text-align:center}
+.printbtn{background:var(--accent);color:#fff}
+@media print{.series,.printbtn,#inst,#instTip{display:none!important}body{background:#fff;color:#000;font-size:13px}.band{padding:6px 0}.box{break-inside:avoid;border:1px solid #ccc}.pc{grid-template-columns:1fr 1fr}.sg{-webkit-print-color-adjust:exact;print-color-adjust:exact}.pcard .ic{-webkit-print-color-adjust:exact;print-color-adjust:exact}.p2{break-before:page}}'''
+write('away-cards.html','Toilets away from home: cards and checklist',"Printable pocket cards, toilet signs and an outing checklist for using public toilets.",f'''<header class="band"><div class="wrap">
+{series('away-cards.html')}
+<div hidden>{INSTALL}</div>
+<h1>Cards and outing checklist</h1>
+<p>Print this page. Cut out the pocket cards and keep them in his wallet or on a keyring. He can show a card if speaking is hard, or read it out.</p>
+<button class="printbtn" onclick="print()">Print</button>
+<h2>Pocket cards</h2>
+<div class="pc">
+ <div class="pcard"><span class="ic">{TI()}</span><b>I need the toilet.</b></div>
+ <div class="pcard"><span class="ic" style="background:#1f4fbf">{MW}</span><b>Excuse me, where is the toilet, please?</b></div>
+ <div class="pcard"><span class="ic" style="font-size:64px">&#9203;</span><b>Please wait for me outside. I'll be right back.</b></div>
+ <div class="pcard"><span class="ic" style="font-size:64px">&#128075;</span><b>I need help, please.</b></div>
+</div>
+<h2>Toilet signs to know</h2>
+<p>Play "spot the sign" on every outing. These all mean toilets:</p>
+<div class="signs">
+ <div class="sg">{TI('#fff')}</div>
+ <div class="sg">{MW}</div>
+ <div class="sg">Toilets<small>or Restrooms, Washroom</small></div>
+ <div class="sg">WC</div>
+ <div class="sg" style="background:#3f7cf4"><svg viewBox="-60 -90 120 170" width="70" height="100" aria-hidden="true"><g fill="#fff">{MAN}</g></svg><small>Men: this is his door</small></div>
+ <div class="sg" style="background:#3fae9c">Everyone<small>accessible or family toilet</small></div>
+</div>
+<div class="p2">
+<div class="box"><h2>Before you go out</h2><ul>
+ <li>Toilet stop at home right before leaving.</li>
+ <li>In his bag: spare underwear and trousers, wipes, a plastic bag for wet clothes, his pocket cards, and ear defenders if loud dryers bother him.</li>
+ <li>Watch <a href="out.html">Find the toilet</a> or <a href="stall.html">Stall pro</a> together, in the car or right outside.</li>
+</ul></div>
+<div class="box"><h2>When you arrive</h2><ul>
+ <li>Find the toilets together first, so he knows where they are.</li>
+ <li>Agree on one meeting spot, right outside the toilet door. He comes straight back to you there.</li>
+ <li>Keep his buzzer times going, and go after meals and before leaving.</li>
+</ul></div>
+<div class="box"><h2>Helping less, step by step</h2>
+<p>Move to the next step after a few outings that go well. Go back a step for a while if needed. That is normal.</p>
+<table class="ladder"><tbody>
+ <tr><td>1</td><td>Use the "everyone" (accessible or family) toilet together. You help with the lock, the tap and the dryer.</td></tr>
+ <tr><td>2</td><td>Same toilet, but you only point and remind. He does every step.</td></tr>
+ <tr><td>3</td><td>He goes into the men's toilet alone. You wait right by the door. (A trusted man can go in with him the first few times.)</td></tr>
+ <tr><td>4</td><td>He finds the sign himself, and you walk a few steps behind.</td></tr>
+ <tr><td>5</td><td>He asks a staff member where the toilet is, with you nearby.</td></tr>
+ <tr><td>6</td><td>He goes on his own and meets you at the agreed spot.</td></tr>
+</tbody></table></div>
+<div class="box"><h2>Rules to practice every time</h2><ul>
+ <li>Pants down only inside a locked stall. Pants all the way up before unlocking.</li>
+ <li>Use a stall, not a urinal, while learning.</li>
+ <li>Straight back to the meeting spot. If he can't find you, he stays there, or shows the "I need help" card to a staff member.</li>
+</ul></div>
+</div>
+</div></header>
+''',extra=CARDS_CSS)
+
+# dressing hub
+dc=''.join(card(f'{pid}.html',pid,f'Part {i}',t,d,did=pid) for i,(pid,t,d) in enumerate(DRESS,1))
+dc+=card('dress-chart.html','dresschart','Print','Dressing checklist','A picture checklist for the wardrobe door, with a tick for each day.',alt=True)
+write('dressing.html','Dressing myself',"Cartoons and a picture checklist for getting dressed independently.",f'''<header class="band"><div class="wrap">
+<nav class="series"><a class="home" href="./">All series</a></nav>
+<h1>Dressing myself</h1>
+{INSTALL}
+<p>Getting dressed alone, in the right order and the right way round. Two cartoons for him, plus a picture checklist for the wardrobe door.</p>
+<div class="cards">{dc}</div>
+</div></header>
+<section class="band guide"><div class="wrap">
+ <h2>For parents and teachers</h2>
+ <div class="cols"><div><ul>
+  <li>Start with Part 1. Part 2 is the fiddly finger work, so practise it a little each day at a calm time.</li>
+  <li>Easy clothes make a big difference while learning: elastic waists, wide necks, strap shoes.</li>
+ </ul></div><div><ul>
+  <li>Teach from the end: you do everything except the last step, and he finishes. Then the last two steps, and so on.</li>
+  <li>Allow extra time in the morning, so nobody has to rush him.</li>
+ </ul></div></div>
+</div></section>
+''')
+steps=['Lay it out','Underwear: tag at the back','Sit for trousers','Socks: heel on heel','T-shirt: head, arm, arm','Inside out? Flip it','Hoodie, then smiley shoes','Mirror check']
+dh=''.join(f'<th>{d}</th>' for d in days)
+rowsd=''.join(f'<tr><th><img src="thumbs/steps/dress-{k}.jpg" alt="" width="160" height="90"><span><b>{k}</b> {w}</span></th>'+'<td><span class="tk"></span></td>'*7+'</tr>' for k,w in enumerate(steps,1))
+DC_CSS='''.dc{border-collapse:separate;border-spacing:4px;width:100%}.dc th,.dc td{text-align:center}.dc thead th{font-weight:800}
+.dc tbody th{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;color:#11313a;border-radius:14px;padding:6px;font-size:18px}
+.dc img{border-radius:10px;width:160px;height:auto;flex:none}.dc b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;margin-right:4px}
+.dc td{background:#fff;border-radius:12px;min-width:40px}.tk{display:inline-block;width:30px;height:30px;border:3px solid #9fb0bb;border-radius:8px}
+.printbtn{background:var(--accent);color:#fff}
+@media(max-width:700px){.dc img{width:90px}.dc tbody th{font-size:14px}.tk{width:20px;height:20px}}
+@media print{@page{size:A4 portrait;margin:10mm}.series,.printbtn,#inst,#instTip{display:none!important}body{background:#fff;color:#000}.band{padding:0}.dc tbody th{font-size:14px;padding:3px;border:1px solid #ccc}.dc td{border:1px solid #ccc}.dc img{width:120px}}'''
+write('dress-chart.html','Dressing checklist',"A printable picture checklist for getting dressed.",f'''<header class="band"><div class="wrap">
+{series('dress-chart.html')}
+<div hidden>{INSTALL}</div>
+<h1>My dressing checklist</h1>
+<p>Print it and stick it inside the wardrobe door. He points to or ticks each step as he goes. Tick a box for each day he gets dressed by himself.</p>
+<button class="printbtn" onclick="print()">Print</button>
+<table class="dc"><thead><tr><th></th>{dh}</tr></thead><tbody>{rowsd}</tbody></table>
+</div></header>
+''',extra=DC_CSS)
+
+# hygiene hub
+hc=''.join(card(f'{pid}.html',pid,f'Part {i}',t,d,did=pid) for i,(pid,t,d) in enumerate(HYG,1))
+hc+=card('hygiene-chart.html','hygchart','Print','Shower steps and fresh chart','Shower steps for the bathroom wall, and a weekly fresh chart.',alt=True)
+write('hygiene.html','Shower and hygiene',"Cartoons and charts for showering independently and daily teen hygiene.",f"""<header class="band"><div class="wrap">
+<nav class="series"><a class="home" href="./">All series</a></nav>
+<h1>Shower and hygiene</h1>
+{INSTALL}
+<p>Showering alone, and the daily jobs that keep a growing teen fresh. Two cartoons with Rollie and Sudsy, plus a shower steps sheet and a weekly chart.</p>
+<div class="cards">{hc}</div>
+</div></header>
+<section class="band guide"><div class="wrap">
+ <h2>For parents and teachers</h2>
+ <div class="cols"><div><ul>
+  <li>Make the water safe first: a lower water-heater setting and a "just right" sticker on the tap.</li>
+  <li>Stay close while he learns, then step back a little at a time, the same way as with the toilet.</li>
+ </ul></div><div><ul>
+  <li>The cartoons never show nudity. Jay is behind the curtain or in a bathrobe.</li>
+  <li>Private parts are named plainly. Use the words your family uses.</li>
+ </ul></div></div>
+</div></section>
+""")
+hsteps=['Get ready: towel, clothes, shampoo','Water: warm, not hot','Shampoo, eyes shut, rinse','Soap top to bottom, rinse','Dry off, top to bottom','Clean clothes on']
+hrows=''.join(f'<div class="hs"><img src="thumbs/steps/shower-{k}.jpg" alt="" width="200" height="113"><span><b>{k}</b> {w}</span></div>' for k,w in enumerate(hsteps,1))
+jobs=['Shower','Deodorant','Clean underwear','Clean socks','Hair brushed']
+fh=''.join(f'<th>{d}</th>' for d in days)
+frows=''.join(f'<tr><th>{j}</th>'+'<td><span class="tk"></span></td>'*7+'</tr>' for j in jobs)
+HC_CSS="""
+.hsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:12px 0}
+.hs{background:#fff;color:#11313a;border-radius:16px;padding:8px;display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:20px;break-inside:avoid}
+.hs img{width:100%;height:auto;border-radius:10px}.hs b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;margin-right:4px}
+.fc{border-collapse:separate;border-spacing:4px;width:100%}.fc th,.fc td{text-align:center}.fc tbody th{background:#fff;color:#11313a;border-radius:12px;padding:8px 12px;text-align:left;font-size:18px}
+.fc td{background:#fff;border-radius:12px;height:48px}.tk{display:inline-block;width:30px;height:30px;border:3px solid #9fb0bb;border-radius:8px}
+.printbtn{background:var(--accent);color:#fff}
+@media print{@page{size:A4 portrait;margin:10mm}.series,.printbtn,#inst,#instTip{display:none!important}body{background:#fff;color:#000}.band{padding:0}.hsgrid{grid-template-columns:1fr 1fr}.hs{border:1px solid #ccc;font-size:14px}.fc td,.fc tbody th{border:1px solid #ccc}.p2{break-before:page}}"""
+write('hygiene-chart.html','Shower steps and fresh chart',"A printable shower steps sheet and a weekly hygiene chart.",f"""<header class="band"><div class="wrap">
+{series('hygiene-chart.html')}
+<div hidden>{INSTALL}</div>
+<h1>Shower steps</h1>
+<p>Print this page. Put the shower steps in a plastic sleeve on the bathroom wall, outside the shower.</p>
+<button class="printbtn" onclick="print()">Print</button>
+<div class="hsgrid">{hrows}</div>
+<div class="p2">
+<h1>My fresh chart</h1>
+<p>A tick for each job, every day.</p>
+<table class="fc"><thead><tr><th></th>{fh}</tr></thead><tbody>{frows}</tbody></table>
+</div>
+</div></header>
+""",extra=HC_CSS)
+
+# day hub
+yc=''.join(card(f'{pid}.html',pid,f'Part {i}',t,d,did=pid) for i,(pid,t,d) in enumerate(DAY,1))
+yc+=card('day-chart.html','daychart','Print','Picture schedules','Morning and bedtime picture schedules with a tick for each step.',alt=True)
+write('day.html','Morning and bedtime',"Cartoons and picture schedules for morning and bedtime routines.",f"""<header class="band"><div class="wrap">
+<nav class="series"><a class="home" href="./">All series</a></nav>
+<h1>Morning and bedtime</h1>
+{INSTALL}
+<p>Two daily routines that bring it all together: toilet, washing, dressing and teeth, in the same order every day. Two cartoons, plus picture schedules for his door.</p>
+<div class="cards">{yc}</div>
+</div></header>
+<section class="band guide"><div class="wrap">
+ <h2>For parents and teachers</h2>
+ <div class="cols"><div><ul>
+  <li>Same steps, same order, same time. Routines free him from having to remember, and you from having to remind.</li>
+  <li>Point to the picture schedule instead of saying the next step. Then he is following the schedule, not you.</li>
+ </ul></div><div><ul>
+  <li>Both routines include a toilet trip: first thing in the morning and last thing at night.</li>
+  <li>Change the schedule to match your family: add medicine, a shower, or packing a lunch.</li>
+ </ul></div></div>
+</div></section>
+""")
+def sched(id_,names,n):
+    return ''.join(f'<div class="hs"><img src="thumbs/steps/{id_}-{k}.jpg" alt="" width="200" height="113"><span><b>{k}</b> {w}</span><span class="tk"></span></div>' for k,w in enumerate(names,1))
+mn=['Alarm: up you get','Toilet first','Wash your face','Get dressed','Breakfast','Brush your teeth','Check schedule and bag']
+bn=['Screens off','Pyjamas on','Brush your teeth','Last toilet trip','Lay out tomorrow','Lights out']
+write('day-chart.html','Picture schedules',"Printable morning and bedtime picture schedules.",f"""<header class="band"><div class="wrap">
+{series('day-chart.html')}
+<div hidden>{INSTALL}</div>
+<h1>Morning schedule</h1>
+<p>Print this page and stick the schedules on his bedroom door. He ticks each step, or moves a peg along.</p>
+<button class="printbtn" onclick="print()">Print</button>
+<div class="hsgrid">{sched('morning',mn,7)}</div>
+<div class="p2"><h1>Bedtime schedule</h1>
+<div class="hsgrid">{sched('bedtime',bn,6)}</div></div>
+</div></header>
+""",extra=HC_CSS+".hs .tk{align-self:flex-end}@media print{.hsgrid{grid-template-columns:1fr 1fr 1fr}}")
