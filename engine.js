@@ -396,6 +396,15 @@ function person(parent,init){
  return P;
 }
 
+function bedroomBG(){ /* also used by the routine lessons */
+ let boards='';for(let y=740;y<900;y+=40)boards+=`<line x1="0" y1="${y}" x2="1600" y2="${y}"/>`;
+ return `<rect width="1600" height="900" fill="#efe9fb"/><rect y="720" width="1600" height="180" fill="#d7ae84"/><g stroke="rgba(110,60,20,.14)" stroke-width="3">${boards}</g><rect y="712" width="1600" height="14" fill="#fff"/>
+ <g transform="translate(1180 110)"><rect width="260" height="250" rx="12" fill="#fff"/><rect x="14" y="14" width="232" height="222" rx="6" fill="#ffe9b8"/><circle cx="180" cy="80" r="34" fill="#ffc928"/><path d="M14 190 Q80 150 140 186 T246 176 V236 H14Z" fill="#9ad8a0"/><path d="M130 14V236M14 120H246" stroke="#fff" stroke-width="9"/></g>
+ <rect x="1340" y="380" width="200" height="340" rx="14" fill="#b5835a"/><rect x="1356" y="396" width="80" height="300" rx="8" fill="#c99566"/><rect x="1444" y="396" width="80" height="300" rx="8" fill="#c99566"/><circle cx="1428" cy="550" r="8" fill="#e8d26a"/><circle cx="1452" cy="550" r="8" fill="#e8d26a"/>
+ <rect x="240" y="300" width="50" height="420" rx="14" fill="#8a5cf6"/><rect x="240" y="580" width="880" height="80" rx="20" fill="#fff"/><rect x="260" y="560" width="860" height="40" rx="18" fill="#cfe3ff"/><path d="M640 560 H1120 V620 Q880 640 640 620Z" fill="#8fb8f5"/><rect x="280" y="530" width="180" height="50" rx="24" fill="#fff"/>
+ <rect x="270" y="650" width="26" height="70" rx="8" fill="#7a5233"/><rect x="1080" y="650" width="26" height="70" rx="8" fill="#7a5233"/>`;
+}
+
 /* confetti burst helper: returns draw(t) */
 function confetti(root,n=70){
  const conf=addG(root,Array.from({length:n},(_,k)=>`<rect x="-7" y="-12" width="14" height="24" rx="3" fill="${['#ff7a45','#ffc928','#2563eb','#3fae7c','#ff8fa0'][k%5]}"/>`).join(''));const CF=[...conf.children];
@@ -487,7 +496,7 @@ function caption(t){$('cap').textContent=t}
 
 /* ---------- player ---------- */
 const L=window.LESSON;
-const K={NS,$,dur,capOf,clamp,E,RM,PORC,bathBG,closeBG,toiletSVG,lidSVG,padSVG,handUp,handG,tx,setT,op,blinkAt,addG,chip,check,cross,jay,rollie,sudsy,room,sinkBG,confetti,lounge,hallBG,toiletIcon,introScene,recapScene,manIcon,womanIcon,wheelIcon,arrowIcon,toiletSign,mallBG,corridorBG,restroomBG,stallBG,rollieInset,bubble,person,get talk(){return talkAmp},STAND,SEAT,sfx,sfxLive,get sceneT(){return sceneT}};
+const K={NS,$,dur,capOf,clamp,E,RM,PORC,bathBG,closeBG,toiletSVG,lidSVG,padSVG,handUp,handG,tx,setT,op,blinkAt,addG,chip,check,cross,jay,rollie,sudsy,room,sinkBG,confetti,lounge,hallBG,toiletIcon,introScene,recapScene,manIcon,womanIcon,wheelIcon,arrowIcon,toiletSign,mallBG,corridorBG,restroomBG,stallBG,rollieInset,bubble,person,bedroomBG,get talk(){return talkAmp},STAND,SEAT,sfx,sfxLive,get sceneT(){return sceneT}};
 const scenes=L.scenes(K);
 const NSTEP=scenes.length-2;
 const svgRoot=$('root');let cur=0,inst=null,gT=0,lastF=0,started=false,earned=false;

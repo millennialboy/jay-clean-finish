@@ -1,7 +1,7 @@
 # Builds index.html (all series), routine.html and own.html (series hubs), own-plan.html and own-chart.html.
 import re,html,sys,os
 sys.path.insert(0,os.path.dirname(__file__))
-from page import PARTS,OWN,AWAY,DRESS,css,EXTRA_CSS,series
+from page import PARTS,OWN,AWAY,DRESS,HYG,DAY,css,EXTRA_CSS,series
 src=open('wiping.html').read()
 inst=re.search(r'(<script>\n\(function\(\)\{const b=document.getElementById\(\'inst\'\).*?</script>)',src,re.S).group(1)
 HEAD='''<!DOCTYPE html>
@@ -61,6 +61,8 @@ write('index.html',"Jay & Rollie toilet lessons","Cartoon lessons that teach toi
 {card('own.html','buzzer','2 cartoons + plan + chart','Going on my own','Going to the toilet by himself, when the buzzer says or his body tells him, and staying dry.',alt=True)}
 {card('away.html','out','2 cartoons + cards','Toilets away from home','Finding and using the toilet at the shops, school or anywhere: signs, asking, stalls, loud dryers.')}
 {card('dressing.html','dress','2 cartoons + checklist','Dressing myself','Getting dressed in order, the right way round, plus zips, buttons and straps.',alt=True)}
+{card('hygiene.html','shower','2 cartoons + charts','Shower and hygiene','Showering alone, step by step, and staying fresh every day.')}
+{card('day.html','morning','2 cartoons + schedules','Morning and bedtime','The same calm steps every morning and every night, including the toilet trips.',alt=True)}
 </div>
 </div></header>
 <section class="band guide"><div class="wrap">
@@ -70,6 +72,8 @@ write('index.html',"Jay & Rollie toilet lessons","Cartoon lessons that teach toi
   <li><b>Going on my own</b> teaches him to get there by himself, on time. Start it alongside the routine if accidents are the main problem.</li>
   <li><b>Toilets away from home</b> takes the routine out of the house, once it is going well at home.</li>
   <li><b>Dressing myself</b> covers getting dressed alone, which also makes toilet trips quicker.</li>
+  <li><b>Shower and hygiene</b> covers showering alone and the daily jobs of a growing teen.</li>
+  <li><b>Morning and bedtime</b> puts it all together into two daily routines.</li>
  </ul></div><div><ul>
   <li>Stars are shared across all lessons and saved on this device.</li>
   <li>Each cartoon also comes as an MP4 video for sharing.</li>
@@ -360,3 +364,89 @@ write('dress-chart.html','Dressing checklist',"A printable picture checklist for
 <table class="dc"><thead><tr><th></th>{dh}</tr></thead><tbody>{rowsd}</tbody></table>
 </div></header>
 ''',extra=DC_CSS)
+
+# hygiene hub
+hc=''.join(card(f'{pid}.html',pid,f'Part {i}',t,d,did=pid) for i,(pid,t,d) in enumerate(HYG,1))
+hc+=card('hygiene-chart.html','hygchart','Print','Shower steps and fresh chart','Shower steps for the bathroom wall, and a weekly fresh chart.',alt=True)
+write('hygiene.html','Shower and hygiene',"Cartoons and charts for showering independently and daily teen hygiene.",f"""<header class="band"><div class="wrap">
+<nav class="series"><a class="home" href="./">All series</a></nav>
+<h1>Shower and hygiene</h1>
+{INSTALL}
+<p>Showering alone, and the daily jobs that keep a growing teen fresh. Two cartoons with Rollie and Sudsy, plus a shower steps sheet and a weekly chart.</p>
+<div class="cards">{hc}</div>
+</div></header>
+<section class="band guide"><div class="wrap">
+ <h2>For parents and teachers</h2>
+ <div class="cols"><div><ul>
+  <li>Make the water safe first: a lower water-heater setting and a "just right" sticker on the tap.</li>
+  <li>Stay close while he learns, then step back a little at a time, the same way as with the toilet.</li>
+ </ul></div><div><ul>
+  <li>The cartoons never show nudity. Jay is behind the curtain or in a bathrobe.</li>
+  <li>Private parts are named plainly. Use the words your family uses.</li>
+ </ul></div></div>
+</div></section>
+""")
+hsteps=['Get ready: towel, clothes, shampoo','Water: warm, not hot','Shampoo, eyes shut, rinse','Soap top to bottom, rinse','Dry off, top to bottom','Clean clothes on']
+hrows=''.join(f'<div class="hs"><img src="thumbs/steps/shower-{k}.jpg" alt="" width="200" height="113"><span><b>{k}</b> {w}</span></div>' for k,w in enumerate(hsteps,1))
+jobs=['Shower','Deodorant','Clean underwear','Clean socks','Hair brushed']
+fh=''.join(f'<th>{d}</th>' for d in days)
+frows=''.join(f'<tr><th>{j}</th>'+'<td><span class="tk"></span></td>'*7+'</tr>' for j in jobs)
+HC_CSS="""
+.hsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:12px 0}
+.hs{background:#fff;color:#11313a;border-radius:16px;padding:8px;display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:20px;break-inside:avoid}
+.hs img{width:100%;height:auto;border-radius:10px}.hs b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;margin-right:4px}
+.fc{border-collapse:separate;border-spacing:4px;width:100%}.fc th,.fc td{text-align:center}.fc tbody th{background:#fff;color:#11313a;border-radius:12px;padding:8px 12px;text-align:left;font-size:18px}
+.fc td{background:#fff;border-radius:12px;height:48px}.tk{display:inline-block;width:30px;height:30px;border:3px solid #9fb0bb;border-radius:8px}
+.printbtn{background:var(--accent);color:#fff}
+@media print{@page{size:A4 portrait;margin:10mm}.series,.printbtn,#inst,#instTip{display:none!important}body{background:#fff;color:#000}.band{padding:0}.hsgrid{grid-template-columns:1fr 1fr}.hs{border:1px solid #ccc;font-size:14px}.fc td,.fc tbody th{border:1px solid #ccc}.p2{break-before:page}}"""
+write('hygiene-chart.html','Shower steps and fresh chart',"A printable shower steps sheet and a weekly hygiene chart.",f"""<header class="band"><div class="wrap">
+{series('hygiene-chart.html')}
+<div hidden>{INSTALL}</div>
+<h1>Shower steps</h1>
+<p>Print this page. Put the shower steps in a plastic sleeve on the bathroom wall, outside the shower.</p>
+<button class="printbtn" onclick="print()">Print</button>
+<div class="hsgrid">{hrows}</div>
+<div class="p2">
+<h1>My fresh chart</h1>
+<p>A tick for each job, every day.</p>
+<table class="fc"><thead><tr><th></th>{fh}</tr></thead><tbody>{frows}</tbody></table>
+</div>
+</div></header>
+""",extra=HC_CSS)
+
+# day hub
+yc=''.join(card(f'{pid}.html',pid,f'Part {i}',t,d,did=pid) for i,(pid,t,d) in enumerate(DAY,1))
+yc+=card('day-chart.html','daychart','Print','Picture schedules','Morning and bedtime picture schedules with a tick for each step.',alt=True)
+write('day.html','Morning and bedtime',"Cartoons and picture schedules for morning and bedtime routines.",f"""<header class="band"><div class="wrap">
+<nav class="series"><a class="home" href="./">All series</a></nav>
+<h1>Morning and bedtime</h1>
+{INSTALL}
+<p>Two daily routines that bring it all together: toilet, washing, dressing and teeth, in the same order every day. Two cartoons, plus picture schedules for his door.</p>
+<div class="cards">{yc}</div>
+</div></header>
+<section class="band guide"><div class="wrap">
+ <h2>For parents and teachers</h2>
+ <div class="cols"><div><ul>
+  <li>Same steps, same order, same time. Routines free him from having to remember, and you from having to remind.</li>
+  <li>Point to the picture schedule instead of saying the next step. Then he is following the schedule, not you.</li>
+ </ul></div><div><ul>
+  <li>Both routines include a toilet trip: first thing in the morning and last thing at night.</li>
+  <li>Change the schedule to match your family: add medicine, a shower, or packing a lunch.</li>
+ </ul></div></div>
+</div></section>
+""")
+def sched(id_,names,n):
+    return ''.join(f'<div class="hs"><img src="thumbs/steps/{id_}-{k}.jpg" alt="" width="200" height="113"><span><b>{k}</b> {w}</span><span class="tk"></span></div>' for k,w in enumerate(names,1))
+mn=['Alarm: up you get','Toilet first','Wash your face','Get dressed','Breakfast','Brush your teeth','Check schedule and bag']
+bn=['Screens off','Pyjamas on','Brush your teeth','Last toilet trip','Lay out tomorrow','Lights out']
+write('day-chart.html','Picture schedules',"Printable morning and bedtime picture schedules.",f"""<header class="band"><div class="wrap">
+{series('day-chart.html')}
+<div hidden>{INSTALL}</div>
+<h1>Morning schedule</h1>
+<p>Print this page and stick the schedules on his bedroom door. He ticks each step, or moves a peg along.</p>
+<button class="printbtn" onclick="print()">Print</button>
+<div class="hsgrid">{sched('morning',mn,7)}</div>
+<div class="p2"><h1>Bedtime schedule</h1>
+<div class="hsgrid">{sched('bedtime',bn,6)}</div></div>
+</div></header>
+""",extra=HC_CSS+".hs .tk{align-self:flex-end}@media print{.hsgrid{grid-template-columns:1fr 1fr 1fr}}")

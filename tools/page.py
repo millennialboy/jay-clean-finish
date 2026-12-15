@@ -23,10 +23,14 @@ button.nqo.right{border-color:#2563eb}button.nqo.wrong{border-color:#d64045;opac
 OWN=[('buzzer','Toilet buzzer','Going when the buzzer says, all by himself'),('dry','Staying dry','Dry checks, going early, going out, accidents')]
 AWAY=[('out','Find the toilet','Signs, arrows, asking for help, the right door'),('stall','Stall pro','Lock, seat check, loud flushes, sensor taps, dryers')]
 DRESS=[('dress','Get dressed','Order, tags, trousers, socks, inside out, shoes'),('zip','Zips and buttons','Elastic, buttons, zips, hoodie zips, straps')]
+HYG=[('shower','Shower time','Getting ready, warm water, shampoo, soap top to bottom, drying'),('clean','Fresh every day','Deodorant, clean underwear and socks, hair, nails')]
+DAY=[('morning','Morning routine','Alarm, toilet, face, dressed, breakfast, teeth, bag'),('bedtime','Bedtime routine','Screens off, pyjamas, teeth, last toilet, clothes ready, lights out')]
 SERIES={'routine':dict(hub='routine.html',name="Jay's toilet routine",parts=PARTS,extras=[]),
         'own':dict(hub='own.html',name='Going on my own',parts=OWN,extras=[('own-plan.html','Parent plan'),('own-chart.html','Star chart')]),
         'away':dict(hub='away.html',name='Toilets away from home',parts=AWAY,extras=[('away-cards.html','Cards and checklist')]),
-        'dressing':dict(hub='dressing.html',name='Dressing myself',parts=DRESS,extras=[('dress-chart.html','Dressing checklist')])}
+        'dressing':dict(hub='dressing.html',name='Dressing myself',parts=DRESS,extras=[('dress-chart.html','Dressing checklist')]),
+        'hygiene':dict(hub='hygiene.html',name='Shower and hygiene',parts=HYG,extras=[('hygiene-chart.html','Shower steps and fresh chart')]),
+        'day':dict(hub='day.html',name='Morning and bedtime',parts=DAY,extras=[('day-chart.html','Picture schedules')])}
 def group(cur):
     for k,v in SERIES.items():
         if cur in [p[0] for p in v['parts']] or cur in [e[0] for e in v['extras']]: return v
@@ -337,6 +341,74 @@ GUIDES['zip']=dict(title="Jay's zips and buttons",blurb="A short cartoon about t
    <div class="guess"><h3><span class="tag">Guess</span>What this part assumes</h3><ul>
     <li>Shoelaces are left out on purpose. Strap or slip-on shoes are fine for now; laces can come much later.</li>
    </ul></div></div></div>''')
+GUIDES['shower']=dict(title="Jay's shower time",blurb="A short cartoon about showering alone: getting ready, warm (not hot) water, shampoo with eyes shut, soap from top to bottom, rinsing, drying and clean clothes.",
+ chartnote="Print this, put it in a plastic sleeve, and stick it on the bathroom wall outside the shower.",
+ guide=f"""<div class="cols"><div>
+   <h3>How to use it</h3><ul>{COMMON_USE}</ul>
+   <h3>Safety first</h3><ul>
+    <li>Set the water heater to a safe temperature (around 49°C / 120°F, or lower) so he can't be scalded.</li>
+    <li>Mark the "just right" position on the tap with a sticker or a dot of nail polish.</li>
+    <li>A non-slip mat and a grab rail help. Stay within earshot while he learns.</li>
+   </ul></div><div>
+   <h3>Teaching tips</h3><ul>
+    <li>Use the same order every time. The shower steps sheet on the <a href="hygiene-chart.html">chart page</a> can be laminated for the bathroom.</li>
+    <li>Pump bottles (shampoo, body wash) are easier than squeeze bottles, and one pump is easy to count.</li>
+    <li>Name private parts plainly and matter-of-factly, as the cartoon does. They need soap, gently, every day.</li>
+    <li>Teach privacy: door shut, and he dresses in the bathroom or his bedroom.</li>
+   </ul>
+   <div class="guess"><h3><span class="tag">Guess</span>What this part assumes</h3><ul>
+    <li>He showers rather than bathes. Daily or every other day both work. Daily is good once puberty starts.</li>
+   </ul></div></div></div>""")
+GUIDES['clean']=dict(title="Jay stays fresh",blurb="A short cartoon about daily teen hygiene: deodorant, clean underwear and socks every day, brushing hair, short clean nails, and a daily fresh check.",
+ chartnote="Keep this near his wardrobe or mirror.",
+ guide=f"""<div class="cols"><div>
+   <h3>How to use it</h3><ul>{COMMON_USE}</ul>
+   <h3>Make it automatic</h3><ul>
+    <li>Tie each job to something that already happens: deodorant straight after the shower, clean clothes laid out the night before.</li>
+    <li>Use the <a href="hygiene-chart.html">fresh chart</a>: a tick for each job, each day.</li>
+    <li>A laundry basket in his room makes "old clothes in the basket" easy.</li>
+   </ul></div><div>
+   <h3>Good to know</h3><ul>
+    <li>Roll-on deodorant is easier to control than spray, and it avoids breathing in spray.</li>
+    <li>Nail clipping needs good fine motor control. Do it together and hand over a step at a time.</li>
+    <li>Talk about body changes in puberty calmly and early, so sweat, hair and smells aren't a surprise.</li>
+   </ul>
+   <div class="guess"><h3><span class="tag">Guess</span>What this part assumes</h3><ul>
+    <li>Shaving is left out for now. It can be its own lesson later if he needs it.</li>
+   </ul></div></div></div>""")
+GUIDES['morning']=dict(title="Jay's morning routine",blurb="A short cartoon about a calm morning in the same order every day: alarm, toilet first, wash face, get dressed, breakfast, brush teeth, check the schedule and bag.",
+ chartnote="Stick this by his bed or on the bedroom door.",
+ guide=f"""<div class="cols"><div>
+   <h3>How to use it</h3><ul>{COMMON_USE}</ul>
+   <h3>Make mornings easier</h3><ul>
+    <li>Same order, every day, with the <a href="day-chart.html">picture schedule</a> on his door. He checks off each step.</li>
+    <li>"Toilet first" straight after waking is one of the most reliable toilet times of the day.</li>
+    <li>Lay out clothes the night before (that's in the bedtime cartoon).</li>
+    <li>Use his own alarm clock, so getting up is his job, not yours.</li>
+   </ul></div><div>
+   <h3>Good to know</h3><ul>
+    <li>Leave more time than you think. A calm, slow morning beats a rushed one where you end up doing it for him.</li>
+    <li>A two-minute sand timer or an electric toothbrush timer helps with brushing.</li>
+   </ul>
+   <div class="guess"><h3><span class="tag">Guess</span>What this part assumes</h3><ul>
+    <li>Breakfast comes before brushing teeth. Swap the order if that's how your family does it.</li>
+   </ul></div></div></div>""")
+GUIDES['bedtime']=dict(title="Jay's bedtime routine",blurb="A short cartoon about winding down: screens off, pyjamas on, brushing every part of the teeth, a last toilet trip, laying out tomorrow's clothes and lights out.",
+ chartnote="Stick this by his bed.",
+ guide=f"""<div class="cols"><div>
+   <h3>How to use it</h3><ul>{COMMON_USE}</ul>
+   <h3>A calm wind-down</h3><ul>
+    <li>Screens off 30 minutes before bed, with a warning 5 minutes before that. A visual timer helps.</li>
+    <li>The last toilet trip just before bed helps with staying dry at night. Do it every night, even if he says he doesn't need to go.</li>
+    <li>Same steps and the same time every night help his body learn when to sleep.</li>
+   </ul></div><div>
+   <h3>Teeth</h3><ul>
+    <li>Pea-sized toothpaste, two minutes, every part: outsides, insides and chewing tops.</li>
+    <li>Check his brushing now and then, and finish off for him if needed. Many teens still need help reaching the back teeth.</li>
+   </ul>
+   <div class="guess"><h3><span class="tag">Guess</span>What this part assumes</h3><ul>
+    <li>He uses a tablet or games before bed. Swap in whatever screen he uses.</li>
+   </ul></div></div></div>""")
 if __name__=='__main__':
     for pid,g in GUIDES.items():
         open(f'{pid}.html','w').write(page(pid,g['title'],g['blurb'],g['guide'],g['chartnote']))
