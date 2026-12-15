@@ -107,7 +107,7 @@ button.nqo.right{border-color:#2563eb}button.nqo.wrong{border-color:#d64045;opac
 @media (max-width:700px){.series a span{display:none}.series a{padding:5px 6px}.series a.home{padding:5px 12px}}
 .me{margin:6px 0 10px}.me .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
 .me-lead{margin:4px 0;color:var(--soft)}.me-name{font:inherit;font-size:18px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;min-width:220px}
-.me label{font-weight:700}.me-st{font-weight:600;min-height:1.2em;margin:4px 0}.me.rec .me-st{color:#d64045}.me.rec .me-go{background:#d64045;color:#fff}
+.me label{font-weight:700}.me-lib{font-weight:600;margin:2px 0;color:#1f7a50}.me-own{margin-top:6px}.me-own summary{cursor:pointer;font-weight:600}.me-st{font-weight:600;min-height:1.2em;margin:4px 0}.me.rec .me-st{color:#d64045}.me.rec .me-go{background:#d64045;color:#fff}
 .me-card{background:var(--panel);border-radius:18px;padding:14px 20px;margin:16px 0}.me-card h2{margin:0 0 4px}
 .cnt.btn{cursor:pointer;background:#3fae7c;color:#fff;font-weight:800;pointer-events:auto;z-index:3}
 .play-note{background:#fff3c4;border:3px solid #ffc928;border-radius:16px;padding:10px 16px;margin:0 0 14px;font-weight:600;color:#11313a}.play-note b{color:#d0570f}
@@ -194,10 +194,12 @@ button.nqo.right{border-color:#2563eb}button.nqo.wrong{border-color:#d64045;opac
 <details class="set">
  <summary>Make it yours: name, voice and look</summary>
 <div class="me" data-personal>
- <p class="me-lead">Make your child the star: type and record their name, and the cartoons use it instead of Jay, in the words on screen and in Rollie&#39;s voice. It is saved only on this phone or computer and never uploaded.</p>
- <div class="row"><label for="meName">Name</label><input id="meName" class="me-name" maxlength="20" autocomplete="off" placeholder="Your child&#39;s name"></div>
+ <p class="me-lead">Make your child the star: type their name, and the cartoons use it instead of Jay, in the words on screen and in Rollie&#39;s voice. It is saved only on this phone or computer and never uploaded.</p>
+ <div class="row"><label for="meName">Name</label><input id="meName" class="me-name" maxlength="20" autocomplete="off" placeholder="Your child&#39;s name"><button class="me-hear" hidden>Hear Rollie say it</button></div>
+ <p class="me-lib" aria-live="polite"></p>
+ <details class="me-own"><summary>Or record the name yourself</summary>
  <div class="row"><button class="me-go">Record the name</button><button class="me-play" hidden>Play</button><button class="me-del" hidden>Delete</button></div>
- <p class="me-st" aria-live="polite"></p>
+ <p class="me-st" aria-live="polite"></p></details>
 </div>
  <div class="row"><span>Jay&#39;s skin</span><div id="skinSw" class="row" style="margin:0"></div></div>
  <div class="row"><span>Jay&#39;s hoodie</span><div id="topSw" class="row" style="margin:0"></div></div>

@@ -5,16 +5,18 @@ css=re.search(r'<style>\n(:root.*?)</style>',src,re.S).group(1)
 defs=re.search(r'(<svg width="0" height="0".*?</svg>)',src,re.S).group(1)
 PARTS=[('alarm','Body alarm','Knowing when to go, and getting there'),('sit','Toilet sit','Pants down and the pro sitting position'),('go','Let it go','Peeing and pooping in the toilet'),('wiping','Clean finish','Wiping, step by step'),('fresh','Fresh finish','Get dressed, flush, wash hands')]
 PANEL='''<div class="me" data-personal>
- <p class="me-lead">Make your child the star: type and record their name, and the cartoons use it instead of Jay, in the words on screen and in Rollie&#39;s voice. It is saved only on this phone or computer and never uploaded.</p>
- <div class="row"><label for="meName">Name</label><input id="meName" class="me-name" maxlength="20" autocomplete="off" placeholder="Your child&#39;s name"></div>
+ <p class="me-lead">Make your child the star: type their name, and the cartoons use it instead of Jay, in the words on screen and in Rollie&#39;s voice. It is saved only on this phone or computer and never uploaded.</p>
+ <div class="row"><label for="meName">Name</label><input id="meName" class="me-name" maxlength="20" autocomplete="off" placeholder="Your child&#39;s name"><button class="me-hear" hidden>Hear Rollie say it</button></div>
+ <p class="me-lib" aria-live="polite"></p>
+ <details class="me-own"><summary>Or record the name yourself</summary>
  <div class="row"><button class="me-go">Record the name</button><button class="me-play" hidden>Play</button><button class="me-del" hidden>Delete</button></div>
- <p class="me-st" aria-live="polite"></p>
+ <p class="me-st" aria-live="polite"></p></details>
 </div>'''
 INTERACTIVE={'alarm','sit','go','wiping','fresh','buzzer','dry','out','stall','dress','zip','shower','clean','morning','bedtime'}
 PLAYNOTE='<div class="play-note"><b>New: play along!</b> Press Watch. Rollie stops the cartoon a few times and asks a question: tap the right picture to earn a star. After the cartoon, scroll down to <a href="#order">Put the steps in order</a>. Tip: open <b>Make it yours</b> under the cartoon and record your child&#39;s name, and Rollie will say it.</div>'
 EXTRA_CSS='''.me{margin:6px 0 10px}.me .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
 .me-lead{margin:4px 0;color:var(--soft)}.me-name{font:inherit;font-size:18px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;min-width:220px}
-.me label{font-weight:700}.me-st{font-weight:600;min-height:1.2em;margin:4px 0}.me.rec .me-st{color:#d64045}.me.rec .me-go{background:#d64045;color:#fff}
+.me label{font-weight:700}.me-lib{font-weight:600;margin:2px 0;color:#1f7a50}.me-own{margin-top:6px}.me-own summary{cursor:pointer;font-weight:600}.me-st{font-weight:600;min-height:1.2em;margin:4px 0}.me.rec .me-st{color:#d64045}.me.rec .me-go{background:#d64045;color:#fff}
 .me-card{background:var(--panel);border-radius:18px;padding:14px 20px;margin:16px 0}.me-card h2{margin:0 0 4px}
 .cnt.btn{cursor:pointer;background:#3fae7c;color:#fff;font-weight:800;pointer-events:auto;z-index:3}
 .play-note{background:#fff3c4;border:3px solid #ffc928;border-radius:16px;padding:10px 16px;margin:0 0 14px;font-weight:600;color:#11313a}.play-note b{color:#d0570f}
