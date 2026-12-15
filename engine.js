@@ -4,7 +4,7 @@
 (function(){
 const NS='http://www.w3.org/2000/svg';
 const $=id=>document.getElementById(id);
-const CL=window.CLIPS||{};
+const CL=Object.assign(window.CLIPS||{},window.QCLIPS||{});
 const dur=id=>CL[id]?CL[id].d:1;
 const capOf=id=>CL[id]?CL[id].c:'';
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -535,7 +535,7 @@ const NSTEP=scenes.length-2;
 const svgRoot=$('root');let cur=0,inst=null,gT=0,lastF=0,started=false,earned=false;
 function build(i,root){root.innerHTML='';const tl=TL();const b=B(tl);const draw=scenes[i].build(root,b);return{tl,draw}}
 function go(i,autoplay){
- stopVoices();cur=clamp(i,0,scenes.length-1);inst=build(cur,svgRoot);sceneT=0;caption('');
+ document.querySelectorAll('.yt').forEach(e=>e.remove());stopVoices();cur=clamp(i,0,scenes.length-1);inst=build(cur,svgRoot);sceneT=0;caption('');
  const s=scenes[cur];$('pill').textContent=s.key;$('pill').classList.toggle('hide',!s.key);
  $('cnt').textContent=s.label||('Step '+cur+' of '+NSTEP);
  [...$('steps').children].forEach((b2,k)=>{b2.classList.toggle('on',k===cur);b2.classList.toggle('done',k<cur)});
@@ -549,7 +549,7 @@ function advance(dt){
   if(act!==voiceActive){voiceActive=act;duck()}talkAmp+=(clamp(amp*5)-talkAmp)*.5}
  else if(an&&voiceActive>0){an.getFloatTimeDomainData(abuf);let s=0;for(let i=0;i<abuf.length;i+=4)s+=abuf[i]*abuf[i];const r=Math.sqrt(s/(abuf.length/4));talkAmp+=(clamp(r*5)-talkAmp)*.5}else talkAmp*=.7;
  if(inst)inst.draw(gT);
- if(playing&&inst&&sceneT>inst.tl.end+.9){if(cur<scenes.length-1){go(cur+1,true);return 'next'}else{setPlay(false);if(!earned){earned=true;addStar(3)}$('start').classList.remove('hide');$('startTxt').textContent='Watch again';return 'end'}}
+ if(playing&&inst&&sceneT>inst.tl.end+.9){if(cur<scenes.length-1){if(quizFor(cur)){showQuiz(cur);return 'quiz'}go(cur+1,true);return 'next'}else{setPlay(false);if(!earned){earned=true;addStar(3)}$('start').classList.remove('hide');$('startTxt').textContent='Watch again';return 'end'}}
 }
 function frame(t){const dt=Math.min(.05,(t-lastF)/1000||0);lastF=t;advance(dt);requestAnimationFrame(frame)}
 function wake(){$('start').classList.add('hide');if(!started){started=true;return initAudio().catch(()=>{})}return Promise.resolve()}
@@ -609,6 +609,46 @@ if($('nqNow')&&NSTEP>2){
    else{bt.classList.add('wrong');$('nqFb').textContent='Not yet. Look again: what does Jay do right after "'+scenes[k].key+'"?'}})}
  nq();
 }
+
+/* ---------- your turn: questions inside the cartoon (not in videos) ---------- */
+const QZ=(!REC&&L.quiz)?L.quiz(K):{};let quizOn=Object.keys(QZ).length>0;const asked={};
+const pickOne=a=>a[Math.floor(Math.random()*a.length)];
+const YES=['qyes1','qyes2','qyes3'],NO=['qno1','qno2'];
+function talk(id){if(!ctx||!CL[id])return;stopVoices();ctx.resume();caption(capOf(id));speaker='R';voice(id)}
+function quizFor(k){return quizOn&&QZ[k]&&!asked[k]?QZ[k]:null}
+function showQuiz(k){const Q=QZ[k];asked[k]=1;playing=false;$('play').textContent='Play';
+ const ov=document.createElement('div');ov.className='yt';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Your turn');
+ const opts=Q.opts.map((o,i)=>({...o,i})).sort(()=>Math.random()-.5);
+ ov.innerHTML=`<div class="yt-box"><div class="yt-top"><span class="yt-tag">Your turn!</span><button class="yt-hear" aria-label="Hear the question again"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8a5 5 0 010 8M18.5 5.5a9 9 0 010 13" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></button></div>
+  <div class="yt-q">${capOf(Q.q)}</div>
+  <div class="yt-opts">${opts.map(o=>`<button class="yt-o" data-ok="${o.ok?1:0}"><span class="yt-pic">${o.pic}</span><b>${o.label}</b></button>`).join('')}</div>
+  <button class="yt-skip">Skip</button></div>`;
+ $('stage').appendChild(ov);caption('');
+ const close=()=>{ov.remove();go(cur+1,true)};
+ ov.querySelector('.yt-hear').onclick=()=>talk(Q.q);ov.querySelector('.yt-skip').onclick=()=>{stopVoices();close()};
+ let done=false;
+ [...ov.querySelectorAll('.yt-o')].forEach(bt=>bt.onclick=()=>{if(done)return;
+  if(bt.dataset.ok==='1'){done=true;bt.classList.add('right');ov.classList.add('win');addStar(1);sfx('ding');sfx('sparkle');const y=Q.yes||pickOne(YES);talk(y);setTimeout(close,Math.max(1800,dur(y)*1000+700))}
+  else{bt.classList.add('wrong');sfx('boing');talk(Q.no||pickOne(NO));setTimeout(()=>bt.classList.remove('wrong'),700)}});
+ setTimeout(()=>talk(Q.q),250)}
+if(quizOn&&$('mus')){const qb=document.createElement('button');qb.id='qz';qb.setAttribute('aria-pressed','true');qb.textContent='Questions on';qb.onclick=()=>{quizOn=!quizOn;qb.textContent=quizOn?'Questions on':'Questions off';qb.setAttribute('aria-pressed',quizOn)};$('mus').after(qb)}
+
+/* ---------- practice: put the steps in order ---------- */
+if(L.order&&$('nqNow')&&NSTEP>2){
+ const sec=document.createElement('section');sec.className='band quiz nq og';
+ sec.innerHTML=`<div class="wrap"><h2>Put the steps in order</h2><p>Tap the pictures in order. What does Jay do first?</p><div class="og-slots" id="ogSlots"></div><div class="og-pool" id="ogPool"></div><div class="fb" id="ogFb" aria-live="polite"></div><button id="ogAgain" class="og-again hide">Play again</button></div>`;
+ $('nqNow').closest('section').before(sec);
+ const thumbs={};const th=k=>thumbs[k]||(thumbs[k]=snap(k,L.snapAt&&L.snapAt[k]));
+ function og(){let nextK=1;$('ogFb').textContent='';$('ogAgain').classList.add('hide');
+  $('ogSlots').innerHTML=[...Array(NSTEP)].map((_,i)=>`<div class="og-slot"><b>${i+1}</b></div>`).join('');
+  let ks=[...Array(NSTEP)].map((_,i)=>i+1);do{ks.sort(()=>Math.random()-.5)}while(ks.every((v,i)=>v===i+1));
+  $('ogPool').innerHTML=ks.map(k=>`<button class="nqo og-c" data-k="${k}" aria-label="${scenes[k].key}"><figure class="thumb">${th(k)}<figcaption>${scenes[k].key}</figcaption></figure></button>`).join('');
+  [...$('ogPool').children].forEach(bt=>bt.onclick=async()=>{await wake().catch(()=>{});const k=+bt.dataset.k;
+   if(k===nextK){const slot=$('ogSlots').children[k-1];slot.innerHTML=`<b>${k}</b><figure class="thumb">${th(k)}<figcaption>${scenes[k].key}</figcaption></figure>`;slot.classList.add('in');bt.remove();sfx('ding');
+    if(nextK===NSTEP){addStar(3);talk('qorderdone');$('ogFb').textContent='All in order! 3 stars!';$('ogAgain').classList.remove('hide')}
+    else{talk(pickOne(YES));$('ogFb').textContent='Yes! Step '+k+'. What comes next?'}nextK++}
+   else{bt.classList.add('wrong');sfx('boing');talk(pickOne(NO));$('ogFb').textContent='Not that one yet. Which step is number '+nextK+'?';setTimeout(()=>bt.classList.remove('wrong'),700)}})}
+ $('ogAgain').onclick=og;og()}
 
 /* ---------- video recording mode (?rec) ---------- */
 if(REC){
