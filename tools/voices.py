@@ -85,29 +85,40 @@ def gen(key,spk,text):
     mp3=subprocess.run(['ffmpeg','-loglevel','error','-f','wav','-i','-','-ac','1','-ar','24000','-b:a','48k','-f','mp3','-'],input=buf.getvalue(),capture_output=True).stdout
     out[key]={'d':round(len(a)/sr,2),'c':text,'s':'data:audio/mpeg;base64,'+base64.b64encode(mp3).decode(),'sig':sig,'v':spk}
     print(key,out[key]['d'],flush=True)
-# A line that says "Jay" also gets its pieces around the name, so the web page can put the
-# child's own recorded name in Jay's place ('n' lists the pieces, NAME = the recording).
-def name_parts(text):
-    t=re.sub(r"\bJay's\b",'the',text);t=re.sub(r'(^|[.!?]\s+)the\b',lambda m:m.group(1)+'The',t)
-    bits=re.split(r'\bJay\b',t);seq=[]
-    for i,bit in enumerate(bits):
-        if i: seq.append('NAME')
-        bit=re.sub(r'^[\s,.!?:;]+','',bit).strip()
-        if re.search(r'[A-Za-z]',bit):
-            if bit[0].islower() and i==0: bit=bit[0].upper()+bit[1:]
-            seq.append(bit)
+# A line that says "Jay" is also said once more in one take and cut around Jay (tools/namecut.py), so the
+# web page can drop the child's name into that gap with the same flow ('n' lists the pieces;
+# 'NAME:<kind>' = the name said for that spot: s start, m middle, x before "!", f before "." or "?").
+_NC=None
+def gen_pieces(key,text):
+    global _NC
+    said=text
+    for pat,rep in SOUNDS.items(): said=re.sub(pat,rep,said)
+    sig=f'onetake3|{said}';seq=[];j=0
+    mk='_n:'+key
+    if mk in old and old[mk]['sig']==sig and all(k2 in old for k2 in old[mk]['seq'] if not k2.startswith('NAME')):
+        out[mk]=old[mk]
+        for k2 in old[mk]['seq']:
+            if not k2.startswith('NAME'): out[k2]=old[k2]
+        return old[mk]['seq']
+    if _NC is None: import namecut as _m; _NC=_m
+    for p in _NC.line_pieces(said):
+        if isinstance(p,tuple): seq.append('NAME:'+p[1]);continue
+        j+=1;pk=f'{key}~{j}'
+        buf=io.BytesIO(); sf.write(buf,p,24000,format='WAV')
+        mp3=subprocess.run(['ffmpeg','-loglevel','error','-f','wav','-i','-','-ac','1','-ar','24000','-b:a','48k','-f','mp3','-'],input=buf.getvalue(),capture_output=True).stdout
+        q=np.where(np.abs(p)>0.002)[0]
+        out[pk]={'d':round(len(p)/24000,3),'z':int(q[0]) if len(q) else 0,'N':len(p),'c':'','s':'data:audio/mpeg;base64,'+base64.b64encode(mp3).decode(),'sig':'R|piece'}
+        seq.append(pk)
+    out[mk]={'sig':sig,'seq':seq}
+    print(key,seq,flush=True)
     return seq
 NPARTS={}
 for key,val in L[name].items():
     spk,text=(val if isinstance(val,tuple) else ('R',val))
     gen(key,spk,text)
     if spk=='R' and re.search(r'\bJay\b',text):
-        seq=[];j=0
-        for part in name_parts(text):
-            if part=='NAME': seq.append('NAME');continue
-            j+=1;pk=f'{key}~{j}';gen(pk,spk,part);seq.append(pk)
-        NPARTS[key]=seq
+        NPARTS[key]=gen_pieces(key,text)
 json.dump(out,open(cache,'w'))
 open(f'/tmp/fix/report_{name}.txt','w').write('\n'.join('\t'.join(map(str,r)) for r in REPORT))
-clips={k2:dict({'d':v['d'],'c':v['c'],'s':v['s']},**({'v':v['sig'][0]} if v['sig'][0]!='R' else {}),**({'n':NPARTS[k2]} if k2 in NPARTS else {})) for k2,v in out.items()}
+clips={k2:dict({'d':v['d'],'c':v['c'],'s':v['s']},**{x:v[x] for x in ('z','N') if x in v},**({'v':v['sig'][0]} if v['sig'][0] not in 'R' else {}),**({'n':NPARTS[k2]} if k2 in NPARTS else {})) for k2,v in out.items() if not k2.startswith('_')}
 open(f'/home/user/repo/{name}-audio.js','w').write(('window.QCLIPS=' if name=='quiz' else 'window.CLIPS=')+json.dumps(clips,separators=(',',':'))+';\n')

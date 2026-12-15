@@ -6,10 +6,18 @@ const NS='http://www.w3.org/2000/svg';
 const $=id=>document.getElementById(id);
 const CL=Object.assign(window.CLIPS||{},window.QCLIPS||{});
 // the child's own name (Make it yours): typed name for words, recorded name for Rollie's voice
-let nameBuf=null;const PZ=window.PERSONAL;const kidName=()=>PZ&&!REC?PZ.name():'';
+let nameBufs=null;const PZ=window.PERSONAL;const kidName=()=>PZ&&!REC?PZ.name():'';
 const withName=t=>{const n=kidName();return n&&t?t.replace(/\bJay\b/g,n):t};
-const named=id=>!!(nameBuf&&CL[id]&&CL[id].n);
-const dur=id=>!CL[id]?1:named(id)?CL[id].n.reduce((a,p)=>a+(p==='NAME'?nameBuf.duration+nameGap:(CL[p]?CL[p].d+.06:0)),0):CL[id].d;
+// the child's name: Rollie's clips {s,m,x,f} (said for that spot in a line) or {all} = a parent recording
+const nb=k=>nameBufs&&(nameBufs[k]||nameBufs.all);
+const named=id=>!!(nameBufs&&CL[id]&&CL[id].n&&CL[id].n.every(p=>!p.startsWith('NAME')||nb(p.slice(5))));
+// what actually plays for a list of clip ids: [buffer, start offset from the previous one's end]
+function plan(list){const out=[];let prev=null;
+ for(const id of list.flatMap(id=>named(id)?CL[id].n:[id])){const isN=id.startsWith('NAME');const b=isN?nb(id.slice(5)):bufs[id];if(!b)continue;
+  const join=prev!==null&&(isN||prev);  // a join inside one line, next to the name
+  out.push([b,prev===null?0:join?(nameBufs&&nameBufs.all?.1:-.004):.35]);prev=isN}
+ return out}
+const dur=id=>!CL[id]?1:named(id)?plan([id]).reduce((a,[b,g])=>a+b.duration+g,0):CL[id].d;
 const capOf=id=>CL[id]?withName(CL[id].c):'';
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const E={lin:p=>p,io:p=>p<.5?2*p*p:1-(((-2*p+2)**2)/2),out:p=>1-((1-p)**3),in:p=>p*p*p,back:p=>{const c=1.70158;return 1+(c+1)*((p-1)**3)+c*((p-1)**2)}};
@@ -452,7 +460,7 @@ async function setupAudio(AC){
  vbus=ctx.createGain();vbus.connect(ctx.destination);if(!REC){an=ctx.createAnalyser();an.fftSize=512;abuf=new Float32Array(an.fftSize);vbus.connect(an)}
  mbus=ctx.createGain();mbus.gain.value=musicOn&&(playing||REC)?.16:0;mbus.connect(ctx.destination);sbus=ctx.createGain();sbus.gain.value=.35;sbus.connect(ctx.destination);
  const ids=Object.keys(CL);let done=0;
- await Promise.all(ids.map(async id=>{bufs[id]=await decode(CL[id].s);if(REC&&bufs[id])envs[id]=envOf(bufs[id]);done++;if(!REC)$('startTxt').textContent='Loading '+Math.round(done/ids.length*100)+'%'}));
+ await Promise.all(ids.map(async id=>{bufs[id]=await decode(CL[id].s);if(id.includes('~'))bufs[id]=alignPiece(bufs[id],CL[id]);if(REC&&bufs[id])envs[id]=envOf(bufs[id]);done++;if(!REC)$('startTxt').textContent='Loading '+Math.round(done/ids.length*100)+'%'}));
  if(window.MUSIC)musicBuf=await decode(window.MUSIC);
  if(musicBuf){const m=ctx.createBufferSource();m.buffer=musicBuf;m.loop=true;m.loopStart=.05;m.loopEnd=Math.min(musicBuf.duration,21.868);m.connect(mbus);m.start(0)}
  if(!REC)$('startTxt').textContent='Watch';
@@ -666,17 +674,23 @@ const QZ=(!REC&&L.quiz)?L.quiz(K):{};let quizOn=Object.keys(QZ).length>0;const a
 const pickOne=a=>a[Math.floor(Math.random()*a.length)];
 const YES=['qyes1','qyes2','qyes3'],NO=['qno1','qno2'];
 
-let nameGap=.15;async function loadName(){nameBuf=null;if(!ctx||!PZ||REC)return;try{const a=await PZ.audio();if(a){nameBuf=await new Promise((res,rej)=>ctx.decodeAudioData(a.buf.slice(0),res,rej));nameGap=a.rollie?.07:.15}}catch(e){nameBuf=null}}
+// cut the silence a decoder adds around a name clip (names have no pauses of their own)
+function trimEdges(b,th=.002){const d=b.getChannelData(0);let i=0,j=d.length-1;while(i<j&&Math.abs(d[i])<th)i++;while(j>i&&Math.abs(d[j])<th)j--;
+ i=Math.max(0,i-48);j=Math.min(d.length-1,j+48);if(j-i<240)return b;const o=ctx.createBuffer(1,j-i+1,b.sampleRate);o.getChannelData(0).set(d.subarray(i,j+1));return o}
+// a piece of a line: line it up with the original by its first sound (z = quiet samples it starts with, N = length)
+function alignPiece(b,c){if(!b||c.z==null||!c.N)return b;const d=b.getChannelData(0),th=.002;let i=0;while(i<d.length&&Math.abs(d[i])<th)i++;
+ const r=b.sampleRate/24000,sh=Math.max(0,i-Math.round(c.z*r)),n=Math.min(d.length-sh,Math.round(c.N*r));if(n<=0)return b;const o=ctx.createBuffer(1,n,b.sampleRate);o.getChannelData(0).set(d.subarray(sh,sh+n));return o}
+const dec=ab=>new Promise((res,rej)=>ctx.decodeAudioData(ab.slice(0),res,rej));
+async function loadName(){nameBufs=null;if(!ctx||!PZ||REC)return;try{const a=await PZ.audio();if(!a)return;const o={};
+ if(a.kinds){for(const k in a.kinds)o[k]=trimEdges(await dec(a.kinds[k]))}else o.all=await dec(a.buf);nameBufs=o}catch(e){nameBufs=null}}
 if(PZ)PZ.onChange(loadName);
-// play clips one after another; 'NAME' is the child's recorded name. Returns the total length in seconds.
-function seq(list){const ids=list.flatMap(id=>id!=='NAME'&&named(id)?CL[id].n:[id]).filter(id=>id==='NAME'?nameBuf:bufs[id]);if(!ctx||!ids.length)return 0;
- let t=now()+.03;const t0=t;for(const id of ids){const b=id==='NAME'?nameBuf:bufs[id];const sN=ctx.createBufferSource();sN.buffer=b;sN.connect(vbus);sN.start(t);live.push(sN);voiceActive++;sN.onended=()=>{voiceActive=Math.max(0,voiceActive-1);duck();live=live.filter(z=>z!==sN)};t+=b.duration+(id==='NAME'?nameGap:.06)}
+// play clips one after another; a line with the child's name plays as its pieces with the name in the gap. Returns seconds.
+function seq(list){const pl=plan(list);if(!ctx||!pl.length)return 0;let t=now()+.03;const t0=t;
+ pl.forEach(([b,g],i)=>{if(i)t+=g;const sN=ctx.createBufferSource();sN.buffer=b;sN.connect(vbus);sN.start(Math.max(now(),t));live.push(sN);voiceActive++;sN.onended=()=>{voiceActive=Math.max(0,voiceActive-1);duck();live=live.filter(z=>z!==sN)};t+=b.duration});
  duck();return t-t0}
-// play clips one after another; 'NAME' is the child's recorded name. Returns the total length in seconds.
-function talk(x){const ids=(Array.isArray(x)?x:[x]).filter(id=>id==='NAME'?nameBuf:(CL[id]&&bufs[id]));if(!ctx||!ids.length)return 0;stopVoices();ctx.resume();speaker='R';
- caption(ids.map((id,i)=>id==='NAME'?(kidName()||'')+(i<ids.length-1&&ids[i+1].startsWith('qn_turn')?',':'!'):capOf(id)).join(' ').replace(/ ([!,])/g,'$1'));
- return seq(ids)}
-const praise=()=>nameBuf?pickOne([['qn_yes1','NAME'],['qn_yes2','NAME'],['qn_yes3','NAME']]):[pickOne(YES)];
+function talk(x){const ids=(Array.isArray(x)?x:[x]).filter(id=>CL[id]&&bufs[id]);if(!ctx||!ids.length)return 0;stopVoices();ctx.resume();speaker='R';
+ caption(ids.map(capOf).join(' '));return seq(ids)}
+const praise=()=>named('qn_yes1')?[pickOne(['qn_yes1','qn_yes2','qn_yes3'])]:[pickOne(YES)];
 function quizFor(k){return quizOn&&QZ[k]&&!asked[k]?QZ[k]:null}
 function showQuiz(k){const Q=QZ[k];asked[k]=1;playing=false;$('play').textContent='Play';duck();
  const ov=document.createElement('div');ov.className='yt';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Your turn');
@@ -692,7 +706,7 @@ function showQuiz(k){const Q=QZ[k];asked[k]=1;playing=false;$('play').textConten
  [...ov.querySelectorAll('.yt-o')].forEach(bt=>bt.onclick=()=>{if(done)return;
   if(bt.dataset.ok==='1'){done=true;bt.classList.add('right');ov.classList.add('win');addStar(1);sfx('ding');sfx('sparkle');const d=talk(Q.yes||praise());setTimeout(close,Math.max(1800,d*1000+700))}
   else{bt.classList.add('wrong');sfx('boing');talk(Q.no||pickOne(NO));setTimeout(()=>bt.classList.remove('wrong'),700)}});
- setTimeout(()=>talk(nameBuf?['NAME','qn_turn',Q.q]:Q.q),250)}
+ setTimeout(()=>talk(named('qn_turn')?['qn_turn',Q.q]:Q.q),250)}
 window.__quiz=k=>{if(QZ[k])showQuiz(k)};window.__qk=()=>Object.keys(QZ);
 if(quizOn&&$('mus')){const qb=document.createElement('button');qb.id='qz';qb.setAttribute('aria-pressed','true');qb.textContent='Questions on';qb.onclick=()=>{quizOn=!quizOn;qb.textContent=quizOn?'Questions on':'Questions off';qb.setAttribute('aria-pressed',quizOn)};$('mus').after(qb)}
 
@@ -708,7 +722,7 @@ if(L.order&&NSTEP>2){
   $('ogPool').innerHTML=ks.map(k=>`<button class="nqo og-c" data-k="${k}" aria-label="${scenes[k].key}"><figure class="thumb">${th(k)}<figcaption>${scenes[k].key}</figcaption></figure></button>`).join('');
   [...$('ogPool').children].forEach(bt=>bt.onclick=async()=>{if(!started){started=true;await initAudio().catch(()=>{})}const k=+bt.dataset.k;
    if(k===nextK){const slot=$('ogSlots').children[k-1];slot.innerHTML=`<b>${k}</b><figure class="thumb">${th(k)}<figcaption>${scenes[k].key}</figcaption></figure>`;slot.classList.add('in');bt.remove();sfx('ding');
-    if(nextK===NSTEP){addStar(3);talk(nameBuf?['qn_done1','NAME','qn_done2']:'qorderdone');$('ogFb').textContent='All in order'+(kidName()?', '+kidName():'')+'! 3 stars!';$('ogAgain').classList.remove('hide')}
+    if(nextK===NSTEP){addStar(3);talk(named('qn_done')?'qn_done':'qorderdone');$('ogFb').textContent='All in order'+(kidName()?', '+kidName():'')+'! 3 stars!';$('ogAgain').classList.remove('hide')}
     else{talk(praise());$('ogFb').textContent='Yes'+(kidName()?', '+kidName():'')+'! Step '+k+'. What comes next?'}nextK++}
    else{bt.classList.add('wrong');sfx('boing');talk(pickOne(NO));$('ogFb').textContent='Not that one yet. Which step is number '+nextK+'?';setTimeout(()=>bt.classList.remove('wrong'),700)}})}
  $('ogAgain').onclick=og;og()}
