@@ -8,10 +8,11 @@ from misaki import zh as _zh
 _G=_zh.ZHG2P(version='1.1')
 HAN=re.compile(r'[一-鿿]')
 # Said differently from how it is written (captions keep the written text).
-SAY={'又长又':'又常又','T恤':'体恤','W C':'达不溜西','WC':'达不溜西'}
+SAY={'又长又':'又常又','重头戏':'众头戏','露在':'漏在','露出':'漏出','T恤':'体恤','W C':'达不溜西','WC':'达不溜西'}
 # (pattern, offset of the character inside the match, tone)
-TONES=[(r'干',0,1),(r'(?<=[一两另每哪])只',0,1),(r'只(?=[脚手鞋胳])',0,1),(r'数(?=[到一。！，])',0,3),(r'(?<=数一)数',0,3),
-       (r'卷卷',0,3),(r'卷卷',1,5),(r'(?<=一)卷',0,3),(r'一(?=卷)',0,4),(r'露出',0,4)]
+TONES=[(r'干',0,1),(r'(?<=[一两另每哪])只',0,1),(r'只(?=[脚手鞋胳])',0,1),(r'(?<!算)数(?=[到一。！，])',0,3),(r'(?<=数一)数',0,3),
+       (r'卷卷',0,3),(r'卷卷',1,5),(r'(?<=一)卷',0,3),(r'一(?=卷)',0,4),
+       (r'(?<=[做坐穿洗撕来傲])得',0,5),(r'晃',0,4),(r'转(?=一圈)',0,4),(r'[嗨哇]',0,1)]
 SYL=re.compile(r'[^\s/,.!?:;…“”"\'()\d]+?[1-5]')
 def phon(text):
     for a,b in SAY.items(): text=text.replace(a,b)

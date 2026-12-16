@@ -35,77 +35,57 @@ def synth(p,voice,speed):
     a,d=S.run(None,{'input_ids':np.array([[0,*toks,0]],dtype=np.int64),'style':st,'speed':np.array([speed],dtype=np.float32)})
     edge=(np.concatenate([[0],np.cumsum(d.ravel().astype(int))])*600).astype(int)
     return a.astype(np.float32),edge
-def trim(a,th=0.004):
-    idx=np.where(np.abs(a)>th)[0]
-    if len(idx)==0: return a
-    return a[max(0,idx[0]-int(.03*SR)):idx[-1]+int(.12*SR)]
-def say(text,voice,speed):
+PRE='好，我们来说下一个。'   # lead-in said before a short line and cut off (short takes on their own get stray sounds)
+SHORT=8                    # lines with this many hanzi or fewer get the lead-in
+LEAD=int(.08*SR);LEAD_END=int(.03*SR)   # the voice starts a sound ~70 ms before its timing says; ends ~30 ms early
+STOP='.!?:;…';PAUSE={'stop':.42,',':.12}
+def take(text,voice,speed):
+    """Say a line in ONE take and lengthen the pauses at its punctuation, using the voice's own timings.
+    Returns audio, the line's phonemes, and pos(i) = sample where phoneme i of the line starts in the audio."""
     p,ok=phon(text)
     if not ok: REPORT.append(('ALIGN',text))
-    return trim(synth(p,voice,speed)[0])
-def gaps_of(a,minf):
-    e=np.array([np.sqrt(np.mean(a[i:i+HOP]**2)) for i in range(0,len(a)-HOP,HOP)])
-    q=e<max(.004,e.max()*.03);g=[];i=0
-    while i<len(q):
-        if q[i]:
-            j=i
-            while j<len(q) and q[j]: j+=1
-            if i>5 and j<len(q)-5 and j-i>=minf: g.append((i,j))
-            i=j
-        else: i+=1
-    return g
-END='。！？：；…'
-def sents_of(text): return [x for x in re.findall(r'[^。！？：；…]+[。！？：；…]*',text.strip()) if x.strip()]
-def build(text,voice,speed):
-    sents=sents_of(text)
-    a=say(text,voice,speed);D=len(a)//HOP
-    found=[];split=[]
-    if len(sents)>1:
-        ds=[len(say(x,voice,speed)) for x in sents];cum=np.cumsum(ds)[:-1]/sum(ds)*D
-        G=gaps_of(a,12);win=max(25,.05*D);lo=-1
-        for n_,b in enumerate(cum):
-            c=[g for g in G if g[0]>lo and abs((g[0]+g[1])/2-b)<=win]
-            if c: g=max(c,key=lambda g:(g[1]-g[0])-.5*abs((g[0]+g[1])/2-b));found.append(g);lo=g[1]
-            else: split.append(n_)
-    if split:
-        parts=[];st=0
-        for n_ in split: parts.append(''.join(sents[st:n_+1]));st=n_+1
-        parts.append(''.join(sents[st:]))
-        REPORT.append(('SPLIT',text,' || '.join(parts)))
-        o=[]
-        for i,pt in enumerate(parts):
-            if i: o.append(np.zeros(int(SR*.45),dtype=np.float32))
-            o.append(build(pt,voice,speed))
-        return np.concatenate(o)
-    ins=[((g[0]+g[1])//2*HOP,.42) for g in found]
-    bounds=[0]+[(g[0]+g[1])/2 for g in found]+[D]
-    G=gaps_of(a,15)
-    for si,x in enumerate(sents):
-        t0,t1=bounds[si],bounds[si+1]
-        for m in re.finditer(r'[，、]',x):
-            exp=t0+(t1-t0)*(m.start()+1)/len(x)
-            c=[g for g in G if g not in found and abs((g[0]+g[1])/2-exp)<=max(20,.1*(t1-t0))]
-            if c: g=max(c,key=lambda g:g[1]-g[0]);found.append(g);ins.append(((g[0]+g[1])//2*HOP,.12))
-    o=[];last=0
-    for mid,sec in sorted(ins):
-        o.append(a[last:mid]);o.append(np.zeros(int(SR*sec),dtype=a.dtype));last=mid
-    o.append(a[last:]);return np.concatenate(o)
+    pre=len(HAN.findall(text))<=SHORT
+    pp=phon(PRE)[0]+' ' if pre else ''
+    a,edge=synth(pp+p,voice,speed);o=len(pp)
+    st=max(0,int(edge[o+1])-LEAD) if pre else 0
+    # silence goes in at the quietest 10 ms inside each punctuation mark (a run like "!”" or "……" counts once)
+    ins=[];j=0;last_sound=max(i for i,c in enumerate(p) if c not in STOP+',"“” /')
+    while j<len(p):
+        c=p[j]
+        if c in STOP+',' and j<last_sound:
+            k=j
+            while k+1<len(p) and p[k+1] in STOP+',"“” ': k+=1
+            lo,hi=int(edge[o+j+1]),int(edge[o+k+2])
+            w=int(.01*SR);best=lo
+            if hi-lo>w:
+                e=[np.sqrt(np.mean(a[x:x+w]**2)) for x in range(lo,hi-w,w//2)];best=lo+int(np.argmin(e))*(w//2)+w//2
+            stop=any(x in STOP for x in p[j:k+1])
+            ins.append((best,PAUSE['stop'] if stop else PAUSE[',']));j=k+1
+        else: j+=1
+    out=[];last=st;shift=[]
+    for x,sec in ins:
+        out.append(a[last:x]);out.append(np.zeros(int(SR*sec),np.float32));last=x;shift.append((x,int(SR*sec)))
+    out.append(a[last:]);y=np.concatenate(out)
+    q=np.where(np.abs(y)>0.004)[0];y0=max(0,q[0]-int(.03*SR)) if len(q) and not pre else 0;y1=q[-1]+int(.12*SR) if len(q) else len(y)
+    y=y[y0:y1]
+    def pos(i,end=False):
+        x=int(edge[o+i+1])-(LEAD_END if end else LEAD)
+        return max(0,x-st+sum(n for b_,n in shift if b_<x)-y0)
+    return y,p,pos
 def mp3(a):
     buf=io.BytesIO(); sf.write(buf,a,SR,format='WAV')
     return subprocess.run(['ffmpeg','-loglevel','error','-f','wav','-i','-','-ac','1','-ar','24000','-b:a','48k','-f','mp3','-'],input=buf.getvalue(),capture_output=True).stdout
 def gen(key,spk,text):
-    sig=f'{spk}|{text}|{V[spk]}|zh1'
+    sig=f'{spk}|{text}|{V[spk]}|zh2'
     if key in old and old[key]['sig']==sig: out[key]=old[key]; return
     voice,speed=V[spk]
-    a=build(text,voice,speed)
+    a=take(text,voice,speed)[0]
     a=a/max(1e-6,np.abs(a).max())*0.89
     out[key]={'d':round(len(a)/SR,2),'c':text,'s':'data:audio/mpeg;base64,'+base64.b64encode(mp3(a)).decode(),'sig':sig,'v':spk}
     print(key,out[key]['d'],flush=True)
 # ---- cut a Rollie line around 小杰 ----
 NAME='小杰'
-# The voice starts a sound before its timing says: the x of 小 is heard from ~70 ms before its edge (measured on
-# high-frequency energy), while 杰 fades out ~30 ms before the next edge. So cuts move 80 ms / 30 ms earlier.
-LEAD=int(.08*SR);LEAD_END=int(.03*SR)
+END='。！？：；…'
 def slot(pre,post):
     pre=pre.rstrip();nx=post.lstrip()[:1]
     if pre=='' or pre[-1] in END: return 's'
@@ -124,18 +104,18 @@ def syllable_spans(text,p):
     assert len(sy)==len(hz),text
     return {h:(m.start(),m.end()) for h,m in zip(hz,sy)}
 def gen_pieces(key,text):
-    sig=f'zhcut2|{text}|{V["R"]}';mk='_n:'+key
+    sig=f'zhcut3|{text}|{V["R"]}';mk='_n:'+key
     if mk in old and old[mk]['sig']==sig and all(k2 in old for k2 in old[mk]['seq'] if not k2.startswith('NAME')):
         out[mk]=old[mk]
         for k2 in old[mk]['seq']:
             if not k2.startswith('NAME'): out[k2]=old[k2]
         return old[mk]['seq']
-    p,ok=phon(text);sp=syllable_spans(text,p)
-    a,edge=synth(p,*V['R']);a=a/max(1e-6,np.abs(a).max())*0.89
+    # the same take as the whole-line clip, so the pieces match it exactly
+    a,p,pos=take(text,*V['R']);a=a/max(1e-6,np.abs(a).max())*0.89;sp=syllable_spans(text,p)
     cuts=[]
     for m in re.finditer(NAME,text):
         t0=sp[m.start()][0];t1=sp[m.end()-1][1]
-        s=0 if t0==0 else max(0,int(edge[t0+1])-LEAD);e=max(0,int(edge[t1+1])-LEAD_END)
+        s=0 if not HAN.search(text[:m.start()]) else pos(t0);e=pos(t1,True)
         cuts.append((s,e,slot(text[:m.start()],text[m.end():])))
     seq=[];last=0;j=0
     def piece(x):

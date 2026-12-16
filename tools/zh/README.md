@@ -33,17 +33,28 @@ Names: Jay = 小杰, Rollie = 卷卷, Sudsy = 泡泡.
 ## Voices
 
 Rollie `zf_093` (speed 0.9), Sudsy `zm_020` (0.95), grown-ups `zm_033` (0.95), picked for a bright,
-clear, expressive female voice and two contrasting male voices. Each line is said in one take, with
-pauses lengthened only where the voice already paused (same rules as the English `voices.py`).
+clear, expressive female voice and two contrasting male voices.
+
+Each line is said in one take (`take()` in `voices_zh.py`). The model gives each sound's timing, so the
+pauses are lengthened exactly at the punctuation (0.42 s after 。！？：；…, 0.12 s at commas), at the
+quietest point inside the mark. Lines of 8 hanzi or fewer are said after a lead-in (`PRE`, "好，我们来说下一个。")
+that is cut off again: on their own, short takes got stray sounds at the start or end ("不刷牙" for 刷牙).
+
+Checking: run speech recognition over the clips (sherpa-onnx
+`paraformer-zh-small` from the k2-fsa/sherpa-onnx GitHub release `asr-models`) and read the worst
+matches. Tone fixes for words the dictionary misreads are in `g2p.py` (`TONES`, `SAY`).
 
 ## The child's name
 
-There is no Chinese name library (Chinese names can't be generated ahead of time the way the 4,240
-English names were). Instead:
+卷卷 says the name herself, like Rollie on the English site. `names_zh.py` says each of the 4,240
+names of the English library (same spellings and pronunciation) in four Mandarin carrier sentences, one
+per spot in a line (s: starts a sentence "小杰在看书。", m: middle "现在，小杰可以挑了。",
+x: before ！ "做得好，小杰！", f: before 。 "晚安，小杰。"), and cuts it out with the voice's own timings
+-> `zh/names/<kind>/<slug>.mp3` + `zh/names/index.json` (about 2.5 hours on 4 cores).
+A name typed in Chinese characters is matched by its pinyin (`hanzi-map.json`, from `hanzi_map.py`):
+the whole name, then without the surname (王浩然 -> haoran).
 
-* typed name: replaces 小杰 in captions, on-screen words and page text (as in English);
-* the parent's recording: Rollie's lines that say 小杰 are cut around the name (`clip.n`), and the
-  recording plays in that gap, so the rest of the line keeps Rollie's own flow.
-
-Cuts use the voice model's own per-sound timings; they start 80 ms before 小 and end 30 ms before
-the sound after 杰 (measured, see `LEAD` in `voices_zh.py`).
+Rollie's lines that say 小杰 are cut around the name (`clip.n`) from the same take as the whole line,
+and the engine plays piece, name, piece. Cuts start 80 ms before 小 and end 30 ms before the sound after
+杰 (measured, see `LEAD`). A parent's recording (saved on the English pages, same storage) is never
+played on the Chinese pages; if 卷卷 doesn't know a name, she keeps saying 小杰 and only the text changes.
