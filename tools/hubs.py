@@ -66,11 +66,13 @@ write('index.html',"Jay & Rollie toilet lessons","Cartoon lessons that teach toi
 {card('hygiene.html','shower','2 cartoons + charts','Shower and hygiene','Showering alone, step by step, and staying fresh every day.')}
 {card('day.html','morning','2 cartoons + schedules','Morning and bedtime','The same calm steps every morning and every night, including the toilet trips.',alt=True)}
 {card('tricky.html','ask','4 stories + cards','Tricky moments','Social stories for the hard bits: asking in class, after an accident, busy toilets, being ill or travelling.')}
+{card('carers.html','carers','For adults · Print','Guide for teachers, family and carers','The same words and steps for everyone who helps: school arrangements, accidents, a quick card and a home-school log.',alt=True)}
 </div>
 <div class="me-card" id="mine"><h2>Make it yours</h2>{PANEL}</div>
 </div></header>
 <section class="band guide"><div class="wrap">
  <h2>For parents and teachers</h2>
+ <p><b>Start with the <a href="carers.html">guide for teachers, family and carers</a>.</b> Print it and share it, so home and school use the same words, steps and toilet times.</p>
  <div class="cols"><div><ul>
   <li><b>Toilet routine</b> teaches what to do once he is in the bathroom.</li>
   <li><b>Going on my own</b> teaches him to get there by himself, on time. Start it alongside the routine if accidents are the main problem.</li>
@@ -141,7 +143,7 @@ write('own-plan.html','Going on my own: parent plan',"A step-by-step plan to hel
 {series('own-plan.html')}
 <div hidden>{INSTALL}</div>
 <h1>Going on my own: the parent plan</h1>
-<p>A plan for when the main problem is not getting to the toilet on time, so accidents keep happening. It works best when everyone who looks after him (home, school, carers) uses the same times, the same words and the same rewards. Print it and share it.</p>
+<p>A plan for when the main problem is not getting to the toilet on time, so accidents keep happening. It works best when everyone who looks after him (home, school, carers) uses the same times, the same words and the same rewards. Print it and share it, together with the <a href="carers.html">guide for teachers, family and carers</a>.</p>
 <button class="printbtn" onclick="print()">Print this plan</button>
 
 <div class="stage"><h2><b>1</b>Week 1: watch and write it down</h2>
@@ -156,11 +158,11 @@ write('own-plan.html','Going on my own: parent plan',"A step-by-step plan to hel
 </ul></div>
 
 <div class="stage"><h2><b>3</b>The toilet buzzer, and fading your help</h2>
- <p>Set a vibrating watch or a phone in his pocket to buzz at each toilet time. Watch <a href="buzzer.html">Jay's toilet buzzer</a> together first. When it buzzes, say only "Buzz means toilet". Then step back one level at a time:</p>
+ <p>Set a vibrating watch or a phone in his pocket to buzz at each toilet time. Watch <a href="buzzer.html">Jay's toilet buzzer</a> together first. When it buzzes, say only "Buzz means go". Then step back one level at a time:</p>
  <table class="ladder"><tbody>
   <tr><td>1</td><td>Walk with him to the toilet, your hand on his shoulder.</td></tr>
   <tr><td>2</td><td>Walk a few steps behind him.</td></tr>
-  <tr><td>3</td><td>Stay where you are. Point and say "Buzz means toilet".</td></tr>
+  <tr><td>3</td><td>Stay where you are. Point and say "Buzz means go".</td></tr>
   <tr><td>4</td><td>Just point, or show the toilet card. No words.</td></tr>
   <tr><td>5</td><td>Nothing. The buzzer is his only reminder.</td></tr>
  </tbody></table>
@@ -476,7 +478,7 @@ write('tricky.html','Tricky moments',"Social stories with Jay and Rollie for tri
   </ul></div><div>
   <h3>Using them</h3><ul>
    <li>Pick the story that matches what is hard for him now. One story a week is plenty.</li>
-   <li>Print the <a href="tricky-stories.html">first-person versions</a> ("I can put my hand up...") and read them together. Share the school stories with his teacher, so everyone uses the same words.</li>
+   <li>Print the <a href="tricky-stories.html">first-person versions</a> ("I can put my hand up...") and read them together. Share the school stories with his teacher, so everyone uses the same words. The <a href="carers.html">guide for teachers, family and carers</a> has the school arrangements and a home-school log.</li>
    <li>Cut out the pocket cards. He can show a card if speaking is hard in the moment.</li>
   </ul></div></div>
 </div></section>

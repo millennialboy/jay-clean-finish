@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guide for teachers, family and carers</title>
+<meta name="description" content="One shared guide for school staff, family and carers: the same words, steps and calm responses as the Jay and Rollie toilet lessons, with a quick card and a home-school log.">
+<style>@font-face{font-family:Lexend;font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/lexend.woff2) format('woff2')}</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f2a30">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Jay">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e6f5f2,#0d2226);--panel:light-dark(#ffffff,#15323a);--ink:light-dark(#11313a,#e7f5f3);--soft:light-dark(#4a6870,#a9c6c9);--line:light-dark(#c9e2de,#2a4b52);--accent:#ff7a45;--star:#ffc928;--ok:#2563eb;--skin:#e8b48a;--top:#3f7cf4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,4vw,56px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 8px;font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:0 0 12px}
+h3{font-size:20px;margin:22px 0 6px}
+p{max-width:68ch}
+header p{margin:0 0 18px;color:var(--soft);font-size:18px}
+.tv{background:#0f2a30;border-radius:24px;overflow:hidden;box-shadow:0 18px 50px rgba(10,40,45,.25)}
+.stage{position:relative;aspect-ratio:16/9;width:100%;background:#cfeee8;overflow:hidden}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pill{position:absolute;left:2.2%;top:3.5%;background:var(--accent);color:#fff;font-weight:800;font-size:clamp(16px,2.6vw,30px);padding:.25em .7em;border-radius:.6em;box-shadow:0 4px 0 rgba(0,0,0,.15);transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .3s}
+.pill.hide{opacity:0;transform:scale(.6)}
+.cnt{position:absolute;right:2.2%;top:3.5%;background:rgba(255,255,255,.92);color:#11313a;font-weight:600;font-size:clamp(12px,1.4vw,16px);padding:.35em .8em;border-radius:1em}
+.cap{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);width:max-content;max-width:88%;background:rgba(12,32,38,.82);color:#fff;font-weight:600;font-size:clamp(15px,2.3vw,27px);line-height:1.3;padding:.35em .8em;border-radius:.6em;text-align:center;transition:opacity .25s}
+.cap:empty{opacity:0}
+.start{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,30,35,.35);border:0;border-radius:0;cursor:pointer;padding:0;width:100%;height:100%}
+.start:hover{background:rgba(10,30,35,.25)}
+.start span{display:flex;align-items:center;gap:.5em;background:var(--accent);color:#fff;font-weight:800;font-size:clamp(20px,3vw,34px);padding:.5em 1.1em;border-radius:1em;box-shadow:0 8px 0 rgba(0,0,0,.18)}
+.start svg{width:1.1em;height:1.1em}
+.start small{display:block;color:#fff;font-size:15px;margin-top:10px;text-align:center}
+.start.hide{display:none}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;align-items:center;background:#0f2a30}
+button{font:inherit;font-weight:600;min-height:46px;padding:8px 18px;border-radius:14px;border:0;background:#1d4048;color:#e7f5f3;cursor:pointer}
+button:hover{background:#25505a}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.main{background:var(--accent);color:#fff;min-width:120px}
+.ctl .sp{flex:1}
+.stars{font-weight:700;color:#fff;display:flex;align-items:center;gap:6px;padding-right:6px}
+.stars svg{width:24px;height:24px}
+.steps{display:flex;gap:6px;overflow-x:auto;padding:4px 14px 14px;background:#0f2a30;scrollbar-width:thin}
+.steps button{flex:none;min-height:40px;padding:6px 12px;font-size:14px;font-weight:600;background:#163840;color:#bcd7d6;border-radius:12px}
+.steps button b{color:var(--star);margin-right:5px}
+.steps button.on{background:#e7f5f3;color:#11313a}
+.steps button.done{color:#fff}
+details.set{margin-top:14px;background:var(--panel);border-radius:18px;padding:12px 20px}
+details.set summary{cursor:pointer;font-weight:600;min-height:32px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.row>span{width:8em}
+.sw{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;border:2px solid var(--line)}
+.sw.on{outline:3px solid var(--ink);outline-offset:2px}
+.quiz{background:#11313a;color:#e7f5f3}
+.quiz .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:center}
+@media(min-width:800px){.quiz .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.paper{background:#cfeee8;border-radius:22px;max-width:460px;width:100%;overflow:hidden}
+.paper svg{display:block;width:100%}
+.quiz button{font-size:20px;min-height:60px}
+.quiz .fb{font-size:22px;font-weight:600;min-height:2.6em;margin-top:14px}
+.chart{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:16px}
+.thumb{background:var(--panel);border-radius:16px;overflow:hidden;margin:0}
+.thumb svg{display:block;width:100%;aspect-ratio:16/9}
+.thumb figcaption{padding:8px 12px;font-weight:600;font-size:16px}
+.thumb figcaption b{color:var(--accent);margin-right:6px}
+.guide{background:var(--panel)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 48px}
+@media(min-width:860px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.guide li{margin:6px 0}
+.guess{background:var(--bg);border-radius:18px;padding:6px 22px 14px;margin-top:22px}
+.tag{display:inline-block;background:var(--star);color:#11313a;font-size:13px;font-weight:700;padding:1px 8px;border-radius:8px;margin-right:6px}
+small{color:var(--soft);font-size:14px}
+.stage{container-type:inline-size}
+.pill{font-size:clamp(14px,2.6cqw,30px)}.cnt{font-size:clamp(11px,1.4cqw,16px)}.cap{font-size:clamp(14px,2.4cqw,27px)}.start span{font-size:clamp(18px,3.2cqw,34px)}
+#fsb svg{width:20px;height:20px;vertical-align:-4px}
+.tv.fs{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100dvh;z-index:100;border-radius:0;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#000;container-type:size}
+.tv.fs .stage{width:min(100cqw,calc((100cqh - 62px)*16/9));flex:none}
+.tv.fs .ctl{width:min(100cqw,calc((100cqh - 62px)*16/9));padding:6px 8px;gap:6px;flex-wrap:nowrap;background:#000}
+.tv.fs .ctl button{min-height:44px;padding:6px 12px;font-size:15px}
+.tv.fs .steps,.tv.fs #again,.tv.fs .stars{display:none}
+@media (orientation:portrait){.tv.fs.rot{width:100vh;width:100dvh;height:100vw;transform:translateX(100vw) rotate(90deg);transform-origin:top left}}
+body.fsopen{overflow:hidden}
+@media (max-width:700px){.band{padding-left:10px;padding-right:10px}header h1{font-size:30px}header p{font-size:16px;margin-bottom:12px}.tv{border-radius:16px}.ctl{gap:6px;padding:8px}.ctl button{padding:8px 12px}#again{display:none}}
+@media (orientation:landscape) and (max-height:560px){header.band{padding-top:0}header h1,header>.wrap>p{display:none}.tv:not(.fs){display:flex;flex-direction:column;align-items:center;height:100vh;height:100dvh;border-radius:0;margin:0 calc(-1*max(4vw,16px));container-type:size}.tv:not(.fs) .stage{width:min(100cqw,calc((100cqh - 62px)*16/9));flex:none}.tv:not(.fs) .ctl{width:min(100cqw,calc((100cqh - 62px)*16/9));padding:6px 8px;gap:6px;flex-wrap:nowrap}.tv:not(.fs) .ctl button{min-height:44px;padding:6px 12px;font-size:15px}.tv:not(.fs) .steps,.tv:not(.fs) #again,.tv:not(.fs) .stars{display:none}}
+.series{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;align-items:center}
+.series a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);background:var(--panel);border:2px solid var(--line);padding:5px 12px 5px 6px;border-radius:999px;font-weight:600;font-size:15px;min-height:40px}
+.series a b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--line);color:var(--ink);font-size:14px}
+.series a.on{border-color:var(--accent)}.series a.on b{background:var(--accent);color:#fff}
+.series a.home{padding:5px 14px}
+.series a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.nq .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+@media(min-width:800px){.nq .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}}
+.nq .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nq .thumb{color:#11313a;background:#fff}
+button.nqo{padding:0;background:none;border-radius:16px;min-height:0;border:4px solid transparent;text-align:left}
+button.nqo:hover{background:none;border-color:#ffc928}
+button.nqo.right{border-color:#2563eb}button.nqo.wrong{border-color:#d64045;opacity:.6}
+.nextp{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:14px;margin-top:8px}
+@media (max-width:700px){.series a span{display:none}.series a{padding:5px 6px}.series a.home{padding:5px 12px}}
+.me{margin:6px 0 10px}.me .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.me-lead{margin:4px 0;color:var(--soft)}.me-name{font:inherit;font-size:18px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;min-width:220px}
+.me label{font-weight:700}.me-lib{font-weight:600;margin:2px 0;color:#1f7a50}.me-own{margin-top:6px}.me-own summary{cursor:pointer;font-weight:600}.me-st{font-weight:600;min-height:1.2em;margin:4px 0}.me.rec .me-st{color:#d64045}.me.rec .me-go{background:#d64045;color:#fff}
+.me-card{background:var(--panel);border-radius:18px;padding:14px 20px;margin:16px 0}.me-card h2{margin:0 0 4px}
+.cnt.btn{cursor:pointer;background:#3fae7c;color:#fff;font-weight:800;pointer-events:auto;z-index:3}
+.play-note{background:#fff3c4;border:3px solid #ffc928;border-radius:16px;padding:10px 16px;margin:0 0 14px;font-weight:600;color:#11313a}.play-note b{color:#d0570f}
+.yt{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,30,35,.55);z-index:5;container-type:inline-size}
+.yt-box{background:#fff;border-radius:22px;padding:2.2cqw 2.6cqw;width:86%;box-shadow:0 10px 40px rgba(0,0,0,.25);text-align:center}
+.yt-top{display:flex;justify-content:space-between;align-items:center}
+.yt-tag{background:#ff7a45;color:#fff;font-weight:800;border-radius:999px;padding:.25em .9em;font-size:max(15px,2.4cqw)}
+.yt-hear,.yt-hear:hover{background:#e8f1ff;color:#2563eb;border:0;border-radius:50%;width:max(44px,5.4cqw);height:max(44px,5.4cqw);padding:0;display:grid;place-items:center;cursor:pointer}.yt-hear svg{width:60%}
+.yt-q{font-weight:800;color:#11313a;font-size:max(17px,3.1cqw);line-height:1.25;margin:1.4cqw 0 1.8cqw}
+.yt-opts{display:grid;grid-template-columns:1fr 1fr;gap:2.2cqw}
+.yt-o{background:#fff;border:5px solid #dbe6ea;border-radius:18px;padding:1cqw;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.8cqw;color:#11313a;font-size:max(15px,2.5cqw);transition:transform .15s}
+.yt-o:hover,.yt-o:focus-visible,.yt-o:active{background:#fff;color:#11313a;border-color:#ffc928;transform:scale(1.03)}
+.yt-pic{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#eef4f6}.yt-pic svg{width:100%;height:100%;display:block}
+.yt-o.right,.yt-o.right:hover{border-color:#3fae7c;background:#e6f7ee;animation:ytpop .5s}
+.yt-o.wrong,.yt-o.wrong:hover{background:#fff;border-color:#d64045;animation:ytshake .5s}
+.yt.win .yt-o:not(.right){opacity:.35}
+.yt-skip{margin-top:1.4cqw;background:none;border:0;color:#5b6b72;text-decoration:underline;font-size:max(13px,1.6cqw);cursor:pointer;min-height:0}
+@container (max-width:640px){.yt-box{padding:8px 12px;width:90%}.yt-q{font-size:15px;margin:4px 0 8px}.yt-o{font-size:14px;padding:4px;gap:2px;border-width:4px}.yt-tag{font-size:13px}.yt-hear,.yt-hear:hover{width:34px;height:34px}.yt-pic{aspect-ratio:2.1/1}.yt-skip{margin-top:4px;font-size:12px}}
+@keyframes ytshake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+@keyframes ytpop{50%{transform:scale(1.08)}}
+.og-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.og-slot{border:3px dashed #b9cdd3;border-radius:16px;min-height:110px;position:relative;display:grid;place-items:center;background:#fff}
+.og-slot>b{position:absolute;top:6px;left:8px;z-index:1;background:#ff7a45;color:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center}
+.og-slot.in{border:3px solid #3fae7c;animation:ytpop .4s}.og-slot .thumb{margin:0;width:100%}
+.og-pool{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+button.og-c.wrong{border-color:#d64045;animation:ytshake .5s}
+.og-again{margin-top:10px}.og-again.hide{display:none}
+.series{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;align-items:center}
+.series a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);background:var(--panel);border:2px solid var(--line);padding:5px 12px 5px 6px;border-radius:999px;font-weight:600;font-size:15px;min-height:40px}
+.series a b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--line);color:var(--ink);font-size:14px}
+.series a.on{border-color:var(--accent)}.series a.on b{background:var(--accent);color:#fff}
+.series a.home{padding:5px 14px}
+.series a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.nq .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+@media(min-width:800px){.nq .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}}
+.nq .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nq .thumb{color:#11313a;background:#fff}
+button.nqo{padding:0;background:none;border-radius:16px;min-height:0;border:4px solid transparent;text-align:left}
+button.nqo:hover{background:none;border-color:#ffc928}
+button.nqo.right{border-color:#2563eb}button.nqo.wrong{border-color:#d64045;opacity:.6}
+.nextp{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:14px;margin-top:8px}
+@media (max-width:700px){.series a span{display:none}.series a{padding:5px 6px}.series a.home{padding:5px 12px}}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin-top:20px}
+.cards.big{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.card{display:flex;flex-direction:column;background:var(--panel);border-radius:22px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 10px 30px rgba(10,40,45,.12);border:3px solid transparent;transition:transform .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.card img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.ct{padding:14px 18px 18px}.ct h2{font-size:26px;margin:4px 0 4px}.ct p{margin:0;color:var(--soft)}
+.no{display:inline-block;background:var(--accent);color:#fff;font-weight:800;font-size:14px;padding:2px 10px;border-radius:8px}
+.no.alt{background:#2563eb}
+.done{display:inline-block;margin-top:10px;color:#fff;background:var(--ok);font-weight:700;font-size:14px;padding:2px 10px;border-radius:8px}
+.done[hidden]{display:none}
+.cg h2{margin-top:36px}.cg .box{background:var(--panel);border-radius:20px;padding:6px 22px 16px;margin:18px 0}
+.rules{counter-reset:r;list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.rules li{background:var(--panel);border-radius:18px;padding:14px 16px 14px 62px;position:relative;min-height:56px}
+.rules li::before{counter-increment:r;content:counter(r);position:absolute;left:14px;top:14px;width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:grid;place-items:center;font-size:20px}
+.rules b{display:block;font-size:19px}
+.tb{border-collapse:collapse;width:100%;background:#fff;color:#11313a}.tb th,.tb td{border:1.5px solid #c9e2de;padding:7px 9px;text-align:left;vertical-align:top}
+.tb thead th{background:#e6f5f2}
+.grp h3{margin:26px 0 2px;font-size:24px}.grp h3 a{font-size:15px;font-weight:600;margin-left:8px}.gd{margin:0 0 8px;color:var(--soft)}
+.sks{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.sk{background:var(--panel);border-radius:18px;padding:10px 14px 12px;break-inside:avoid}
+.skh{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);font-weight:800;font-size:19px}.skh img{width:96px;height:auto;border-radius:8px;flex:none}
+.cue{margin:8px 0 6px;padding-left:1.6em;font-weight:700}.cue li{margin:2px 0}
+.tip{margin:6px 0 0;font-size:15px;color:var(--soft)}
+.ladder td:first-child{font-weight:800;color:var(--accent);width:3em;text-align:center}
+.fill{display:flex;gap:10px;align-items:flex-end;margin:10px 0}.fill span{flex:none;max-width:55%}.fill i{flex:1;border-bottom:2px dotted #9fb0bb;height:1.3em}
+.bag{columns:2;font-size:18px;line-height:1.8}.bag .tk{display:inline-block;width:22px;height:22px;border:3px solid #9fb0bb;border-radius:6px;vertical-align:middle;margin-right:8px}
+.do{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.do>div{border-radius:16px;padding:4px 18px 10px}.do .y{background:#e3f6ea;color:#11313a}.do .n{background:#fde8e3;color:#11313a}
+.printbtns{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.printbtns button{background:var(--accent);color:#fff}.printbtns button.s{background:var(--panel);color:var(--ink)}
+.toc{columns:2;margin:10px 0}.toc a{font-weight:600}
+/* quick card */
+.qc{background:#fff;color:#11313a;border:4px solid var(--accent);border-radius:24px;padding:16px 22px;margin:18px 0}
+.qc h2{margin:0 0 4px;font-size:30px}.qc h3{margin:12px 0 4px;font-size:19px;color:#c4501f}
+.qcg{display:grid;grid-template-columns:1fr 1fr;gap:4px 26px}.qc ul{margin:0;padding-left:1.2em}.qc li{margin:2px 0}
+.qc .say{font-weight:800}.qc .rt{font-weight:700;line-height:1.5}.qc .rt span{white-space:nowrap}
+@media(max-width:700px){.qcg{grid-template-columns:1fr}}
+.logpage h2{margin-top:10px}.log td{height:58px}.log th{font-size:14px}.log tbody th{width:3em}
+@page{size:A4 portrait;margin:11mm}@page land{size:A4 landscape;margin:9mm}
+@media print{.series,.printbtns,#inst,#instTip,.toc,.webonly{display:none!important}body{background:#fff;color:#000;font-size:12.5px}.band{padding:0}
+ .cg h2{margin-top:16px;font-size:22px;break-after:avoid}.box h3{break-after:avoid}.cg h1{font-size:28px}.box,.sk,.rules li,.qc,.do>div,.tb thead th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .box{border:1px solid #ccc;break-inside:avoid;margin:10px 0}.rules li{border:1px solid #ccc;break-inside:avoid;padding:8px 10px 8px 52px}.rules li::before{-webkit-print-color-adjust:exact;print-color-adjust:exact;top:8px;left:10px;width:30px;height:30px;font-size:17px}
+ .rules{grid-template-columns:1fr 1fr 1fr;gap:6px}.rules b{font-size:15px}
+ .sks{grid-template-columns:1fr 1fr 1fr;gap:6px}.sk{border:1px solid #ccc;padding:6px 8px}.skh{font-size:14px}.skh img{width:64px}.cue{font-size:12px;margin:4px 0}.tip{font-size:11px}
+ .grp{break-inside:avoid}.grp h3{font-size:17px;margin-top:10px}.grp h3 a{display:none}.gd{font-size:12px}
+ .tb th,.tb td{padding:4px 6px}.words{font-size:12px}
+ .pb{break-before:page}.qcpage{break-before:page;break-after:page}.qc{margin:0;border-width:3px;font-size:15.5px}.qc h2{font-size:28px}.qc h3{font-size:19px;margin-top:14px}
+ .logpage{page:land;break-before:page}.log td{height:64px}
+ body.only-qc .cg .wrap>*:not(.qcpage){display:none!important}body.only-log .cg .wrap>*:not(.logpage){display:none!important}body.only-qc .qcpage,body.only-log .logpage{break-before:auto}
+ a{color:inherit;text-decoration:none}}
+</style>
+</head>
+<body>
+<header class="band cg"><div class="wrap">
+<nav class="series"><a class="home" href="./">All series</a></nav>
+<div hidden><button id="inst" hidden style="background:var(--accent);color:#fff;margin:0 0 12px">Install app</button>
+<div id="instTip" hidden style="background:var(--panel);border-radius:14px;padding:10px 14px;margin:0 0 12px;font-weight:600"></div></div>
+<h1>Guide for teachers, family and carers</h1>
+<p>This guide is for everyone who helps him with the toilet: family, teachers, teaching assistants and carers. He learns fastest when every adult uses <b>the same words, the same steps and the same calm response</b>, at home and at school. The words here are the exact words Rollie uses in the cartoons, so what he hears from you matches what he has watched.</p>
+<p>He is a teenager. Talk to him, not about him, keep toilet talk private and low-key, and give him as much say as you can.</p>
+<div class="printbtns"><button onclick="print()">Print the whole guide</button><button class="s" data-only="qc">Print the quick card</button><button class="s" data-only="log">Print the home-school log</button></div>
+<div class="toc webonly"><a href="#rules">Five things everyone does</a><br><a href="#words">The words we all use</a><br><a href="#times">Toilet times and the buzzer</a><br><a href="#less">Helping less</a><br><a href="#skills">Every skill, step by step</a><br><a href="#play">Play-along lessons and star charts</a><br><a href="#school">The school arrangements</a><br><a href="#oops">When an accident happens</a><br><a href="#dignity">Privacy and dignity</a><br><a href="#doctor">When to get medical advice</a><br><a href="#quick">Quick card</a><br><a href="#log">Home-school log</a></div>
+
+<h2 id="rules">Five things everyone does</h2>
+<ol class="rules">
+<li><b>Same short words.</b>Use Rollie's cue words below, every time. Fewer words work better than more.</li>
+<li><b>He may always go.</b>When he asks, the answer is yes. "It's urgent" means go now.</li>
+<li><b>Same toilet times.</b>Home and school keep the same times and the same buzzer.</li>
+<li><b>Point, don't tell, and help less.</b>Help only as much as he needs, then a little less each week.</li>
+<li><b>Calm about accidents.</b>Brief, private and kind. No scolding, no fuss. Praise him for telling.</li>
+</ol>
+
+<h2 id="words">The words we all use</h2>
+<p>His side of each line is also on the printable pocket cards in <a href="tricky-stories.html">Tricky moments</a> and <a href="away-cards.html">Toilets away from home</a>. He can say the words or show the card.</p>
+<table class="tb words"><thead><tr><th>When</th><th>He says or shows</th><th>You say</th></tr></thead><tbody><tr><td>It is a toilet time, or the buzzer goes</td><td><b></b></td><td>Buzz means go. (Or: Toilet time.)</td></tr><tr><td>You see his signs: wiggling, going quiet, holding himself</td><td><b></b></td><td>Body alarm. Toilet time.</td></tr><tr><td>He needs to go</td><td><b>I need the toilet. (Or he shows his toilet card.)</b></td><td>Thanks for telling me. Off you go.</td></tr><tr><td>In a lesson</td><td><b>May I go to the toilet, please? (Hand up, or toilet card on the desk.)</b></td><td>Yes. (Always.)</td></tr><tr><td>He can&#x27;t wait</td><td><b>I need to go now. It&#x27;s urgent.</b></td><td>Go now. (No questions, no waiting.)</td></tr><tr><td>After an accident</td><td><b>I had an accident. (Or he shows the card.)</b></td><td>Thank you for telling me. You had an accident. Let&#x27;s get changed.</td></tr><tr><td>Out and about</td><td><b>Excuse me, where is the toilet, please?</b></td><td>Let&#x27;s look for the sign together.</td></tr><tr><td>Someone knocks on his stall</td><td><b>Someone&#x27;s in here.</b></td><td></td></tr><tr><td>Busy or noisy toilet</td><td><b>Can we find a quiet toilet?</b></td><td>Yes. Let&#x27;s find a quieter one.</td></tr><tr><td>Feeling ill</td><td><b>My tummy hurts.</b></td><td>Thank you for telling me. Let&#x27;s go to the toilet now.</td></tr><tr><td>On a trip</td><td><b>I need the toilet soon.</b></td><td>Thanks for telling me early. We&#x27;ll stop soon.</td></tr><tr><td>He went on his own</td><td><b></b></td><td>You went on your own! Pro move! (And a gold star.)</td></tr></tbody></table>
+<p><small>The cartoons say "pee" and "poop", and the stories also say "wee" and "poo". Use the words his family uses, and write them on the agreement page so school uses them too.</small></p>
+
+<h2 id="times">Toilet times and the buzzer</h2>
+<div class="box"><ul>
+<li><b>Fixed times:</b> when he wakes up, 20 to 30 minutes after each meal, before going out, and before bed.</li>
+<li><b>In between:</b> every 60 to 90 minutes, a little shorter than his usual dry time. A vibrating watch or a phone in his pocket buzzes at each toilet time, at home and at school.</li>
+<li><b>Each sit is short:</b> about 3 minutes. If nothing comes, that's fine, he tried. Never keep him sitting as a punishment.</li>
+<li><b>When it buzzes,</b> say only "Buzz means go." He stops what he is doing and goes. If his body alarm rings between buzzes, that is toilet time too.</li>
+<li><b>Stretching the gaps:</b> after 3 dry days in a row, add 15 minutes between buzzer times. If accidents keep happening at the same time of day, add a buzzer time 15 minutes before.</li>
+<li>The full day-by-day plan, with a week-1 log, is in the <a href="own-plan.html">parent plan</a>.</li>
+</ul></div>
+
+<h2 id="less">Helping less</h2>
+<p>Move to the next step after 3 days that go well. If accidents come back, go back one step for a few days. That is normal, not failure. Write the step he is on in the log, so home and school help at the same level.</p>
+<table class="tb ladder"><tbody>
+<tr><td>1</td><td>Walk with him to the toilet, your hand on his shoulder.</td></tr>
+<tr><td>2</td><td>Walk a few steps behind him.</td></tr>
+<tr><td>3</td><td>Stay where you are. Point and say "Buzz means go".</td></tr>
+<tr><td>4</td><td>Just point, or show the toilet card. No words.</td></tr>
+<tr><td>5</td><td>Nothing. The buzzer is his only reminder.</td></tr>
+</tbody></table>
+<p>Inside the bathroom it works the same way: hand over hand, then a tap on the elbow, then pointing at the picture, then nothing. Many families teach from the end: he finishes the last step himself, then the last two, and so on.</p>
+
+<h2 id="skills" class="pb">Every skill, step by step</h2>
+<p>These are the cue words Rollie says at the end of each cartoon, in order. Say them the same way when you help. Each title opens the cartoon.</p>
+<section class="grp"><h3>Jay's toilet routine <a href="routine.html">open</a></h3><p class="gd">What he does once he is in the bathroom, in five parts.</p><div class="sks"><div class="sk"><a class="skh" href="alarm.html"><img src="thumbs/alarm.jpg" alt="" width="160" height="90" loading="lazy"><span>Body alarm</span></a>
+<ol class="cue"><li>Feel the alarm.</li><li>Pause.</li><li>Say it.</li><li>Walk there.</li><li>Light on, door shut.</li><li>Lid up.</li><li>Try at toilet times.</li></ol><p class="tip"><b>Your part:</b> Sit him at set toilet times, even with no signal. When you see his signs (wiggling, going quiet, holding himself), say calmly: &quot;Body alarm. Toilet time.&quot;</p></div><div class="sk"><a class="skh" href="sit.html"><img src="thumbs/sit.jpg" alt="" width="160" height="90" loading="lazy"><span>Toilet sit</span></a>
+<ol class="cue"><li>Turn around.</li><li>Pants to your knees.</li><li>Sit all the way back.</li><li>Feet on the stool.</li><li>Point it down.</li><li>Relax.</li></ol><p class="tip"><b>Your part:</b> Pants to the knees, not the floor. A step stool under his feet. He pees sitting down while he is learning.</p></div><div class="sk"><a class="skh" href="go.html"><img src="thumbs/go.jpg" alt="" width="160" height="90" loading="lazy"><span>Let it go</span></a>
+<ol class="cue"><li>Wait and relax.</li><li>Let the pee out.</li><li>Lean and breathe.</li><li>Push gently.</li><li>Plop!</li><li>Give it time.</li><li>Accident? Tell someone.</li></ol><p class="tip"><b>Your part:</b> About 3 minutes on the toilet, then up, even if nothing came. Never keep him sitting as a punishment.</p></div><div class="sk"><a class="skh" href="wiping.html"><img src="thumbs/wiping.jpg" alt="" width="160" height="90" loading="lazy"><span>Clean finish</span></a>
+<ol class="cue"><li>Stay sitting.</li><li>Pull three.</li><li>Tear.</li><li>Fold, fold.</li><li>Reach back.</li><li>Wipe, front to back.</li><li>Look.</li><li>Drop.</li><li>Again, until it&#x27;s white.</li><li>Stand up.</li><li>Flush.</li><li>Wash.</li></ol><p class="tip"><b>Your part:</b> Three squares, folded into a pad, front to back. He looks at the paper and goes again until it is white.</p></div><div class="sk"><a class="skh" href="fresh.html"><img src="thumbs/fresh.jpg" alt="" width="160" height="90" loading="lazy"><span>Fresh finish</span></a>
+<ol class="cue"><li>Underwear up.</li><li>Pants up.</li><li>Flush.</li><li>Water and soap.</li><li>Scrub for twenty.</li><li>Rinse and dry.</li><li>Check your clothes.</li><li>Light off.</li></ol><p class="tip"><b>Your part:</b> Underwear up before trousers. Hands are washed while counting to twenty, before the mirror check.</p></div></div></section><section class="grp"><h3>Going on my own <a href="own.html">open</a></h3><p class="gd">Getting there by himself, on time, and staying dry.</p><div class="sks"><div class="sk"><a class="skh" href="buzzer.html"><img src="thumbs/buzzer.jpg" alt="" width="160" height="90" loading="lazy"><span>Toilet buzzer</span></a>
+<ol class="cue"><li>Buzz means go.</li><li>Stop and go.</li><li>Go by yourself.</li><li>Sit and try.</li><li>Get a star.</li><li>Body alarm? Go too.</li></ol><p class="tip"><b>Your part:</b> When the watch or phone buzzes, say only &quot;Buzz means go.&quot; Then help less over time (see Helping less).</p></div><div class="sk"><a class="skh" href="dry.html"><img src="thumbs/dry.jpg" alt="" width="160" height="90" loading="lazy"><span>Staying dry</span></a>
+<ol class="cue"><li>Check: dry?</li><li>Go early.</li><li>Toilet before going out.</li><li>Accident? Tell and change.</li><li>Stars add up.</li></ol><p class="tip"><b>Your part:</b> Quick dry checks at each toilet time: dry pants earn a star too. Toilet before going out, every time.</p></div></div></section><section class="grp"><h3>Toilets away from home <a href="away.html">open</a></h3><p class="gd">Shops, school, the park: finding the toilet and using a stall.</p><div class="sks"><div class="sk"><a class="skh" href="out.html"><img src="thumbs/out.jpg" alt="" width="160" height="90" loading="lazy"><span>Find the toilet</span></a>
+<ol class="cue"><li>Look for the sign.</li><li>Follow the arrows.</li><li>Ask: where is the toilet?</li><li>Find the right door.</li><li>Pick a green stall.</li></ol><p class="tip"><b>Your part:</b> Find the toilets together when you arrive. He uses the men&#x27;s door or the accessible toilet, and a stall.</p></div><div class="sk"><a class="skh" href="stall.html"><img src="thumbs/stall.jpg" alt="" width="160" height="90" loading="lazy"><span>Stall pro</span></a>
+<ol class="cue"><li>Lock it: red.</li><li>Check the seat.</li><li>Your usual routine.</li><li>Pants up, then flush.</li><li>Hands under the tap.</li><li>Dry your hands.</li><li>Back to your grown-up.</li></ol><p class="tip"><b>Your part:</b> Pants down only inside a locked stall, all the way up before unlocking. Then straight back to his grown-up.</p></div></div></section><section class="grp"><h3>Dressing myself <a href="dressing.html">open</a></h3><p class="gd">Getting dressed alone also makes toilet trips quicker.</p><div class="sks"><div class="sk"><a class="skh" href="dress.html"><img src="thumbs/dress.jpg" alt="" width="160" height="90" loading="lazy"><span>Get dressed</span></a>
+<ol class="cue"><li>Lay it out.</li><li>Tag at the back.</li><li>Sit for trousers.</li><li>Heel on heel.</li><li>Head, arm, arm.</li><li>Inside out? Flip it.</li><li>Smiley shoes.</li><li>Mirror check.</li></ol><p class="tip"><b>Your part:</b> Easy clothes while learning: elastic waists, wide necks, strap shoes. Allow extra time.</p></div><div class="sk"><a class="skh" href="zip.html"><img src="thumbs/zip.jpg" alt="" width="160" height="90" loading="lazy"><span>Zips and buttons</span></a>
+<ol class="cue"><li>Stretch and pull.</li><li>Push the button.</li><li>Zip up slowly.</li><li>Pin in the box.</li><li>Pull and press.</li><li>Practice, no rush.</li></ol><p class="tip"><b>Your part:</b> Practise buttons and zips at a calm time, not when he is bursting to go.</p></div></div></section><section class="grp"><h3>Shower and hygiene <a href="hygiene.html">open</a></h3><p class="gd">Showering alone and staying fresh every day.</p><div class="sks"><div class="sk"><a class="skh" href="shower.html"><img src="thumbs/shower.jpg" alt="" width="160" height="90" loading="lazy"><span>Shower time</span></a>
+<ol class="cue"><li>Get ready.</li><li>Warm, not hot.</li><li>Shampoo, eyes shut.</li><li>Soap, top to bottom.</li><li>Rinse it all off.</li><li>Dry off.</li><li>Clean clothes on.</li></ol><p class="tip"><b>Your part:</b> Water warm, not hot. Stay close at first, then step back a little at a time.</p></div><div class="sk"><a class="skh" href="clean.html"><img src="thumbs/clean.jpg" alt="" width="160" height="90" loading="lazy"><span>Fresh every day</span></a>
+<ol class="cue"><li>Deodorant.</li><li>Clean every day.</li><li>Brush your hair.</li><li>Short, clean nails.</li><li>Fresh check.</li></ol><p class="tip"><b>Your part:</b> Deodorant, clean underwear and socks every day. A quick fresh check, not a telling-off.</p></div></div></section><section class="grp"><h3>Morning and bedtime <a href="day.html">open</a></h3><p class="gd">Two daily routines, each with a toilet trip.</p><div class="sks"><div class="sk"><a class="skh" href="morning.html"><img src="thumbs/morning.jpg" alt="" width="160" height="90" loading="lazy"><span>Morning routine</span></a>
+<ol class="cue"><li>Alarm: up you get.</li><li>Toilet first.</li><li>Wash your face.</li><li>Get dressed.</li><li>Breakfast.</li><li>Brush your teeth.</li><li>Check your schedule.</li></ol><p class="tip"><b>Your part:</b> Point to the picture schedule instead of saying the next step. Toilet first, every morning.</p></div><div class="sk"><a class="skh" href="bedtime.html"><img src="thumbs/bedtime.jpg" alt="" width="160" height="90" loading="lazy"><span>Bedtime routine</span></a>
+<ol class="cue"><li>Screens off.</li><li>Pyjamas on.</li><li>Brush your teeth.</li><li>Last toilet trip.</li><li>Lay out tomorrow.</li><li>Lights out.</li></ol><p class="tip"><b>Your part:</b> Last toilet trip comes after teeth, right before bed.</p></div></div></section><section class="grp"><h3>Tricky moments <a href="tricky.html">open</a></h3><p class="gd">Social stories for asking in class, accidents, busy toilets, illness and trips.</p><div class="sks"><div class="sk"><a class="skh" href="ask.html"><img src="thumbs/ask.jpg" alt="" width="160" height="90" loading="lazy"><span>Asking to go</span></a>
+<ol class="cue"><li>Don&#x27;t wait.</li><li>Hand up.</li><li>Ask, or show your card.</li><li>Can&#x27;t wait? Say: it&#x27;s urgent.</li><li>Go, then come straight back.</li></ol><p class="tip"><b>Your part:</b> He may always go when he asks. &quot;It&#x27;s urgent&quot; means go now, no questions.</p></div><div class="sk"><a class="skh" href="oops.html"><img src="thumbs/oops.jpg" alt="" width="160" height="90" loading="lazy"><span>After an accident</span></a>
+<ol class="cue"><li>Breathe.</li><li>Tell a grown-up.</li><li>Get your bag.</li><li>Change in the toilet.</li><li>Bag it, wash hands.</li><li>Back to class.</li></ol><p class="tip"><b>Your part:</b> Calm, brief and private. He gets his spare clothes bag and changes in a locked toilet.</p></div><div class="sk"><a class="skh" href="busy.html"><img src="thumbs/busy.jpg" alt="" width="160" height="90" loading="lazy"><span>Busy toilets</span></a>
+<ol class="cue"><li>Join the end of the line.</li><li>Wait for green.</li><li>Noisy? Ear defenders.</li><li>Knock? Someone&#x27;s in here.</li><li>Too much? Ask for a quiet one.</li><li>Back to your grown-up.</li></ol><p class="tip"><b>Your part:</b> A quieter toilet (often the accessible one) is a good plan, not a failure. Ear defenders help.</p></div><div class="sk"><a class="skh" href="trip.html"><img src="thumbs/trip.jpg" alt="" width="160" height="90" loading="lazy"><span>Ill or travelling</span></a>
+<ol class="cue"><li>Ill? Go straight away.</li><li>Tell a grown-up.</li><li>Wash well, sip water.</li><li>Toilet before the trip.</li><li>Tell early on the way.</li><li>Tiny toilet? Hold the rail.</li></ol><p class="tip"><b>Your part:</b> Toilet before every trip. Teach &quot;I need the toilet soon&quot; so he tells you early.</p></div></div></section>
+
+<h2 id="play">Play-along lessons and star charts</h2>
+<div class="box"><h3>Watching a lesson together</h3><ul>
+<li>Watch at a calm time, with the sound on. Repeats are how it sinks in.</li>
+<li>Each cartoon stops a few times for Rollie's question. He taps the right picture to earn a star. If he picks a wrong one, Rollie says "Try again", with no penalty. Let him answer himself; point only if he is stuck.</li>
+<li>Under each cartoon there is a game: put the steps in order. It is a good check before a real toilet visit.</li>
+<li>Right before a real toilet visit, replay the step he finds hardest, then do it for real straight away.</li>
+<li>Stars and "Watched" ticks are saved on the device he uses. They do not travel between home and school devices, so share progress with the log.</li>
+</ul></div>
+<div class="box"><h3>The star chart</h3><ul>
+<li>Use the <a href="own-chart.html">star chart</a> on a tablet, or print it. On screen: tap once for a toilet success, twice for a gold star, a third time to clear.</li>
+<li><b>A star</b> for each time he uses the toilet. <b>A gold star</b> when he went without any reminder from a person. A star for dry pants at dry checks too.</li>
+<li>Praise within a few seconds, naming what he did: "You went on your own! Pro move!"</li>
+<li>He picks a prize for a set number of stars (start with 5 to 10). At school, agree whether school stars count toward the home prize, and send the count home in the log.</li>
+<li>Never take stars away. Accidents just don't earn one.</li>
+</ul></div>
+
+<h2 id="school" class="pb">The school arrangements</h2>
+<div class="box"><h3>The "It's urgent" agreement</h3><ul>
+<li>He may <b>always</b> go when he asks, and asking is praised. Many accidents at school happen because a pupil is afraid to ask, or is told to wait.</li>
+<li>He asks with his hand up: "May I go to the toilet, please?" Or he puts his toilet card on the desk, so he doesn't have to speak in front of the class.</li>
+<li>If the answer is "just a minute", he can wait a little. If he says <b>"I need to go now. It's urgent."</b>, he goes straight away, with no questions.</li>
+<li>He uses the agreed toilet and walks straight back to class afterwards.</li>
+<li>Tell every adult who teaches him, including supply staff, and the lunch and break-time staff.</li>
+</ul></div>
+<div class="box"><h3>The spare clothes bag</h3><p>A named bag that stays at school, in an agreed place he can reach. Refill it the same day it comes home.</p>
+<div class="bag"><div><span class="tk"></span>Clean underwear</div><div><span class="tk"></span>Clean trousers</div><div><span class="tk"></span>Clean socks</div><div><span class="tk"></span>Wipes</div><div><span class="tk"></span>Two plastic bags for wet clothes</div><div><span class="tk"></span>The "I had an accident" card</div></div></div>
+<div class="box"><h3>Our agreement (fill in together)</h3><div class="fill"><span>His words for pee and poop</span><i></i></div><div class="fill"><span>How he asks (words, card, sign)</span><i></i></div><div class="fill"><span>His toilet times at school</span><i></i></div><div class="fill"><span>Toilet he uses at school</span><i></i></div><div class="fill"><span>Adults he can tell (one or two)</span><i></i></div><div class="fill"><span>Where his spare clothes bag is kept</span><i></i></div><div class="fill"><span>Who refills the bag, and when</span><i></i></div><div class="fill"><span>How far he goes alone now (Helping less, step 1 to 5)</span><i></i></div><div class="fill"><span>Who to call if there is a worry</span><i></i></div></div>
+
+<h2 id="oops">When an accident happens</h2>
+<div class="box"><ol>
+<li><b>Stay calm.</b> Quiet voice, few words: "Thank you for telling me. You had an accident. Let's get changed."</li>
+<li><b>Keep it private.</b> Speak to him quietly, away from other pupils. Don't announce it or explain it to the class.</li>
+<li><b>Spare clothes bag.</b> He takes it to the agreed toilet, locks the door, takes off the wet clothes, cleans his skin with wipes and puts on clean clothes. Help as much as he needs, then hand over one step at a time.</li>
+<li><b>Bag and wash.</b> Wet clothes go in the plastic bag, tied up tight. He washes his hands.</li>
+<li><b>Back to normal.</b> He goes back to class or the activity. If he wants, a short "Next time, try to go a little earlier." Then move on.</li>
+<li><b>Write it down.</b> Time, what was happening, and whether the bag needs refilling, in the log.</li>
+</ol></div>
+<div class="do"><div class="y"><h3>Do</h3><ul><li>Praise him for telling you.</li><li>Give him a private way to tell: a quiet word or the card.</li><li>Treat it like any small spill: fix it and move on.</li></ul></div>
+<div class="n"><h3>Don't</h3><ul><li>Scold, tease, sigh or lecture.</li><li>Take away stars, play time or rewards.</li><li>Make a big fuss, even a kind one.</li><li>Talk about it in front of others.</li></ul></div></div>
+<p>Hiding accidents usually comes from fear of the reaction. The <a href="oops.html">After an accident</a> story tells him he is not in trouble; make sure that is true everywhere.</p>
+
+<h2 id="dignity">Privacy and dignity</h2>
+<div class="box"><ul>
+<li>The bathroom is a private place. Knock and wait before going in. Door closed, and in public toilets the stall door locked.</li>
+<li>Pants down only inside a locked stall. Pants all the way up before unlocking. He uses a stall, not a urinal, while learning.</li>
+<li>Name body parts plainly and without fuss. Use the words his family uses.</li>
+<li>At school, follow the school's intimate care policy. Where possible, a man helps with personal care in the men's toilets; the accessible toilet is fine for changing.</li>
+<li>Keep logs and notes in a closed folder or his bag, not on display. Talk about progress with him, not over his head.</li>
+</ul></div>
+
+<h2 id="doctor">When to get medical advice</h2>
+<div class="box"><ul>
+<li>Poops are hard, painful, or less than every 2 to 3 days. Constipation is a very common hidden cause of accidents.</li>
+<li>Peeing hurts, is very frequent, smells strong, or there is blood.</li>
+<li>He was doing well and suddenly has many accidents.</li>
+<li>With a tummy bug: he can't keep drinks down, has a high fever, blood in his poo, or is very sleepy.</li>
+</ul><p><small>Night-time dryness develops separately and usually later. This guide is for the daytime.</small></p></div>
+
+<div id="quick"></div><div class="qcpage"><div class="qc">
+<h2>Quick card: same words, same steps</h2>
+<p>Keep this by the toilet, in the classroom and in his bag. Everyone who helps him uses these words.</p>
+<div class="qcg"><div>
+<h3>Toilet times</h3><ul><li>When he wakes up, 20 to 30 minutes after meals, before going out, before bed.</li><li>In between: every 60 to 90 minutes, when his buzzer goes.</li><li>About 3 minutes on the toilet. Nothing came? That's okay, he tried.</li></ul>
+<h3>Words we say</h3><ul>
+<li>Buzzer: <span class="say">"Buzz means go."</span></li>
+<li>His signs: <span class="say">"Body alarm. Toilet time."</span></li>
+<li>He went alone: <span class="say">"You went on your own! Pro move!"</span></li></ul>
+<h3>Words he may use</h3><ul>
+<li class="say">"I need the toilet."</li><li class="say">"May I go to the toilet, please?"</li><li class="say">"I need to go now. It's urgent."</li><li class="say">"I had an accident."</li><li class="say">"My tummy hurts."</li></ul>
+</div><div>
+<h3>"It's urgent" means go now</h3><ul><li>He may always go when he asks. Never make him wait when he says it's urgent.</li><li>A toilet card on the desk counts as asking.</li></ul>
+<h3>After an accident</h3><ul><li>Calm, quiet, private: <span class="say">"Thank you for telling me. Let's get changed."</span></li><li>Spare clothes bag, locked toilet, he does as much as he can.</li><li>Wet clothes in a tied bag. Wash hands. Back to class.</li><li>No scolding, no fuss, no taking stars away. Write it in the log.</li></ul>
+<h3>Help less, one step at a time</h3><ul><li>Walk with him, then behind him, then point, then a card, then nothing.</li><li>Praise fast. A star for each toilet success, gold when he went without a reminder.</li></ul>
+</div></div>
+<h3>The routine, in Rollie's words</h3><p class="rt"><span>Feel the alarm</span> · <span>Pause</span> · <span>Say it</span> · <span>Walk there</span> · <span>Light on, door shut</span> · <span>Lid up</span> · <span>Turn around</span> · <span>Pants to your knees</span> · <span>Sit all the way back</span> · <span>Feet on the stool</span> · <span>Point it down</span> · <span>Relax</span> · <span>Let the pee out</span> · <span>Stay sitting</span> · <span>Pull three</span> · <span>Fold, fold</span> · <span>Wipe, front to back</span> · <span>Again, until it&#x27;s white</span> · <span>Underwear up</span> · <span>Pants up</span> · <span>Flush</span> · <span>Water and soap</span> · <span>Scrub for twenty</span> · <span>Rinse and dry</span> · <span>Check your clothes</span> · <span>Light off</span></p>
+</div></div>
+
+<div class="logpage" id="log"><h2>Home-school log &nbsp;<small style="font-weight:600">Week of ______________ &nbsp; Helping less step: ____ &nbsp; Stars this week: ____</small></h2>
+<p style="margin:2px 0 6px">This sheet travels in his bag every day. School fills in the day, home reads it and adds a note. Keep it private.</p>
+<table class="tb log"><thead><tr><th></th><th>Toilet trips<br><small>tally, ★ = on his own</small></th><th>Dry checks<br><small>dry ✓ / wet ✗</small></th><th>Accidents<br><small>time and what was happening</small></th><th>Spare bag<br><small>used? needs refill?</small></th><th>What went well</th><th>Note from school</th><th>Note from home</th></tr></thead><tbody><tr><th>Mon</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>Tue</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>Wed</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>Thu</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>Fri</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>Sat</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>Sun</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+</div></header>
+<script>document.querySelectorAll('[data-only]').forEach(b=>b.onclick=()=>{const c='only-'+b.dataset.only;document.body.classList.add(c);print();document.body.classList.remove(c)})</script>
+<script src="personal.js"></script>
+<script>try{const d=JSON.parse(localStorage.getItem('jay-done')||'{}');document.querySelectorAll('.card[data-id]').forEach(c=>{if(d[c.dataset.id])c.querySelector('.done').hidden=false})}catch(e){}</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+<script>
+(function(){const b=document.getElementById('inst'),tip=document.getElementById('instTip');let ev=null;
+const standalone=matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone;
+if(standalone)return;
+const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua),wx=/MicroMessenger/i.test(ua);
+if(wx){tip.hidden=false;tip.textContent='To install: tap ··· at the top right, choose "Open in browser", then tap Install app.';return}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});
+window.addEventListener('appinstalled',()=>{b.hidden=true;tip.hidden=false;tip.textContent='Installed! Open "Jay" from your home screen.'});
+b.onclick=async()=>{if(ev){ev.prompt();await ev.userChoice.catch(()=>{});ev=null;b.hidden=true}else{tip.hidden=false;tip.textContent=ios?'Tap the Share button (square with an arrow), then "Add to Home Screen".':'Open the browser menu (⋮) and choose "Install app" or "Add to Home screen".'}};
+if(ios){b.hidden=false}
+setTimeout(()=>{if(!ev&&!ios&&/Android/.test(ua))b.hidden=false},4000);
+})();
+</script>
+</body>
+</html>
