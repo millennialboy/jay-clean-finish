@@ -450,6 +450,68 @@ function recapScene(o){return{key:o.key||'You did it!',label:'Done',build(root,b
  const x0=600-(per-1)*(W+12)/2;
  return t=>{drawRoom(t);op(panel,pp.o);RC.forEach((g2,k)=>{const row=k<per?0:1,col=row?k-per:k;setT(g2,`translate(${x0+col*(W+12)} ${n>per?(row?250:130):130}) scale(${rs[k].s})`)});if(SD)SD.draw(t);C.draw()}}}}
 
+/* ---------- tricky moments (shared by the social-story lessons) ---------- */
+/* a classroom: window, whiteboard, clock. Desks (desk()) and classmates (kid()) go on top */
+function classroomBG(){
+ let boards='';for(let y=740;y<900;y+=40)boards+=`<line x1="0" y1="${y}" x2="1600" y2="${y}"/>`;
+ return `<rect width="1600" height="900" fill="#fdf1dc"/><rect y="560" width="1600" height="160" fill="#f6e2c2"/><rect y="552" width="1600" height="12" fill="#fff"/>
+ <rect y="720" width="1600" height="180" fill="#c9a37b"/><g stroke="rgba(110,60,20,.12)" stroke-width="3">${boards}</g><rect y="712" width="1600" height="14" fill="#fff"/>
+ <g transform="translate(50 120)"><rect width="240" height="280" rx="12" fill="#fff"/><rect x="14" y="14" width="212" height="252" rx="6" fill="url(#gGlass)"/><path d="M120 14V266M14 140H226" stroke="#fff" stroke-width="9"/></g>
+ <g transform="translate(420 90)"><rect width="700" height="310" rx="14" fill="#9fb0bb"/><rect x="14" y="14" width="672" height="282" rx="8" fill="#fff"/><rect x="40" y="300" width="620" height="14" rx="6" fill="#9fb0bb"/><rect x="420" y="290" width="60" height="12" rx="5" fill="#2563eb"/><rect x="500" y="290" width="60" height="12" rx="5" fill="#d64045"/>
+  ${tx(220,150,88,'2 + 3 = 5','#2563eb',800)}${tx(520,120,40,'Monday','#3fae7c',700)}<path d="M450 200 Q520 170 600 210 T 640 250" stroke="#ff7a45" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="520" cy="240" r="22" fill="#ffc928"/></g>
+ <g transform="translate(355 150) scale(.75)"><circle r="62" fill="#fff" stroke="#2563eb" stroke-width="10"/><path d="M0 0 V-38 M0 0 L28 14" stroke="#11313a" stroke-width="9" stroke-linecap="round"/><circle r="7" fill="#11313a"/></g>
+ <g transform="translate(1460 300)"><rect x="-80" width="160" height="260" rx="10" fill="#b5835a"/>${[0,1,2].map(k=>`<rect x="-66" y="${20+k*80}" width="132" height="60" rx="4" fill="#c99566"/>`).join('')}${[0,1,2,3,4].map(k=>`<rect x="${-60+k*24}" y="30" width="18" height="50" rx="3" fill="${['#d64045','#2563eb','#3fae7c','#ffc928','#8a5cf6'][k]}"/>`).join('')}</g>`;
+}
+/* the front of a school desk (drawn after the child, so it hides the legs) */
+function desk(x,y=560,w=320){return `<g transform="translate(${x} ${y})"><rect x="0" y="0" width="${w}" height="24" rx="8" fill="#e0b27e"/><rect x="0" y="18" width="${w}" height="10" fill="rgba(80,40,10,.15)"/><rect x="14" y="24" width="18" height="${720-y-24}" rx="6" fill="#8aa0ad"/><rect x="${w-32}" y="24" width="18" height="${720-y-24}" rx="6" fill="#8aa0ad"/><rect x="30" y="-12" width="120" height="14" rx="3" fill="#fff"/><rect x="40" y="-22" width="90" height="12" rx="3" fill="#7fc8ea"/></g>`}
+/* a classmate seen from the side at a desk: simple shapes, no face detail */
+function kid(x,y=560,top='#3fae7c',hair='#2a1a10',skin='#e8b48a'){return `<g transform="translate(${x} ${y})"><rect x="-40" y="-150" width="80" height="150" rx="34" fill="${top}"/><circle cx="0" cy="-196" r="50" fill="${skin}"/><path d="M-52 -196 Q-56 -256 0 -254 Q50 -252 50 -214 Q20 -232 -16 -226 Q-40 -220 -52 -196Z" fill="${hair}"/><circle cx="26" cy="-198" r="6" fill="#24313b"/><path d="M14 -170 Q26 -164 36 -172" stroke="#7a2e2a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M20 -110 L110 -40" stroke="${top}" stroke-width="30" stroke-linecap="round"/></g>`}
+/* ear defenders on Jay's head; returns the group (set its opacity) */
+function earDefenders(J){const h=J.g.querySelector('.j-head');const g=document.createElementNS(NS,'g');
+ g.innerHTML='<path d="M-84 -62 C-100 -170 30 -200 58 -142" stroke="#2b2f38" stroke-width="16" fill="none" stroke-linecap="round"/><ellipse cx="-74" cy="-58" rx="30" ry="38" fill="#ff7a45" stroke="#2b2f38" stroke-width="6"/><ellipse cx="-80" cy="-58" rx="12" ry="20" fill="rgba(0,0,0,.15)"/>';
+ h.appendChild(g);return g}
+/* a car on the road, cut away so Jay shows through the back window and a grown-up through the front.
+   carScene(root,{jay,adult}) -> {J,P,S,draw}; S.v = road speed, S.sign = 0..1 motorway sign slides in */
+function carScene(root,o={}){
+ root.innerHTML=`<rect width="1600" height="900" fill="#bfe6ff"/><circle cx="1380" cy="140" r="70" fill="#ffe27a"/>
+ <path d="M0 560 Q200 470 420 540 T 860 520 T 1300 540 T 1600 520 V700 H0Z" fill="#9ad8a0"/><rect y="700" width="1600" height="200" fill="#5b6470"/><rect y="700" width="1600" height="10" fill="#7e8794"/>`;
+ const far=addG(root,'');let trees='';for(let k=0;k<8;k++)trees+=`<g transform="translate(${k*260} 0)"><rect x="-8" y="560" width="16" height="70" fill="#8a5a33"/><circle cy="540" r="46" fill="#3fae7c"/><circle cx="-24" cy="560" r="30" fill="#36a070"/></g>`;far.innerHTML=trees;
+ const lines=addG(root,Array.from({length:10},(_,k)=>`<rect x="${k*220}" y="820" width="120" height="14" rx="6" fill="#fff"/>`).join(''));
+ const sign=addG(root,`<rect x="-6" y="380" width="14" height="330" fill="#9aa6b2"/><rect x="-170" y="230" width="340" height="170" rx="16" fill="#1f8f4e" stroke="#fff" stroke-width="6"/>${tx(0,290,40,'SERVICES','#fff',800)}<g transform="translate(-90 352) scale(.5)">${toiletIcon(1,'#fff')}</g>${tx(50,368,34,'1 mile','#fff',700)}`);
+ const P=person(root,Object.assign({x:960,y:770,s:.5,f:1,badge:0,shirt:'#8a5cf6',hair:'#1b1410',talk:1},o.adult||{}));
+ const J=jay(root,Object.assign({x:560,y:620,s:.7,f:1,th:0,sh:88,pu:1,ua:-30,fa:-50,mouth:'smile'},o.jay||{}));
+ const body=addG(root,`<path fill-rule="evenodd" fill="#e5484d" d="M180 768 L180 570 Q190 520 250 512 L400 500 Q470 300 560 292 L1060 292 Q1150 300 1240 492 L1390 520 Q1440 532 1440 600 L1440 720 Z M450 500 L545 316 L790 316 L790 500 Z M820 500 L820 316 L1040 316 Q1100 320 1190 500 Z"/>
+  <path d="M180 640 H1440" stroke="rgba(0,0,0,.12)" stroke-width="6"/><path d="M800 300 V700" stroke="rgba(0,0,0,.18)" stroke-width="6"/><rect x="700" y="560" width="60" height="12" rx="6" fill="#fff" opacity=".7"/><rect x="1080" y="560" width="60" height="12" rx="6" fill="#fff" opacity=".7"/>
+  <rect x="1400" y="560" width="44" height="30" rx="8" fill="#ffe27a"/><rect x="176" y="560" width="30" height="30" rx="8" fill="#ff9e9e"/>`);
+ const wh=addG(root,[380,1240].map(x=>`<g transform="translate(${x} 724)"><circle r="76" fill="#2b2f38"/><circle r="38" fill="#cfd8de"/><g class="sp"><path d="M-34 0 H34 M0 -34 V34" stroke="#9aa6b2" stroke-width="8"/></g></g>`).join(''));const SP=[...wh.querySelectorAll('.sp')];
+ const S={v:1,sign:0,dist:0,bump:1};let lt=null;
+ const draw=t=>{const dt=lt===null?0:Math.min(.05,Math.max(0,t-lt));lt=t;S.dist+=dt*S.v;const d=S.dist;
+  setT(far,`translate(${-((d*160)%260)} 0)`);setT(lines,`translate(${-((d*700)%220)} 0)`);SP.forEach(s=>setT(s,`rotate(${-d*400})`));
+  setT(sign,`translate(${1900-S.sign*560} 0)`);
+  const bb=RM?0:Math.sin(t*14)*2*S.v*S.bump;setT(body,`translate(0 ${bb})`);J.y=(o.jay&&o.jay.y||620)+bb;P.y=770+bb;P.draw(t);J.draw(t)};
+ return{J,P,S,draw};
+}
+/* the tiny toilet on a train: metal walls, a rail, a window with fields rushing by. The whole room sways (S.sway) */
+function trainLoo(root,o={}){
+ const wrap=addG(root,'');
+ wrap.innerHTML=`<rect x="-100" y="-100" width="1800" height="1100" fill="#cfd8de"/>
+ <g transform="translate(160 120)"><rect width="420" height="260" rx="40" fill="#9aa6b2"/><rect x="18" y="18" width="384" height="224" rx="30" fill="#bfe6ff"/><g class="fields" clip-path="url(#trW)"></g></g>
+ <defs><clipPath id="trW"><rect x="18" y="18" width="384" height="224" rx="30"/></clipPath></defs>
+ <rect y="760" width="1600" height="140" fill="#8a96a2"/><rect y="752" width="1600" height="10" fill="#6f7c88"/>
+ <path d="M120 480 H360" stroke="url(#gChrome)" stroke-width="22" stroke-linecap="round"/><rect x="130" y="470" width="16" height="40" rx="6" fill="#aab6bf"/><rect x="334" y="470" width="16" height="40" rx="6" fill="#aab6bf"/>
+ <g><rect x="1180" y="100" width="300" height="660" rx="10" fill="#aab6bf"/><rect x="1180" y="100" width="30" height="660" fill="rgba(0,0,0,.08)"/><rect x="1230" y="420" width="16" height="70" rx="8" fill="#dfe6ea"/>
+ <rect x="1226" y="330" width="90" height="44" rx="10" fill="#22313a"/><rect class="lockInd" x="1234" y="337" width="74" height="30" rx="7" fill="#3fbf6a"/><rect class="lockBolt" x="1236" y="344" width="30" height="16" rx="5" fill="#dfe6ea"/></g>
+ <g transform="translate(500 380)"><rect x="-26" y="-60" width="52" height="40" rx="8" fill="#9aa6b2"/><path d="M-60 -20 H60 V0 H-60Z" fill="#dfe6ea"/>${tx(0,-30,22,'FLUSH','#fff',800)}</g>`+toiletSVG();
+ const lidG=document.createElementNS(NS,'g');wrap.appendChild(lidG);lidG.innerHTML=lidSVG();const lid=lidG.firstChild;
+ const fields=wrap.querySelector('.fields');fields.innerHTML=`<g class="fl">${Array.from({length:6},(_,k)=>`<path d="M${k*200} 242 L${k*200+60} 150 L${k*200+130} 242Z" fill="#9ad8a0"/><rect x="${k*200+150}" y="190" width="10" height="52" fill="#8a5a33"/><circle cx="${k*200+155}" cy="180" r="24" fill="#3fae7c"/>`).join('')}</g>`;const FL=fields.firstChild;
+ const ind=wrap.querySelector('.lockInd'),bolt=wrap.querySelector('.lockBolt');
+ const J=jay(wrap,Object.assign({x:820,...STAND,f:-1,mouth:'smile'},o.j||{}));
+ const L={lock:0,a:-7};const S={sway:1};
+ const draw=t=>{setT(wrap,`rotate(${RM?0:Math.sin(t*2.2)*1.2*S.sway} 800 800) translate(${RM?0:Math.sin(t*3.1)*6*S.sway} 0)`);setT(FL,`translate(${-((t*260)%200)} 0)`);
+  ind.setAttribute('fill',L.lock>.5?'#e5484d':'#3fbf6a');bolt.setAttribute('x',1236+L.lock*36);setT(lid,`translate(494 570) rotate(${L.a})`);J.draw(t)};
+ return{J,L,S,draw,wrap};
+}
+
 /* ---------- audio ---------- */
 let ctx=null,bufs={},envs={},musicBuf=null,vbus,an,abuf,mbus,sbus,musicOn=true,live=[],voiceActive=0,waterNode=null,vlist=[];
 const now=()=>REC?renderT:ctx.currentTime;
@@ -502,6 +564,7 @@ function sfx(n){if(!ctx||(!REC&&ctx.state!=='running'))return;
  if(n==='dryer'){nz(2.4,'bandpass',700,900,.55,0,.6);nz(2.4,'lowpass',400,300,.5,0,.7)}
  if(n==='bigflush'){nz(1.2,'lowpass',3000,800,1,0,.7);nz(2.6,'lowpass',2000,300,.9,.2,.8);tone(90,50,.8,'sine',.6)}
  if(n==='buzz'){[0,.25].forEach(d=>tone(150,150,.18,'sawtooth',.18,d))}
+ if(n==='knock'){[0,.2,.4].forEach(d=>{tone(170,110,.09,'triangle',.6,d);nz(.06,'lowpass',900,400,.35,d)})}
 }
 function sfxLive(n){if(playing||REC)sfx(n)}
 function caption(t){$('cap').textContent=t}
@@ -586,7 +649,7 @@ const icons=(()=>{const ic=(bg,b)=>`<svg viewBox="-34 0 268 150" aria-hidden="tr
  shoes:ic('#eef1f4',`<path d="M30 110 Q32 80 60 78 L80 84 Q96 96 100 110Z" fill="#d64045"/><path d="M100 110 Q102 80 130 78 L150 84 Q166 96 170 110Z" fill="#d64045"/><rect x="28" y="108" width="74" height="10" rx="4" fill="#fff"/><rect x="98" y="108" width="74" height="10" rx="4" fill="#fff"/>`),
  tooth:ic('#e8f6ff',`<path d="M70 40 Q100 26 130 40 Q140 70 128 100 Q122 126 114 126 Q108 100 100 100 Q92 100 86 126 Q78 126 72 100 Q60 70 70 40Z" fill="#fff" stroke="#9fb7c0" stroke-width="5"/>`),
  hold:ic('#fde8e8',`<circle cx="100" cy="75" r="52" fill="#ffd36b"/><path d="M80 62 l10 6 M120 62 l-10 6" stroke="#11313a" stroke-width="7" stroke-linecap="round"/><path d="M82 100 H118" stroke="#11313a" stroke-width="7" stroke-linecap="round"/><path d="M40 30 q6 10 0 20 M160 30 q-6 10 0 20" stroke="#57b0ff" stroke-width="6" fill="none"/>`)}})();
-const K={NS,$,dur,capOf,clamp,E,RM,PORC,bathBG,closeBG,toiletSVG,lidSVG,padSVG,handUp,handG,tx,setT,op,blinkAt,addG,chip,check,cross,jay,rollie,sudsy,room,sinkBG,confetti,lounge,hallBG,toiletIcon,introScene,recapScene,manIcon,womanIcon,wheelIcon,arrowIcon,toiletSign,mallBG,corridorBG,restroomBG,stallBG,rollieInset,bubble,person,bedroomBG,brushFace,icons,get talk(){return talkAmp},STAND,SEAT,sfx,sfxLive,get sceneT(){return sceneT}};
+const K={NS,$,dur,capOf,clamp,E,RM,PORC,bathBG,closeBG,toiletSVG,lidSVG,padSVG,handUp,handG,tx,setT,op,blinkAt,addG,chip,check,cross,jay,rollie,sudsy,room,sinkBG,confetti,lounge,hallBG,toiletIcon,introScene,recapScene,manIcon,womanIcon,wheelIcon,arrowIcon,toiletSign,mallBG,corridorBG,restroomBG,stallBG,rollieInset,bubble,person,bedroomBG,brushFace,icons,classroomBG,desk,kid,earDefenders,carScene,trainLoo,get talk(){return talkAmp},STAND,SEAT,sfx,sfxLive,get sceneT(){return sceneT}};
 const scenes=L.scenes(K);
 const NSTEP=scenes.length-2;
 const svgRoot=$('root');let cur=0,inst=null,gT=0,lastF=0,started=false,earned=false;

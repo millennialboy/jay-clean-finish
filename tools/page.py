@@ -12,7 +12,7 @@ PANEL='''<div class="me" data-personal>
  <div class="row"><button class="me-go">Record the name</button><button class="me-play" hidden>Play</button><button class="me-del" hidden>Delete</button></div>
  <p class="me-st" aria-live="polite"></p></details>
 </div>'''
-INTERACTIVE={'alarm','sit','go','wiping','fresh','buzzer','dry','out','stall','dress','zip','shower','clean','morning','bedtime'}
+INTERACTIVE={'alarm','sit','go','wiping','fresh','buzzer','dry','out','stall','dress','zip','shower','clean','morning','bedtime','ask','oops','busy','trip'}
 PLAYNOTE='<div class="play-note"><b>New: play along!</b> Press Watch. Rollie stops the cartoon a few times and asks a question: tap the right picture to earn a star. After the cartoon, scroll down to <a href="#order">Put the steps in order</a>. Tip: open <b>Make it yours</b> under the cartoon and record your child&#39;s name, and Rollie will say it.</div>'
 EXTRA_CSS='''.me{margin:6px 0 10px}.me .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
 .me-lead{margin:4px 0;color:var(--soft)}.me-name{font:inherit;font-size:18px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;min-width:220px}
@@ -65,12 +65,14 @@ AWAY=[('out','Find the toilet','Signs, arrows, asking for help, the right door')
 DRESS=[('dress','Get dressed','Order, tags, trousers, socks, inside out, shoes'),('zip','Zips and buttons','Elastic, buttons, zips, hoodie zips, straps')]
 HYG=[('shower','Shower time','Getting ready, warm water, shampoo, soap top to bottom, drying'),('clean','Fresh every day','Deodorant, clean underwear and socks, hair, nails')]
 DAY=[('morning','Morning routine','Alarm, toilet, face, dressed, breakfast, teeth, bag'),('bedtime','Bedtime routine','Screens off, pyjamas, teeth, last toilet, clothes ready, lights out')]
+TRICKY=[('ask','Asking to go','Needing the toilet in class: hand up, ask, urgent, straight back'),('oops','After an accident','Breathe, tell a trusted grown-up, spare bag, change, back to class'),('busy','Busy toilets','Queues, red locks, noise, knocks on the door, a quieter toilet'),('trip','Ill or travelling','Tummy bugs, telling a grown-up, before and during a trip, train toilets')]
 SERIES={'routine':dict(hub='routine.html',name="Jay's toilet routine",parts=PARTS,extras=[]),
         'own':dict(hub='own.html',name='Going on my own',parts=OWN,extras=[('own-plan.html','Parent plan'),('own-chart.html','Star chart')]),
         'away':dict(hub='away.html',name='Toilets away from home',parts=AWAY,extras=[('away-cards.html','Cards and checklist')]),
         'dressing':dict(hub='dressing.html',name='Dressing myself',parts=DRESS,extras=[('dress-chart.html','Dressing checklist')]),
         'hygiene':dict(hub='hygiene.html',name='Shower and hygiene',parts=HYG,extras=[('hygiene-chart.html','Shower steps and fresh chart')]),
-        'day':dict(hub='day.html',name='Morning and bedtime',parts=DAY,extras=[('day-chart.html','Picture schedules')])}
+        'day':dict(hub='day.html',name='Morning and bedtime',parts=DAY,extras=[('day-chart.html','Picture schedules')]),
+        'tricky':dict(hub='tricky.html',name='Tricky moments',parts=TRICKY,extras=[('tricky-stories.html','Stories and cards to print')])}
 def group(cur):
     for k,v in SERIES.items():
         if cur in [p[0] for p in v['parts']] or cur in [e[0] for e in v['extras']]: return v
@@ -452,6 +454,84 @@ GUIDES['bedtime']=dict(title="Jay's bedtime routine",blurb="A short cartoon abou
    </ul>
    <div class="guess"><h3><span class="tag">Guess</span>What this part assumes</h3><ul>
     <li>He uses a tablet or games before bed. Swap in whatever screen he uses.</li>
+   </ul></div></div></div>""")
+GUIDES['ask']=dict(title="Jay asks to go",blurb="A social story about needing the toilet in the middle of a lesson: don't wait, hand up, ask or show a toilet card, say when it is urgent, then go and come straight back.",
+ chartnote="Share this with his teacher, and keep a copy in his school bag.",
+ guide=f"""<div class="cols"><div>
+   <h3>How to use it</h3><ul>{COMMON_USE}</ul>
+   <h3>Talk to school first</h3><ul>
+    <li>Agree with his teacher that he may <b>always</b> go when he asks, and that asking is praised. Many accidents at school happen because a child is afraid to ask, or is told to wait.</li>
+    <li>Ask for a simple signal or a toilet card he can put on the desk, so he doesn't have to speak in front of the class.</li>
+    <li>Agree on which toilet he uses and that he goes straight back afterwards.</li>
+   </ul></div><div>
+   <h3>Practise at home</h3><ul>
+    <li>Role-play a lesson: you are the teacher, he puts his hand up and asks. Then swap roles.</li>
+    <li>Practise "just a minute" too, so a short wait doesn't worry him, and practise saying "It's urgent" when it is.</li>
+    <li>Print the <a href="tricky-stories.html">story and cards</a>. Read the story together the evening before school.</li>
+   </ul>
+   <div class="guess"><h3><span class="tag">Guess</span>What this part assumes</h3><ul>
+    <li>He is in a classroom with a teacher who can give permission. Swap in a teaching assistant or carer if that is who he asks.</li>
+    <li>He can walk to the school toilet on his own. If an adult goes with him, change the last step to "walk with my helper".</li>
+   </ul></div></div></div>""")
+GUIDES['oops']=dict(title="After an accident",blurb="A social story about what to do after a wee or poo accident at school: breathe, tell a trusted grown-up quietly, get the spare clothes bag, change in the toilet, bag the wet clothes, wash hands and go back to class.",
+ chartnote="Keep a copy with his spare clothes bag at school.",
+ guide=f"""<div class="cols"><div>
+   <h3>How to use it</h3><ul>{COMMON_USE}</ul>
+   <h3>The spare clothes bag</h3><ul>
+    <li>A named bag that stays at school: clean underwear, trousers and socks, wipes, and two plastic bags for wet clothes.</li>
+    <li>Agree with school who he tells (one or two named adults), where the bag lives, and which toilet he changes in.</li>
+    <li>Refill it the same day it comes home.</li>
+   </ul></div><div>
+   <h3>The calm response</h3><ul>
+    <li>The story teaches him that he is not in trouble. Make sure that is true at home and at school: a calm, brief, private response, no scolding and no fuss.</li>
+    <li>Praise telling: "Thank you for telling me." Hiding accidents usually comes from fear of the reaction.</li>
+    <li>Give him a private way to tell: a quiet word, or the "I had an accident" card from the <a href="tricky-stories.html">cards page</a>.</li>
+    <li>Help as much as he needs with changing at first, then hand over one step at a time.</li>
+   </ul>
+   <div class="guess"><h3><span class="tag">Guess</span>What this part assumes</h3><ul>
+    <li>He can change his own lower clothes with some help. If not, a trusted adult does it with him in the accessible toilet.</li>
+    <li>Wet clothes go home in a tied plastic bag. Some schools have their own routine. Follow theirs.</li>
+   </ul></div></div></div>""")
+GUIDES['busy']=dict(title="Busy toilets",blurb="A social story about public toilet worries: joining a queue, waiting for a green lock, coping with noise, answering a knock on the door, and asking for a quieter toilet.",
+ chartnote="Look at this in the car before going into a busy place.",
+ guide=f"""<div class="cols"><div>
+   <h3>How to use it</h3><ul>{COMMON_USE}</ul>
+   <h3>Build up slowly</h3><ul>
+    <li>Start with quiet times and quiet places, then go a little busier each time.</li>
+    <li>Practise queuing anywhere: at a shop till, for a slide, for lunch. Point out "end of the line" each time.</li>
+    <li>Practise the words "Someone's in here" at home: knock on the bathroom door, and praise him for answering.</li>
+   </ul></div><div>
+   <h3>Noise</h3><ul>
+    <li>Ear defenders or noise-cancelling headphones in his bag help many learners. Let him wear them before going in.</li>
+    <li>Warn him before a flush or dryer, and point to paper towels as a quieter choice.</li>
+   </ul>
+   <h3>A quieter toilet is fine</h3><ul>
+    <li>The accessible or family toilet is often quieter. Many places let a disabled person and carer use it. Using it is a good plan, not a failure.</li>
+    <li>Holding it in to avoid a busy toilet leads to accidents and constipation. The story says so: his body still needs to go.</li>
+   </ul>
+   <div class="guess"><h3><span class="tag">Guess</span>What this part assumes</h3><ul>
+    <li>He uses a stall, as in <a href="stall.html">Stall pro</a>, not a urinal.</li>
+    <li>He has, or could try, ear defenders. Covering his ears with his hands works too.</li>
+   </ul></div></div></div>""")
+GUIDES['trip']=dict(title="Ill or travelling",blurb="A social story about two times the toilet needs extra planning: a tummy bug (go straight away, tell a grown-up, wash well, sip water) and a trip (toilet first, tell early on the way, tiny wobbly train toilets).",
+ chartnote="Take this on trips, and keep it in mind for poorly days.",
+ guide=f"""<div class="cols"><div>
+   <h3>How to use it</h3><ul>{COMMON_USE}</ul>
+   <h3>Poorly days</h3><ul>
+    <li>With a tummy bug the urge can come suddenly and strongly. Keep him close to a toilet, and expect accidents. They are not a step back.</li>
+    <li>Teach him to tell you "My tummy hurts". Pain words are worth practising when he is well.</li>
+    <li>Handwashing matters more than ever. Watch the <a href="fresh.html">Fresh finish</a> handwashing steps together.</li>
+    <li>Offer small sips of water often. Ask a doctor if he can't keep drinks down, has a high fever, blood in his poo, or is very sleepy.</li>
+   </ul></div><div>
+   <h3>Trips</h3><ul>
+    <li>Toilet stop right before leaving, every time. Plan stops on long drives, about every one and a half to two hours.</li>
+    <li>Teach "I need the toilet soon", so he tells you while there is still time.</li>
+    <li>Train and plane toilets are small, move and flush very loudly. Show him photos or a video first, and go in with him the first time.</li>
+    <li>Pack the spare clothes bag and ear defenders.</li>
+   </ul>
+   <div class="guess"><h3><span class="tag">Guess</span>What this part assumes</h3><ul>
+    <li>You travel by car and sometimes by train or plane. Swap in a bus or coach if that is how you travel.</li>
+    <li>"Runny poop" is the word used for diarrhoea. Use the words your family uses.</li>
    </ul></div></div></div>""")
 if __name__=='__main__':
     for pid,g in GUIDES.items():

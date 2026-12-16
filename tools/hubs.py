@@ -1,7 +1,7 @@
 # Builds index.html (all series), routine.html and own.html (series hubs), own-plan.html and own-chart.html.
 import re,html,sys,os
 sys.path.insert(0,os.path.dirname(__file__))
-from page import PANEL,INTERACTIVE,PARTS,OWN,AWAY,DRESS,HYG,DAY,css,EXTRA_CSS,series
+from page import PANEL,INTERACTIVE,PARTS,OWN,AWAY,DRESS,HYG,DAY,TRICKY,css,EXTRA_CSS,series
 src=open('wiping.html').read()
 inst=re.search(r'(<script>\n\(function\(\)\{const b=document.getElementById\(\'inst\'\).*?</script>)',src,re.S).group(1)
 HEAD='''<!DOCTYPE html>
@@ -65,6 +65,7 @@ write('index.html',"Jay & Rollie toilet lessons","Cartoon lessons that teach toi
 {card('dressing.html','dress','2 cartoons + checklist','Dressing myself','Getting dressed in order, the right way round, plus zips, buttons and straps.',alt=True)}
 {card('hygiene.html','shower','2 cartoons + charts','Shower and hygiene','Showering alone, step by step, and staying fresh every day.')}
 {card('day.html','morning','2 cartoons + schedules','Morning and bedtime','The same calm steps every morning and every night, including the toilet trips.',alt=True)}
+{card('tricky.html','ask','4 stories + cards','Tricky moments','Social stories for the hard bits: asking in class, after an accident, busy toilets, being ill or travelling.')}
 </div>
 <div class="me-card" id="mine"><h2>Make it yours</h2>{PANEL}</div>
 </div></header>
@@ -77,6 +78,7 @@ write('index.html',"Jay & Rollie toilet lessons","Cartoon lessons that teach toi
   <li><b>Dressing myself</b> covers getting dressed alone, which also makes toilet trips quicker.</li>
   <li><b>Shower and hygiene</b> covers showering alone and the daily jobs of a growing teen.</li>
   <li><b>Morning and bedtime</b> puts it all together into two daily routines.</li>
+  <li><b>Tricky moments</b> are social stories for the times that go wrong or feel hard: asking in class, accidents, busy toilets, illness and trips.</li>
  </ul></div><div><ul>
   <li>Stars are shared across all lessons and saved on this device.</li>
   <li>Each cartoon also comes as an MP4 video for sharing.</li>
@@ -453,3 +455,78 @@ write('day-chart.html','Picture schedules',"Printable morning and bedtime pictur
 <div class="hsgrid">{sched('bedtime',bn,6)}</div></div>
 </div></header>
 """,extra=HC_CSS+".hs .tk{align-self:flex-end}@media print{.hsgrid{grid-template-columns:1fr 1fr 1fr}}")
+
+# tricky moments hub (social stories)
+tc=''.join(card(f'{pid}.html',pid,f'Story {i}'+(' · Play along' if pid in INTERACTIVE else ''),t,d,did=pid) for i,(pid,t,d) in enumerate(TRICKY,1))
+tc+=card('tricky-stories.html','trickystories','Print','Stories and cards to print','The four stories in his own words ("I can..."), with pictures, plus pocket cards with the words to say.',alt=True)
+write('tricky.html','Tricky moments',"Social stories with Jay and Rollie for tricky toilet moments: asking in class, after an accident, busy toilets, being ill or travelling.",f"""<header class="band"><div class="wrap">
+<nav class="series"><a class="home" href="./">All series</a></nav>
+<h1>Tricky moments</h1>
+{INSTALL}
+<p>Social stories for the moments that make going on his own hard: needing to ask in class, an accident at school, busy and noisy toilets, and being ill or away from home. Each one shows what happens, how it might feel, and exactly what he can do and say.</p>
+<div class="cards">{tc}</div>
+</div></header>
+<section class="band guide"><div class="wrap">
+ <h2>For parents and teachers</h2>
+ <div class="cols"><div>
+  <h3>What a social story is</h3><ul>
+   <li>A short, calm story that describes a situation, what other people do and feel, and what he can do. It prepares him before the moment, so the moment is less scary.</li>
+   <li>Read or watch the story <b>before</b> the situation, at a calm time: the night before school, in the car before a trip. Not in the middle of a hard moment.</li>
+   <li>Each story ends well. Keep reactions in real life the same: calm, kind and brief.</li>
+  </ul></div><div>
+  <h3>Using them</h3><ul>
+   <li>Pick the story that matches what is hard for him now. One story a week is plenty.</li>
+   <li>Print the <a href="tricky-stories.html">first-person versions</a> ("I can put my hand up...") and read them together. Share the school stories with his teacher, so everyone uses the same words.</li>
+   <li>Cut out the pocket cards. He can show a card if speaking is hard in the moment.</li>
+  </ul></div></div>
+</div></section>
+""")
+STORIES={
+ 'ask':("Asking to go",["Sometimes I need the toilet in the middle of a lesson. That is okay. Everyone needs the toilet sometimes.",
+  "I don't wait. Going now keeps my pants dry. The lesson will still be there when I come back.",
+  "I put my hand up and wait quietly until my teacher looks at me.",
+  "I say: May I go to the toilet, please? Or I show my toilet card.",
+  "If my teacher says \"just a minute\", I wait a little. If I really can't wait, I say: I need to go now. It's urgent.",
+  "I go to the toilet, do my routine and wash my hands. Then I walk straight back to class. My teacher is glad I asked."]),
+ 'oops':("After an accident",["Sometimes I have an accident. My pants get wet or dirty. I might feel worried or embarrassed. That is a normal feeling.",
+  "I stop and take a big breath. I am not in trouble. Accidents happen while I am learning.",
+  "I quietly tell a grown-up I trust: I had an accident. Or I show my card.",
+  "I get my spare clothes bag. It has clean underwear, trousers, socks, wipes and a plastic bag.",
+  "I go into the toilet and lock the door. I take off the wet clothes, clean my skin with wipes, and put on clean clothes.",
+  "The wet clothes go in the plastic bag, tied up tight. Then I wash my hands.",
+  "I go back to class. If someone asks, I can say: I'm fine, thanks. Next time, I try to go a little earlier."]),
+ 'busy':("Busy toilets",["Sometimes there is a queue for the toilet. I go to the end of the line and wait my turn.",
+  "A red lock means someone is inside. I wait for a green one. I don't knock or look under the doors.",
+  "Busy toilets can be noisy. I can wear my ear defenders or cover my ears, and take a slow breath.",
+  "If someone knocks on my door, I say: Someone's in here. Then I carry on and take my time.",
+  "If it is too much, I can ask my grown-up for a quieter toilet. I don't hold it in for long.",
+  "When I'm done: pants up, flush, wash my hands, and back to my grown-up."]),
+ 'trip':("Ill or travelling",["Sometimes my tummy feels poorly. The feeling can come fast, so I go to the toilet straight away.",
+  "I tell a grown-up: My tummy hurts. Being ill is not my fault. An accident when I am ill is not my fault either.",
+  "I wash my hands really well every time, and I sip some water.",
+  "Before a long trip, I use the toilet first, even if I don't feel I need to.",
+  "On the way, I tell my grown-up early: I need the toilet soon. Then they have time to find a place to stop.",
+  "Train and plane toilets are tiny, and they wobble. I lock the door, hold the rail and take my time. The flush is loud. That's okay."])}
+def story(pid):
+    t,lines=STORIES[pid]
+    return f'<section class="story"><h2>{t}</h2><div class="hsgrid">'+''.join(f'<div class="hs"><img src="thumbs/steps/{pid}-{k}.jpg" alt="" width="400" height="225"><span>{html.escape(w)}</span></div>' for k,w in enumerate(lines,1))+'</div></section>'
+SAY=[("May I go to the toilet, please?",TI()),("I need to go now. It's urgent.",TI('#d64045')),("I had an accident.",'<span style="font-size:64px">&#128167;</span>'),("My tummy hurts.",'<span style="font-size:64px">&#128547;</span>'),
+     ("I need the toilet soon.",TI()),("Someone's in here!",'<span style="font-size:64px">&#128274;</span>'),("Can we find a quiet toilet?",'<span style="font-size:64px">&#127911;</span>')]
+ST_CSS=HC_CSS+CARDS_CSS+""".story{break-inside:auto}.story h2{margin-top:28px}.hs span{font-weight:600;font-size:19px;line-height:1.35}
+.bagl{font-size:20px;line-height:1.7}.bagl .tk{vertical-align:middle;margin-right:10px}
+@media print{.story{break-before:page}.story:first-of-type{break-before:auto}.hs span{font-size:13px}.story .hsgrid{grid-template-columns:1fr 1fr 1fr}.pcard{min-height:110px;padding:10px}.pcard b{font-size:24px}.pcard .ic{width:90px;height:90px}.box{margin:10px 0}}"""
+write('tricky-stories.html','Tricky moments: stories and cards to print',"Printable first-person social stories and pocket cards for tricky toilet moments.",f"""<header class="band"><div class="wrap">
+{series('tricky-stories.html')}
+<div hidden>{INSTALL}</div>
+<h1>My tricky moments stories</h1>
+<p>Print this page. Read one story together at a calm time, before the moment it is about. Cut out the pocket cards for his wallet, keyring or school bag.</p>
+<button class="printbtn" onclick="print()">Print</button>
+{''.join(story(p) for p in STORIES)}
+<div class="p2">
+<h1>Pocket cards: what I can say</h1>
+<p>He can read a card out, or just show it.</p>
+<div class="pc">{''.join(f'<div class="pcard"><span class="ic">{ic}</span><b>{html.escape(w)}</b></div>' for w,ic in SAY)}</div>
+<div class="box"><h2>Spare clothes bag (keep one at school)</h2><div class="bagl">{''.join(f'<div><span class="tk"></span>{w}</div>' for w in ['Clean underwear','Clean trousers','Clean socks','Wipes','Two plastic bags for wet clothes','The "I had an accident" card'])}</div></div>
+</div>
+</div></header>
+""",extra=ST_CSS)
