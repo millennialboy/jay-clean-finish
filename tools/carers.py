@@ -132,7 +132,7 @@ def qc():
 </div></div>'''
 
 body=f'''<header class="band cg"><div class="wrap">
-<nav class="series"><a class="home" href="./">All series</a></nav>
+<nav class="series"><a class="home" href="./">All series</a><a class="home mystars" href="progress.html"><svg viewBox="0 0 40 40" width="18" height="18" aria-hidden="true"><path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffc928"/></svg> My stars</a></nav>
 <div hidden>{INSTALL}</div>
 <h1>Guide for teachers, family and carers</h1>
 <p>This guide is for everyone who helps him with the toilet: family, teachers, teaching assistants and carers. He learns fastest when every adult uses <b>the same words, the same steps and the same calm response</b>, at home and at school. The words here are the exact words Rollie uses in the cartoons, so what he hears from you matches what he has watched.</p>
