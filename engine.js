@@ -7,7 +7,13 @@ const $=id=>document.getElementById(id);
 const CL=Object.assign(window.CLIPS||{},window.QCLIPS||{});
 // the child's own name (Make it yours): typed name for words, recorded name for Rollie's voice
 let nameBufs=null;const PZ=window.PERSONAL;const kidName=()=>PZ&&!REC?PZ.name():'';
-const withName=t=>{const n=kidName();return n&&t?t.replace(/\bJay\b/g,n):t};
+// Another language (zh/ pages set window.I18N = {jay, t: cartoon words, ui: page words}); English pages have none.
+const I18=window.I18N||null;const T=s=>(I18&&I18.ui&&I18.ui[s])||s;const F=(s,o)=>T(s).replace(/\{(\w+)\}/g,(m,k)=>o[k]);
+const TT=s=>{if(!I18||!s)return s;const k=s.replace(/\s+/g,' ').trim();if(I18.t[k]!=null)return I18.t[k];for(const [re,to] of (I18.re||[])){const m=k.match(new RegExp(re));if(m)return k.replace(new RegExp(re),to)}return s};
+const JAYRE=I18&&I18.jay?new RegExp(I18.jay,'g'):/\bJay\b/g;
+const withName=t=>{const n=kidName();return n&&t?t.replace(JAYRE,n):t};
+// words drawn in the cartoon: put into the page's language (English pages: no change)
+function trTree(root){if(!I18)return;root.querySelectorAll('text,tspan').forEach(t=>{if(!t.children.length&&/[A-Za-z]/.test(t.textContent)){const v=TT(t.textContent);if(v!==t.textContent){t.textContent=v;if(I18.font)t.setAttribute('font-family',I18.font)}}})}
 // the child's name: Rollie's clips {s,m,x,f} (said for that spot in a line) or {all} = a parent recording
 const nb=k=>nameBufs&&(nameBufs[k]||nameBufs.all);
 const named=id=>!!(nameBufs&&CL[id]&&CL[id].n&&CL[id].n.every(p=>!p.startsWith('NAME')||nb(p.slice(5))));
@@ -525,7 +531,7 @@ async function setupAudio(AC){
  await Promise.all(ids.map(async id=>{bufs[id]=await decode(CL[id].s);if(id.includes('~'))bufs[id]=alignPiece(bufs[id],CL[id]);if(REC&&bufs[id])envs[id]=envOf(bufs[id]);done++;if(!REC)$('startTxt').textContent='Loading '+Math.round(done/ids.length*100)+'%'}));
  if(window.MUSIC)musicBuf=await decode(window.MUSIC);
  if(musicBuf){const m=ctx.createBufferSource();m.buffer=musicBuf;m.loop=true;m.loopStart=.05;m.loopEnd=Math.min(musicBuf.duration,21.868);m.connect(mbus);m.start(0)}
- if(!REC)$('startTxt').textContent='Watch';
+ if(!REC)$('startTxt').textContent=T('Watch');
 }
 async function initAudio(){if(ctx)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=new AC();await setupAudio();if(typeof loadName==='function')await loadName()}
 function voice(id){if(!REC&&named(id)){seq(CL[id].n);return}if(!ctx||!bufs[id])return;const s=ctx.createBufferSource();s.buffer=bufs[id];s.connect(vbus);s.start(now());live.push(s);
@@ -650,38 +656,38 @@ const icons=(()=>{const ic=(bg,b)=>`<svg viewBox="-34 0 268 150" aria-hidden="tr
  tooth:ic('#e8f6ff',`<path d="M70 40 Q100 26 130 40 Q140 70 128 100 Q122 126 114 126 Q108 100 100 100 Q92 100 86 126 Q78 126 72 100 Q60 70 70 40Z" fill="#fff" stroke="#9fb7c0" stroke-width="5"/>`),
  hold:ic('#fde8e8',`<circle cx="100" cy="75" r="52" fill="#ffd36b"/><path d="M80 62 l10 6 M120 62 l-10 6" stroke="#11313a" stroke-width="7" stroke-linecap="round"/><path d="M82 100 H118" stroke="#11313a" stroke-width="7" stroke-linecap="round"/><path d="M40 30 q6 10 0 20 M160 30 q-6 10 0 20" stroke="#57b0ff" stroke-width="6" fill="none"/>`)}})();
 const K={NS,$,dur,capOf,clamp,E,RM,PORC,bathBG,closeBG,toiletSVG,lidSVG,padSVG,handUp,handG,tx,setT,op,blinkAt,addG,chip,check,cross,jay,rollie,sudsy,room,sinkBG,confetti,lounge,hallBG,toiletIcon,introScene,recapScene,manIcon,womanIcon,wheelIcon,arrowIcon,toiletSign,mallBG,corridorBG,restroomBG,stallBG,rollieInset,bubble,person,bedroomBG,brushFace,icons,classroomBG,desk,kid,earDefenders,carScene,trainLoo,get talk(){return talkAmp},STAND,SEAT,sfx,sfxLive,get sceneT(){return sceneT}};
-const scenes=L.scenes(K);
+const scenes=L.scenes(K);if(I18)scenes.forEach(s=>{if(s.key)s.key=TT(s.key);if(s.label)s.label=T(s.label)});
 const NSTEP=scenes.length-2;
 const svgRoot=$('root');let cur=0,inst=null,gT=0,lastF=0,started=false,earned=false;
-function build(i,root){root.innerHTML='';const tl=TL();const b=B(tl);const draw=scenes[i].build(root,b);if(kidName())root.querySelectorAll('text,tspan').forEach(t=>{if(!t.children.length&&/\bJay\b/.test(t.textContent))t.textContent=withName(t.textContent)});return{tl,draw}}
+function build(i,root){root.innerHTML='';const tl=TL();const b=B(tl);const draw=scenes[i].build(root,b);trTree(root);if(kidName())root.querySelectorAll('text,tspan').forEach(t=>{if(!t.children.length&&JAYRE.test(t.textContent))t.textContent=withName(t.textContent);JAYRE.lastIndex=0});return{tl,draw}}
 function go(i,autoplay){
  document.querySelectorAll('.yt').forEach(e=>e.remove());stopVoices();cur=clamp(i,0,scenes.length-1);inst=build(cur,svgRoot);sceneT=0;caption('');
  const s=scenes[cur];$('pill').textContent=s.key;$('pill').classList.toggle('hide',!s.key);
- $('cnt').textContent=s.label||('Step '+cur+' of '+NSTEP);$('cnt').classList.toggle('btn',!!s.label);if(s.label){$('cnt').setAttribute('role','button');$('cnt').tabIndex=0}else{$('cnt').removeAttribute('role');$('cnt').removeAttribute('tabindex')}
+ $('cnt').textContent=s.label||F('Step {a} of {b}',{a:cur,b:NSTEP});$('cnt').classList.toggle('btn',!!s.label);if(s.label){$('cnt').setAttribute('role','button');$('cnt').tabIndex=0}else{$('cnt').removeAttribute('role');$('cnt').removeAttribute('tabindex')}
  [...$('steps').children].forEach((b2,k)=>{b2.classList.toggle('on',k===cur);b2.classList.toggle('done',k<cur)});
  tstep(inst.tl,0,true);inst.draw(gT);
  if(autoplay)setPlay(true);
 }
-function setPlay(p){playing=p;$('play').textContent=p?'Pause':'Play';if(ctx&&!REC){if(p)ctx.resume();else ctx.suspend();duck()}}
-function finish(){stopVoices();setPlay(false);document.querySelectorAll('.yt').forEach(e=>e.remove());caption('');$('start').classList.remove('hide');$('startTxt').textContent='Watch again'}
+function setPlay(p){playing=p;$('play').textContent=T(p?'Pause':'Play');if(ctx&&!REC){if(p)ctx.resume();else ctx.suspend();duck()}}
+function finish(){stopVoices();setPlay(false);document.querySelectorAll('.yt').forEach(e=>e.remove());caption('');$('start').classList.remove('hide');$('startTxt').textContent=T('Watch again')}
 function advance(dt){
  if(playing&&inst){sceneT+=dt;gT+=dt;tstep(inst.tl,sceneT,false)}
  if(REC){let amp=0,act=0;for(const v of vlist){if(renderT>=v.t0&&renderT<v.end){act++;const e=envs[v.id];if(e){const i=Math.floor((renderT-v.t0)*50);amp=Math.max(amp,e[i]||0)}}}
   if(act!==voiceActive){voiceActive=act;duck()}talkAmp+=(clamp(amp*5)-talkAmp)*.5}
  else if(an&&voiceActive>0){an.getFloatTimeDomainData(abuf);let s=0;for(let i=0;i<abuf.length;i+=4)s+=abuf[i]*abuf[i];const r=Math.sqrt(s/(abuf.length/4));talkAmp+=(clamp(r*5)-talkAmp)*.5}else talkAmp*=.7;
- if(inst)inst.draw(gT);
- if(playing&&inst&&sceneT>inst.tl.end+.9){if(cur<scenes.length-1){if(quizFor(cur)){showQuiz(cur);return 'quiz'}go(cur+1,true);return 'next'}else{setPlay(false);if(!earned){earned=true;addStar(3);if(JP)JP.watched(L.id)}$('start').classList.remove('hide');$('startTxt').textContent='Watch again';return 'end'}}
+ if(inst){inst.draw(gT);if(I18)trTree(svgRoot)}
+ if(playing&&inst&&sceneT>inst.tl.end+.9){if(cur<scenes.length-1){if(quizFor(cur)){showQuiz(cur);return 'quiz'}go(cur+1,true);return 'next'}else{setPlay(false);if(!earned){earned=true;addStar(3);if(JP)JP.watched(L.id)}$('start').classList.remove('hide');$('startTxt').textContent=T('Watch again');return 'end'}}
 }
 function frame(t){const dt=Math.min(.05,(t-lastF)/1000||0);lastF=t;advance(dt);requestAnimationFrame(frame)}
 function wake(){$('start').classList.add('hide');if(!started){started=true;return initAudio().catch(()=>{})}return Promise.resolve()}
-$('start').onclick=async()=>{if(phone()&&innerHeight>innerWidth&&!fsOn)setFS(true);const again=$('startTxt').textContent==='Watch again';$('start').classList.remove('hide');await wake();$('start').classList.add('hide');if(JP&&(again||cur===0))JP.started(L.id);go(again?0:cur,true);earned=again?false:earned};
+$('start').onclick=async()=>{if(phone()&&innerHeight>innerWidth&&!fsOn)setFS(true);const again=$('startTxt').textContent===T('Watch again');$('start').classList.remove('hide');await wake();$('start').classList.add('hide');if(JP&&(again||cur===0))JP.started(L.id);go(again?0:cur,true);earned=again?false:earned};
 $('play').onclick=async()=>{if(!started){$('start').click();return}if(!playing&&inst&&sceneT>inst.tl.end){go(cur===scenes.length-1?0:cur+1,true);return}setPlay(!playing)};
 const jump=async i=>{await wake();go(i,true)};
 
 /* ---------- full screen for phones ---------- */
 const tvEl=document.querySelector('.tv');let fsOn=false,hadReal=false;
 const phone=()=>matchMedia('(pointer:coarse)').matches&&Math.min(innerWidth,innerHeight)<820;
-function setFS(on){fsOn=on;tvEl.classList.toggle('fs',on);document.body.classList.toggle('fsopen',on);$('fsTxt').textContent=on?'Exit':'Full screen';
+function setFS(on){fsOn=on;tvEl.classList.toggle('fs',on);document.body.classList.toggle('fsopen',on);$('fsTxt').textContent=T(on?'Exit':'Full screen');
  const real=document.fullscreenElement||document.webkitFullscreenElement;
  if(on){const de=document.documentElement,rq=de.requestFullscreen||de.webkitRequestFullscreen;let p=null;try{p=rq&&rq.call(de)}catch(e){}
   const lock=()=>{try{const q=screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape');if(q&&q.catch)q.catch(()=>{})}catch(e){}};
@@ -694,9 +700,9 @@ $('fsb').onclick=()=>setFS(!fsOn);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&fsOn)setFS(false)});
 $('cnt').onclick=()=>{if(scenes[cur].label&&started)finish()};$('cnt').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('cnt').click()}};
 $('next').onclick=()=>jump(cur+1);$('back').onclick=()=>jump(cur-1);$('again').onclick=()=>jump(cur);
-$('mus').onclick=()=>{musicOn=!musicOn;$('mus').textContent=musicOn?'Music on':'Music off';$('mus').setAttribute('aria-pressed',musicOn);if(ctx)duck()};
+$('mus').onclick=()=>{musicOn=!musicOn;$('mus').textContent=T(musicOn?'Music on':'Music off');$('mus').setAttribute('aria-pressed',musicOn);if(ctx)duck()};
 document.addEventListener('keydown',e=>{if(e.target.closest('input,select,button'))return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('back').click()});
-$('steps').innerHTML=scenes.map((s,k)=>`<button data-k="${k}">${k&&k<=NSTEP?`<b>${k}</b>`:''}${s.key||'Intro'}</button>`).join('');
+$('steps').innerHTML=scenes.map((s,k)=>`<button data-k="${k}">${k&&k<=NSTEP?`<b>${k}</b>`:''}${s.key||T('Intro')}</button>`).join('');
 [...$('steps').children].forEach(b2=>b2.onclick=()=>jump(+b2.dataset.k));
 
 /* ---------- stars, chart, look ---------- */
@@ -707,8 +713,8 @@ function addStar(n){S.stars+=n;$('starN').textContent=S.stars;save();if(JP)JP.st
 K.addStar=addStar;
 $('starN').textContent=S.stars;
 function snap(k,t,gt=3.3){const sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','0 0 1600 900');sv.setAttribute('preserveAspectRatio','xMidYMid slice');const g=document.createElementNS(NS,'g');sv.appendChild(g);
- try{const r=build(k,g);tstep(r.tl,t===undefined?r.tl.end+5:t,true);r.draw(gt)}catch(e){console.error(e)}return sv.outerHTML}
-K.snap=snap;
+ try{const r=build(k,g);tstep(r.tl,t===undefined?r.tl.end+5:t,true);r.draw(gt);trTree(g)}catch(e){console.error(e)}return sv.outerHTML}
+K.snap=snap;K.T=T;
 function renderChart(){if(!$('chart'))return;const out=[];for(let k=1;k<=NSTEP;k++){const at=L.snapAt&&L.snapAt[k];out.push(`<figure class="thumb">${snap(k,at)}<figcaption><b>${k}</b>${scenes[k].key}</figcaption></figure>`)}$('chart').innerHTML=out.join('')}
 const skins=['#f6d0b1','#e8b48a','#b9784c','#7a4a2c'],tops=['#3f7cf4','#ff7a45','#d64045','#4b5563'];
 function applyLook(){const r=document.documentElement.style;r.setProperty('--skin',S.skin);r.setProperty('--top',S.top)}
@@ -716,7 +722,7 @@ function swatches(id,list,key){if(!$(id))return;$(id).innerHTML=list.map(c=>`<bu
 applyLook();swatches('skinSw',skins,'skin');swatches('topSw',tops,'top');
 go(0,false);tstep(inst.tl,inst.tl.end+5,true);inst.draw(0);caption('');
 renderChart();if(L.onReady)L.onReady(K);
-window.__snap=snap;window.__n=scenes.length;
+window.__snap=snap;window.__end=k=>build(k,document.createElementNS(NS,'g')).tl.end;window.__n=scenes.length;
 
 /* ---------- practice: what comes next? ---------- */
 if($('nqNow')&&NSTEP>2){
@@ -728,8 +734,8 @@ if($('nqNow')&&NSTEP>2){
   $('nqOpts').innerHTML=opts.map(o=>`<button class="nqo" data-o="${o}" aria-label="${scenes[o].key}"><figure class="thumb">${th(o)}<figcaption>${scenes[o].key}</figcaption></figure></button>`).join('');
   $('nqFb').textContent='';
   [...$('nqOpts').children].forEach(bt=>bt.onclick=()=>{if(busy)return;const o=+bt.dataset.o;
-   if(o===k+1){busy=true;bt.classList.add('right');addStar(1);$('nqFb').textContent='Yes! After "'+scenes[k].key+'" comes "'+scenes[o].key+'". Star!';if(ctx)sfx('ding');setTimeout(nq,1800)}
-   else{bt.classList.add('wrong');$('nqFb').textContent='Not yet. Look again: what does Jay do right after "'+scenes[k].key+'"?'}})}
+   if(o===k+1){busy=true;bt.classList.add('right');addStar(1);$('nqFb').textContent=F('Yes! After "{a}" comes "{b}". Star!',{a:scenes[k].key,b:scenes[o].key});if(ctx)sfx('ding');setTimeout(nq,1800)}
+   else{bt.classList.add('wrong');$('nqFb').textContent=withName(F('Not yet. Look again: what does Jay do right after "{a}"?',{a:scenes[k].key}))}})}
  nq();
 }
 
@@ -756,14 +762,14 @@ function talk(x){const ids=(Array.isArray(x)?x:[x]).filter(id=>CL[id]&&bufs[id])
  caption(ids.map(capOf).join(' '));return seq(ids)}
 const praise=()=>named('qn_yes1')?[pickOne(['qn_yes1','qn_yes2','qn_yes3'])]:[pickOne(YES)];
 function quizFor(k){return quizOn&&QZ[k]&&!asked[k]?QZ[k]:null}
-function showQuiz(k){const Q=QZ[k];asked[k]=1;playing=false;$('play').textContent='Play';duck();
- const ov=document.createElement('div');ov.className='yt';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Your turn');
+function showQuiz(k){const Q=QZ[k];asked[k]=1;playing=false;$('play').textContent=T('Play');duck();
+ const ov=document.createElement('div');ov.className='yt';ov.setAttribute('role','dialog');ov.setAttribute('aria-label',T('Your turn'));
  const opts=Q.opts.map((o,i)=>({...o,i})).sort(()=>Math.random()-.5);
- ov.innerHTML=`<div class="yt-box"><div class="yt-top"><span class="yt-tag">Your turn${kidName()?', '+kidName().replace(/[<>&"]/g,''):''}!</span><button class="yt-hear" aria-label="Hear the question again"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8a5 5 0 010 8M18.5 5.5a9 9 0 010 13" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></button></div>
+ ov.innerHTML=`<div class="yt-box"><div class="yt-top"><span class="yt-tag">${T('Your turn')}${kidName()?T(', ')+kidName().replace(/[<>&"]/g,''):''}${T('!')}</span><button class="yt-hear" aria-label="${T('Hear the question again')}"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8a5 5 0 010 8M18.5 5.5a9 9 0 010 13" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></button></div>
   <div class="yt-q">${capOf(Q.q)}</div>
-  <div class="yt-opts">${opts.map(o=>`<button class="yt-o" data-ok="${o.ok?1:0}"><span class="yt-pic">${o.pic}</span><b>${o.label}</b></button>`).join('')}</div>
-  <button class="yt-skip">Skip</button></div>`;
- $('stage').appendChild(ov);caption('');
+  <div class="yt-opts">${opts.map(o=>`<button class="yt-o" data-ok="${o.ok?1:0}"><span class="yt-pic">${o.pic}</span><b>${TT(o.label)}</b></button>`).join('')}</div>
+  <button class="yt-skip">${T('Skip')}</button></div>`;
+ trTree(ov);$('stage').appendChild(ov);caption('');
  const close=()=>{ov.remove();go(cur+1,true)};
  const qt=CL[Q.q]?CL[Q.q].c:'';let wrong=0;
  ov.querySelector('.yt-hear').onclick=()=>talk(Q.q);ov.querySelector('.yt-skip').onclick=()=>{stopVoices();if(JP)JP.skipped(L.id,k,qt,wrong);close()};
@@ -772,13 +778,17 @@ function showQuiz(k){const Q=QZ[k];asked[k]=1;playing=false;$('play').textConten
   if(bt.dataset.ok==='1'){done=true;if(JP)JP.answered(L.id,k,qt,wrong===0,wrong);bt.classList.add('right');ov.classList.add('win');addStar(1);sfx('ding');sfx('sparkle');const d=talk(Q.yes||praise());setTimeout(close,Math.max(1800,d*1000+700))}
   else{wrong++;bt.classList.add('wrong');sfx('boing');talk(Q.no||pickOne(NO));setTimeout(()=>bt.classList.remove('wrong'),700)}});
  setTimeout(()=>talk(named('qn_turn')?['qn_turn',Q.q]:Q.q),250)}
-window.__quiz=k=>{if(QZ[k])showQuiz(k)};window.__qk=()=>Object.keys(QZ);
-if(quizOn&&$('mus')){const qb=document.createElement('button');qb.id='qz';qb.setAttribute('aria-pressed','true');qb.textContent='Questions on';qb.onclick=()=>{quizOn=!quizOn;qb.textContent=quizOn?'Questions on':'Questions off';qb.setAttribute('aria-pressed',quizOn)};$('mus').after(qb)}
+window.__quiz=k=>{if(QZ[k])showQuiz(k)};
+// every word the cartoon can show, for translation (tools/zh/words.js): scene names, quiz answers, drawn text
+window.__words=()=>{const w=new Set(scenes.flatMap(s=>[s.key,s.label]).filter(Boolean));Object.values(QZ).forEach(q=>q.opts.forEach(o=>{w.add(o.label);const d=document.createElement('div');d.innerHTML=o.pic;d.querySelectorAll('text,tspan').forEach(t=>{if(!t.children.length)w.add(t.textContent)})}));
+ for(let i=0;i<scenes.length;i++){const g=document.createElementNS(NS,'g');try{const r=build(i,g);for(const f of [0,.25,.5,.75,1]){tstep(r.tl,r.tl.end*f,true);r.draw(r.tl.end*f);g.querySelectorAll('text,tspan').forEach(t=>{if(!t.children.length)w.add(t.textContent)})}}catch(e){}}
+ return [...w].map(x=>x.replace(/\s+/g,' ').trim()).filter(x=>/[A-Za-z]/.test(x))};window.__qk=()=>Object.keys(QZ);
+if(quizOn&&$('mus')){const qb=document.createElement('button');qb.id='qz';qb.setAttribute('aria-pressed','true');qb.textContent=T('Questions on');qb.onclick=()=>{quizOn=!quizOn;qb.textContent=T(quizOn?'Questions on':'Questions off');qb.setAttribute('aria-pressed',quizOn)};$('mus').after(qb)}
 
 /* ---------- practice: put the steps in order ---------- */
 if(L.order&&NSTEP>2){
  const sec=document.createElement('section');sec.className='band quiz nq og';sec.id='order';
- sec.innerHTML=`<div class="wrap"><h2>Put the steps in order</h2><p>Tap the pictures in order. What does Jay do first?</p><div class="og-slots" id="ogSlots"></div><div class="og-pool" id="ogPool"></div><div class="fb" id="ogFb" aria-live="polite"></div><button id="ogAgain" class="og-again hide">Play again</button></div>`;
+ sec.innerHTML=`<div class="wrap"><h2>${T('Put the steps in order')}</h2><p>${withName(T('Tap the pictures in order. What does Jay do first?'))}</p><div class="og-slots" id="ogSlots"></div><div class="og-pool" id="ogPool"></div><div class="fb" id="ogFb" aria-live="polite"></div><button id="ogAgain" class="og-again hide">${T('Play again')}</button></div>`;
  const anc=($('nqNow')&&$('nqNow').closest('section'))||document.querySelector('header.band').nextElementSibling;anc.before(sec);
  const thumbs={};const th=k=>thumbs[k]||(thumbs[k]=snap(k,L.snapAt&&L.snapAt[k]));
  let ogWrong=0;function og(){let nextK=1;ogWrong=0;$('ogFb').textContent='';$('ogAgain').classList.add('hide');
@@ -787,9 +797,9 @@ if(L.order&&NSTEP>2){
   $('ogPool').innerHTML=ks.map(k=>`<button class="nqo og-c" data-k="${k}" aria-label="${scenes[k].key}"><figure class="thumb">${th(k)}<figcaption>${scenes[k].key}</figcaption></figure></button>`).join('');
   [...$('ogPool').children].forEach(bt=>bt.onclick=async()=>{if(!started){started=true;await initAudio().catch(()=>{})}const k=+bt.dataset.k;
    if(k===nextK){const slot=$('ogSlots').children[k-1];slot.innerHTML=`<b>${k}</b><figure class="thumb">${th(k)}<figcaption>${scenes[k].key}</figcaption></figure>`;slot.classList.add('in');bt.remove();sfx('ding');
-    if(nextK===NSTEP){addStar(3);if(JP)JP.ordered(L.id,ogWrong);talk(named('qn_done')?'qn_done':'qorderdone');$('ogFb').textContent='All in order'+(kidName()?', '+kidName():'')+'! 3 stars!';$('ogAgain').classList.remove('hide')}
-    else{talk(praise());$('ogFb').textContent='Yes'+(kidName()?', '+kidName():'')+'! Step '+k+'. What comes next?'}nextK++}
-   else{ogWrong++;bt.classList.add('wrong');sfx('boing');talk(pickOne(NO));$('ogFb').textContent='Not that one yet. Which step is number '+nextK+'?';setTimeout(()=>bt.classList.remove('wrong'),700)}})}
+    if(nextK===NSTEP){addStar(3);if(JP)JP.ordered(L.id,ogWrong);talk(named('qn_done')?'qn_done':'qorderdone');$('ogFb').textContent=T('All in order')+(kidName()?T(', ')+kidName():'')+T('! 3 stars!');$('ogAgain').classList.remove('hide')}
+    else{talk(praise());$('ogFb').textContent=T('Yes')+(kidName()?T(', ')+kidName():'')+F('! Step {a}. What comes next?',{a:k})}nextK++}
+   else{ogWrong++;bt.classList.add('wrong');sfx('boing');talk(pickOne(NO));$('ogFb').textContent=F('Not that one yet. Which step is number {a}?',{a:nextK});setTimeout(()=>bt.classList.remove('wrong'),700)}})}
  $('ogAgain').onclick=og;og()}
 
 /* ---------- video recording mode (?rec) ---------- */

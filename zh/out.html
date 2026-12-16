@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>小杰找厕所</title>
+<style>@font-face{font-family:Lexend;font-style:normal;font-weight:400 800;font-display:swap;src:url(../fonts/lexend.woff2) format('woff2')}</style>
+<link href="../manifest.webmanifest" rel="manifest"/>
+<meta content="#0f2a30" name="theme-color"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="Jay" name="apple-mobile-web-app-title"/>
+<link href="../icon-180.png" rel="apple-touch-icon"/>
+<link href="../icon-192.png" rel="icon"/>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e6f5f2,#0d2226);--panel:light-dark(#ffffff,#15323a);--ink:light-dark(#11313a,#e7f5f3);--soft:light-dark(#4a6870,#a9c6c9);--line:light-dark(#c9e2de,#2a4b52);--accent:#ff7a45;--star:#ffc928;--ok:#2563eb;--skin:#e8b48a;--top:#3f7cf4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,4vw,56px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 8px;font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:0 0 12px}
+h3{font-size:20px;margin:22px 0 6px}
+p{max-width:68ch}
+header p{margin:0 0 18px;color:var(--soft);font-size:18px}
+.tv{background:#0f2a30;border-radius:24px;overflow:hidden;box-shadow:0 18px 50px rgba(10,40,45,.25)}
+.stage{position:relative;aspect-ratio:16/9;width:100%;background:#cfeee8;overflow:hidden}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pill{position:absolute;left:2.2%;top:3.5%;background:var(--accent);color:#fff;font-weight:800;font-size:clamp(16px,2.6vw,30px);padding:.25em .7em;border-radius:.6em;box-shadow:0 4px 0 rgba(0,0,0,.15);transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .3s}
+.pill.hide{opacity:0;transform:scale(.6)}
+.cnt{position:absolute;right:2.2%;top:3.5%;background:rgba(255,255,255,.92);color:#11313a;font-weight:600;font-size:clamp(12px,1.4vw,16px);padding:.35em .8em;border-radius:1em}
+.cap{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);width:max-content;max-width:88%;background:rgba(12,32,38,.82);color:#fff;font-weight:600;font-size:clamp(15px,2.3vw,27px);line-height:1.3;padding:.35em .8em;border-radius:.6em;text-align:center;transition:opacity .25s}
+.cap:empty{opacity:0}
+.start{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,30,35,.35);border:0;border-radius:0;cursor:pointer;padding:0;width:100%;height:100%}
+.start:hover{background:rgba(10,30,35,.25)}
+.start span{display:flex;align-items:center;gap:.5em;background:var(--accent);color:#fff;font-weight:800;font-size:clamp(20px,3vw,34px);padding:.5em 1.1em;border-radius:1em;box-shadow:0 8px 0 rgba(0,0,0,.18)}
+.start svg{width:1.1em;height:1.1em}
+.start small{display:block;color:#fff;font-size:15px;margin-top:10px;text-align:center}
+.start.hide{display:none}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;align-items:center;background:#0f2a30}
+button{font:inherit;font-weight:600;min-height:46px;padding:8px 18px;border-radius:14px;border:0;background:#1d4048;color:#e7f5f3;cursor:pointer}
+button:hover{background:#25505a}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.main{background:var(--accent);color:#fff;min-width:120px}
+.ctl .sp{flex:1}
+.stars{font-weight:700;color:#fff;display:flex;align-items:center;gap:6px;padding-right:6px}
+.stars svg{width:24px;height:24px}
+.steps{display:flex;gap:6px;overflow-x:auto;padding:4px 14px 14px;background:#0f2a30;scrollbar-width:thin}
+.steps button{flex:none;min-height:40px;padding:6px 12px;font-size:14px;font-weight:600;background:#163840;color:#bcd7d6;border-radius:12px}
+.steps button b{color:var(--star);margin-right:5px}
+.steps button.on{background:#e7f5f3;color:#11313a}
+.steps button.done{color:#fff}
+details.set{margin-top:14px;background:var(--panel);border-radius:18px;padding:12px 20px}
+details.set summary{cursor:pointer;font-weight:600;min-height:32px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.row>span{width:8em}
+.sw{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;border:2px solid var(--line)}
+.sw.on{outline:3px solid var(--ink);outline-offset:2px}
+.quiz{background:#11313a;color:#e7f5f3}
+.quiz .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:center}
+@media(min-width:800px){.quiz .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.paper{background:#cfeee8;border-radius:22px;max-width:460px;width:100%;overflow:hidden}
+.paper svg{display:block;width:100%}
+.quiz button{font-size:20px;min-height:60px}
+.quiz .fb{font-size:22px;font-weight:600;min-height:2.6em;margin-top:14px}
+.chart{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:16px}
+.thumb{background:var(--panel);border-radius:16px;overflow:hidden;margin:0}
+.thumb svg{display:block;width:100%;aspect-ratio:16/9}
+.thumb figcaption{padding:8px 12px;font-weight:600;font-size:16px}
+.thumb figcaption b{color:var(--accent);margin-right:6px}
+.guide{background:var(--panel)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 48px}
+@media(min-width:860px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.guide li{margin:6px 0}
+.guess{background:var(--bg);border-radius:18px;padding:6px 22px 14px;margin-top:22px}
+.tag{display:inline-block;background:var(--star);color:#11313a;font-size:13px;font-weight:700;padding:1px 8px;border-radius:8px;margin-right:6px}
+small{color:var(--soft);font-size:14px}
+.stage{container-type:inline-size}
+.pill{font-size:clamp(14px,2.6cqw,30px)}.cnt{font-size:clamp(11px,1.4cqw,16px)}.cap{font-size:clamp(14px,2.4cqw,27px)}.start span{font-size:clamp(18px,3.2cqw,34px)}
+#fsb svg{width:20px;height:20px;vertical-align:-4px}
+.tv.fs{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100dvh;z-index:100;border-radius:0;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#000;container-type:size}
+.tv.fs .stage{width:min(100cqw,calc((100cqh - 62px)*16/9));flex:none}
+.tv.fs .ctl{width:min(100cqw,calc((100cqh - 62px)*16/9));padding:6px 8px;gap:6px;flex-wrap:nowrap;background:#000}
+.tv.fs .ctl button{min-height:44px;padding:6px 12px;font-size:15px}
+.tv.fs .steps,.tv.fs #again,.tv.fs .stars{display:none}
+@media (orientation:portrait){.tv.fs.rot{width:100vh;width:100dvh;height:100vw;transform:translateX(100vw) rotate(90deg);transform-origin:top left}}
+body.fsopen{overflow:hidden}
+@media (max-width:700px){.band{padding-left:10px;padding-right:10px}header h1{font-size:30px}header p{font-size:16px;margin-bottom:12px}.tv{border-radius:16px}.ctl{gap:6px;padding:8px}.ctl button{padding:8px 12px}#again{display:none}}
+@media (orientation:landscape) and (max-height:560px){header.band{padding-top:0}header h1,header>.wrap>p{display:none}.tv:not(.fs){display:flex;flex-direction:column;align-items:center;height:100vh;height:100dvh;border-radius:0;margin:0 calc(-1*max(4vw,16px));container-type:size}.tv:not(.fs) .stage{width:min(100cqw,calc((100cqh - 62px)*16/9));flex:none}.tv:not(.fs) .ctl{width:min(100cqw,calc((100cqh - 62px)*16/9));padding:6px 8px;gap:6px;flex-wrap:nowrap}.tv:not(.fs) .ctl button{min-height:44px;padding:6px 12px;font-size:15px}.tv:not(.fs) .steps,.tv:not(.fs) #again,.tv:not(.fs) .stars{display:none}}
+.series{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;align-items:center}
+.series a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);background:var(--panel);border:2px solid var(--line);padding:5px 12px 5px 6px;border-radius:999px;font-weight:600;font-size:15px;min-height:40px}
+.series a b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--line);color:var(--ink);font-size:14px}
+.series a.on{border-color:var(--accent)}.series a.on b{background:var(--accent);color:#fff}
+.series a.home{padding:5px 14px}
+.series a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.nq .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+@media(min-width:800px){.nq .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}}
+.nq .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nq .thumb{color:#11313a;background:#fff}
+button.nqo{padding:0;background:none;border-radius:16px;min-height:0;border:4px solid transparent;text-align:left}
+button.nqo:hover{background:none;border-color:#ffc928}
+button.nqo.right{border-color:#2563eb}button.nqo.wrong{border-color:#d64045;opacity:.6}
+.nextp{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:14px;margin-top:8px}
+@media (max-width:700px){.series a span{display:none}.series a{padding:5px 6px}.series a.home{padding:5px 12px}}
+.me{margin:6px 0 10px}.me .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.me-lead{margin:4px 0;color:var(--soft)}.me-name{font:inherit;font-size:18px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;min-width:220px}
+.me label{font-weight:700}.me-lib{font-weight:600;margin:2px 0;color:#1f7a50}.me-own{margin-top:6px}.me-own summary{cursor:pointer;font-weight:600}.me-st{font-weight:600;min-height:1.2em;margin:4px 0}.me.rec .me-st{color:#d64045}.me.rec .me-go{background:#d64045;color:#fff}
+.me-card{background:var(--panel);border-radius:18px;padding:14px 20px;margin:16px 0}.me-card h2{margin:0 0 4px}
+.cnt.btn{cursor:pointer;background:#3fae7c;color:#fff;font-weight:800;pointer-events:auto;z-index:3}
+.play-note{background:#fff3c4;border:3px solid #ffc928;border-radius:16px;padding:10px 16px;margin:0 0 14px;font-weight:600;color:#11313a}.play-note b{color:#d0570f}
+.yt{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,30,35,.55);z-index:5;container-type:inline-size}
+.yt-box{background:#fff;border-radius:22px;padding:2.2cqw 2.6cqw;width:86%;box-shadow:0 10px 40px rgba(0,0,0,.25);text-align:center}
+.yt-top{display:flex;justify-content:space-between;align-items:center}
+.yt-tag{background:#ff7a45;color:#fff;font-weight:800;border-radius:999px;padding:.25em .9em;font-size:max(15px,2.4cqw)}
+.yt-hear,.yt-hear:hover{background:#e8f1ff;color:#2563eb;border:0;border-radius:50%;width:max(44px,5.4cqw);height:max(44px,5.4cqw);padding:0;display:grid;place-items:center;cursor:pointer}.yt-hear svg{width:60%}
+.yt-q{font-weight:800;color:#11313a;font-size:max(17px,3.1cqw);line-height:1.25;margin:1.4cqw 0 1.8cqw}
+.yt-opts{display:grid;grid-template-columns:1fr 1fr;gap:2.2cqw}
+.yt-o{background:#fff;border:5px solid #dbe6ea;border-radius:18px;padding:1cqw;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.8cqw;color:#11313a;font-size:max(15px,2.5cqw);transition:transform .15s}
+.yt-o:hover,.yt-o:focus-visible,.yt-o:active{background:#fff;color:#11313a;border-color:#ffc928;transform:scale(1.03)}
+.yt-pic{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#eef4f6}.yt-pic svg{width:100%;height:100%;display:block}
+.yt-o.right,.yt-o.right:hover{border-color:#3fae7c;background:#e6f7ee;animation:ytpop .5s}
+.yt-o.wrong,.yt-o.wrong:hover{background:#fff;border-color:#d64045;animation:ytshake .5s}
+.yt.win .yt-o:not(.right){opacity:.35}
+.yt-skip{margin-top:1.4cqw;background:none;border:0;color:#5b6b72;text-decoration:underline;font-size:max(13px,1.6cqw);cursor:pointer;min-height:0}
+@container (max-width:640px){.yt-box{padding:8px 12px;width:90%}.yt-q{font-size:15px;margin:4px 0 8px}.yt-o{font-size:14px;padding:4px;gap:2px;border-width:4px}.yt-tag{font-size:13px}.yt-hear,.yt-hear:hover{width:34px;height:34px}.yt-pic{aspect-ratio:2.1/1}.yt-skip{margin-top:4px;font-size:12px}}
+@keyframes ytshake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+@keyframes ytpop{50%{transform:scale(1.08)}}
+.og-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.og-slot{border:3px dashed #b9cdd3;border-radius:16px;min-height:110px;position:relative;display:grid;place-items:center;background:#fff}
+.og-slot>b{position:absolute;top:6px;left:8px;z-index:1;background:#ff7a45;color:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center}
+.og-slot.in{border:3px solid #3fae7c;animation:ytpop .4s}.og-slot .thumb{margin:0;width:100%}
+.og-pool{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+button.og-c.wrong{border-color:#d64045;animation:ytshake .5s}
+.og-again{margin-top:10px}.og-again.hide{display:none}
+.series{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;align-items:center}
+.series a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);background:var(--panel);border:2px solid var(--line);padding:5px 12px 5px 6px;border-radius:999px;font-weight:600;font-size:15px;min-height:40px}
+.series a b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--line);color:var(--ink);font-size:14px}
+.series a.on{border-color:var(--accent)}.series a.on b{background:var(--accent);color:#fff}
+.series a.home{padding:5px 14px}
+.series a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.nq .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+@media(min-width:800px){.nq .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}}
+.nq .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nq .thumb{color:#11313a;background:#fff}
+button.nqo{padding:0;background:none;border-radius:16px;min-height:0;border:4px solid transparent;text-align:left}
+button.nqo:hover{background:none;border-color:#ffc928}
+button.nqo.right{border-color:#2563eb}button.nqo.wrong{border-color:#d64045;opacity:.6}
+.nextp{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:14px;margin-top:8px}
+@media (max-width:700px){.series a span{display:none}.series a{padding:5px 6px}.series a.home{padding:5px 12px}}
+</style>
+<style>body,button,input,select,textarea{font-family:Lexend,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","WenQuanYi Micro Hei",sans-serif}
+body{word-break:normal;line-break:strict}
+</style><style>.langsw{display:inline-flex;align-items:center;gap:4px;text-decoration:none;font-weight:700;font-size:15px;min-height:40px;padding:5px 14px;border-radius:999px;border:2px solid var(--line,#cfe0e4);background:var(--panel,#fff);color:var(--ink,#11313a)}
+.langsw.float{position:absolute;top:10px;right:12px;z-index:30}
+body.fsopen .langsw{display:none}
+@media print{.langsw{display:none}}
+</style></head>
+<body>
+<svg aria-hidden="true" height="0" style="position:absolute" width="0"><defs>
+<lineargradient id="gWall" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e3f6f2"></stop><stop offset="1" stop-color="#c7ebe4"></stop></lineargradient>
+<lineargradient id="gFloor" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e6cfb3"></stop><stop offset="1" stop-color="#d6bb99"></stop></lineargradient>
+<lineargradient id="gGlass" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#bfe8ff"></stop><stop offset="1" stop-color="#f2fbff"></stop></lineargradient>
+<lineargradient id="gPorc" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#dfe7ec"></stop><stop offset=".55" stop-color="#ffffff"></stop><stop offset="1" stop-color="#f1f5f7"></stop></lineargradient>
+<lineargradient id="gRoll" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset="1" stop-color="#dfe6eb"></stop></lineargradient>
+<lineargradient id="gWater" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9fdcf2"></stop><stop offset="1" stop-color="#5fb6dc"></stop></lineargradient>
+<lineargradient id="gChrome" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#8d9aa3"></stop><stop offset=".5" stop-color="#eef2f4"></stop><stop offset="1" stop-color="#9aa7b0"></stop></lineargradient>
+<radialgradient cx=".5" cy=".45" id="gVig" r=".75"><stop offset=".55" stop-color="#0a2a2a" stop-opacity="0"></stop><stop offset="1" stop-color="#0a2a2a" stop-opacity=".28"></stop></radialgradient>
+</defs></svg>
+<header class="band"><div class="wrap">
+<nav aria-label="本系列的各集" class="series"><a class="home" href="./">全部系列</a><a class="home mystars" href="progress.html"><svg aria-hidden="true" height="18" viewbox="0 0 40 40" width="18"><path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffc928"></path></svg> 我的星星</a><a class="home" href="away.html">在外面上厕所</a><a aria-current="page" class="on" href="out.html"><b>1</b><span>找厕所</span></a><a href="stall.html"><b>2</b><span>隔间高手</span></a><a class="home" href="away-cards.html">卡片和清单</a><a class="langsw" href="../out.html" hreflang="en" lang="en">English</a></nav>
+<h1>小杰找厕所</h1>
+<p>在外面上厕所，第1集，共2集。一部小动画：在商场或任何公共场所找厕所，找标志、跟着箭头、问工作人员、找对的门和没人的隔间。</p>
+<div class="play-note"><b>新功能：边看边玩！</b> 按“观看”。卷卷会暂停几次动画并提问：点对图片就能得到一颗星星。看完动画后，往下滑到 <a href="#order">把步骤排好顺序</a>。小提示：打开动画下面的 <b>专属定制</b> ，录下孩子的名字，卷卷就会叫他的名字。</div>
+<div class="tv">
+<div class="stage" id="stage">
+<svg aria-label="动画画面" id="scr" preserveaspectratio="xMidYMid slice" role="img" viewbox="0 0 1600 900"><g id="root"></g></svg>
+<div class="pill hide" id="pill"></div>
+<div class="cnt" id="cnt">开始</div>
+<div class="cap" id="cap"></div>
+<button aria-label="打开声音观看动画" class="start" id="start"><div><span><svg viewbox="0 0 20 20"><path d="M5 3l12 7-12 7z" fill="#fff"></path></svg><b id="startTxt">观看</b></span><small>打开声音，听配音和音乐</small></div></button>
+</div>
+<div class="ctl">
+<button aria-label="上一步" id="back">上一步</button>
+<button class="main" id="play">播放</button>
+<button aria-label="下一步" id="next">下一步</button>
+<button id="again">重放这一步</button>
+<button aria-pressed="true" id="mus">音乐：开</button>
+<button aria-label="全屏" id="fsb"><svg fill="none" stroke="#fff" stroke-linecap="round" stroke-width="2.4" viewbox="0 0 20 20"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5"></path></svg> <span id="fsTxt">全屏</span></button>
+<span class="sp"></span>
+<div class="stars" title="获得的星星"><svg viewbox="0 0 40 40"><path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="var(--star)"></path></svg><span id="starN">0</span></div>
+</div>
+<nav aria-label="跳到某一步" class="steps" id="steps"></nav>
+</div>
+<a class="nextp" href="stall.html">下一集：第2集，隔间高手 →</a>
+<details class="set">
+<summary>专属定制：名字、声音和外观</summary>
+<div class="me" data-personal="">
+<p class="me-lead">让孩子当主角：输入他的名字，动画屏幕上的文字就会用他的名字代替“小杰”。再录下你叫他名字的声音，卷卷说到“小杰”时就会换成你的录音。名字和录音只保存在这台手机或电脑上，不会上传。</p>
+<div class="row"><label for="meName">名字</label><input autocomplete="off" class="me-name" id="meName" maxlength="20" placeholder="孩子的名字"/><button class="me-hear" hidden="">听卷卷说</button></div>
+<p aria-live="polite" class="me-lib"></p>
+<details class="me-own"><summary>自己录下名字</summary>
+<div class="row"><button class="me-go">录下名字</button><button class="me-play" hidden="">播放</button><button class="me-del" hidden="">删除</button></div>
+<p aria-live="polite" class="me-st"></p></details>
+</div>
+<div class="row"><span>小杰的肤色</span><div class="row" id="skinSw" style="margin:0"></div></div>
+<div class="row"><span>小杰的卫衣</span><div class="row" id="topSw" style="margin:0"></div></div>
+</details>
+</div></header>
+<section class="band quiz nq"><div class="wrap">
+<h2>下一步是什么？</h2>
+<p>这里是一个步骤。点一下紧接着它的那张图片。</p>
+<div class="grid">
+<div id="nqNow"></div>
+<div><div class="opts" id="nqOpts"></div><div aria-live="polite" class="fb" id="nqFb"></div></div>
+</div>
+</div></section>
+<section class="band"><div class="wrap">
+<h2>一页看完这一集</h2>
+<p>出门时带上，或者和他的口袋卡片放在一起。</p>
+<div class="chart" id="chart"></div>
+</div></section>
+<section class="band guide"><div class="wrap">
+<h2>给家长和老师</h2>
+<div class="cols"><div>
+<h3>怎么使用</h3><ul><li>每天找一个平静的时间一起看一次。反复看才能记住。</li>
+<li>在真正上厕所之前，重放他觉得最难的那一步，然后马上去真的做一遍。</li>
+<li>每次都用卷卷的简短口令。每次都用同样的话，效果最好。</li>
+<li>一开始他需要多少帮助就给多少，然后慢慢减少：手把手、碰一下手肘、指一指图片，最后不用帮。</li>
+<li>他做对某一步，马上具体地表扬；整个流程做完后，给他最喜欢的奖励。</li></ul>
+<h3>在真实的地方练习</h3><ul>
+<li>先从一家你熟悉的、安静的商店或图书馆开始，挑人少的时候去。一起走一遍路线：标志、箭头、门、隔间。</li>
+<li>每次出门都玩“找厕所标志”的游戏，即使他不需要上厕所。他每找到一个标志都表扬他。</li>
+<li>先在家里练习问：“你好，请问厕所在哪里？”然后让他去问真的工作人员，你站在旁边。每次站得远一点。</li>
+<li>如果说话有困难，他可以出示<a href="away-cards.html">卡片页</a>上的“厕所在哪里？”卡片。</li>
+</ul></div><div>
+<h3>进哪个门？</h3><ul>
+<li>教他用男厕所的门；学习期间用隔间，不用小便池。隔间有隐私，步骤也和在家里一样。</li>
+<li>如果你需要帮他，而你不是男性，就一起用“大家都能用的”（无障碍或家庭）卫生间。很多地方允许照护者陪同进入。</li>
+</ul>
+<h3>安全</h3><ul>
+<li>约定一个碰头地点，就在厕所门外，你在那里等。他用完直接回到你身边。</li>
+<li>教他这条规则：只有在锁好的隔间里才脱裤子，开门锁之前把裤子全部拉好。</li>
+</ul>
+<div class="guess"><h3><span class="tag">假设</span>这一集默认的情况</h3><ul>
+<li>不同国家的标志不一样。动画里是常见的男女图案、“厕所”和“WC”。指给他看你们当地用的标志。</li>
+<li>他用会震动的手表或手机提醒器，就像“自己去上厕所”里那样。</li>
+</ul></div></div></div>
+</div></section>
+<script src="i18n.js"></script><script src="../music.js"></script>
+<script src="out-audio.js"></script>
+<script src="quiz-audio.js"></script>
+<script src="../out.js"></script>
+<script src="personal.js"></script>
+<script src="../progress.js"></script>
+<script src="../engine.js"></script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(()=>{})</script>
+</body>
+</html>
