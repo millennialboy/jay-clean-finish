@@ -2,7 +2,8 @@
 # (+ zh/names/index.json), the same way tools/names_gen.py does it for the English site.
 # Each name is said inside a short Mandarin carrier sentence and cut out with the voice's own timings, so it
 # has the pitch and pace of that spot in a line and blends with the pieces cut around 小杰 (voices_zh.py).
-# Names keep their English / pinyin-English pronunciation (same name list and IPA as the English library).
+# Same names as the English library: English names keep their English pronunciation; pinyin names
+# (Mingming, Haoran...) are said in Mandarin from common characters (hanzi_names.py).
 # Usage (repo root): python3 tools/zh/names_zh.py [limit] [only-slugs,comma,separated]
 import sys,os,re,json,subprocess,io,time
 from multiprocessing import Pool
@@ -52,6 +53,29 @@ def name_clip(nph,kind,parts):
     s=0 if t0==0 else max(0,int(edge[t0+1])-LEAD);e=max(0,int(edge[t1+1])-LEAD_END)
     x=a[s:e];q=np.where(np.abs(x)>0.003)[0]
     if len(q): x=x[max(0,q[0]-int(.01*SR)):q[-1]+int(.02*SR)]
+    if kind in 'xf' and len(x)>int(.4*SR):
+        # an English name at a sentence end trails off in a long breathy vowel that reads as an extra
+        # syllable ("Ethan-ne"); end it 80 ms sooner with a 40 ms fade
+        x=x[:len(x)-int(.08*SR)].copy();m=int(.04*SR);x[-m:]*=np.linspace(1,0,m)
+    n=min(len(x)//2,int(SR*.003))
+    if n>0: x=x.copy();x[:n]*=np.linspace(0,1,n);x[-n:]*=np.linspace(1,0,n)
+    return x
+def name_clip_zh(hz,kind):
+    """a name written in hanzi, said in Mandarin inside the carrier and cut out the same way voices_zh.py cuts 小杰"""
+    init()
+    from g2p import phon,HAN,SYL
+    t=CARRIERS[kind].replace(NAME,hz);p,ok=phon(t)
+    hzi=[m.start() for m in HAN.finditer(t)];sy=list(SYL.finditer(p))
+    if not ok or len(hzi)!=len(sy): return np.zeros(0,np.float32)
+    i0=t.index(hz);idx=[hzi.index(i) for i in range(i0,i0+len(hz))]
+    t0=sy[idx[0]].start();t1=sy[idx[-1]].end()
+    toks=_K.tokenizer.tokenize(p)
+    a,d=_S.run(None,{'input_ids':np.array([[0,*toks,0]],dtype=np.int64),'style':_ST[min(len(toks),509)],'speed':np.array([SPEED],dtype=np.float32)})
+    a=a.astype(np.float32).ravel();edge=(np.concatenate([[0],np.cumsum(d.ravel().astype(int))])*600).astype(int)
+    a=a/max(1e-6,np.abs(a).max())*0.89
+    s_=0 if t0==0 else max(0,int(edge[t0+1])-LEAD);e=max(0,int(edge[t1+1])-LEAD_END)
+    x=a[s_:e];q=np.where(np.abs(x)>0.003)[0]
+    if len(q): x=x[max(0,q[0]-int(.01*SR)):q[-1]+int(.02*SR)]
     n=min(len(x)//2,int(SR*.003))
     if n>0: x=x.copy();x[:n]*=np.linspace(0,1,n);x[-n:]*=np.linspace(1,0,n)
     return x
@@ -65,13 +89,14 @@ def work(item):
     for k in KINDS:
         fn=f'{OUT}/{k}/{slug}.mp3'
         if os.path.exists(fn): continue
-        a=name_clip(nph,k,PARTS)
+        a=name_clip_zh(nph[3:],k) if nph.startswith('ZH:') else name_clip(nph,k,PARTS)
         if len(a)<240: return None
         open(fn,'wb').write(mp3(a))
     return slug
 def items():
     """(slug, IPA) for every name in the English library, same order and spelling rules as names_gen.py"""
-    from pinyin import NAMES as PY,ipa
+    from pinyin import NAMES as PY
+    from hanzi_names import HZ
     from kokoro_onnx import Kokoro
     K=Kokoro(f'{MD}/kokoro-v1.0.onnx',f'{MD}/voices-v1.0.bin')
     en=open(os.path.join(TOOLS,'names-en.txt')).read().split()[:4000]
@@ -79,7 +104,7 @@ def items():
     for n,is_py in [(n,True) for n in PY]+[(n,False) for n in en]:
         slug=re.sub(r'[^a-z]','',n.lower())
         if not slug or slug in seen: continue
-        p=ipa(n) if is_py else K.tokenizer.phonemize(n,'en-us').strip()
+        p='ZH:'+HZ[n] if is_py else K.tokenizer.phonemize(n,'en-us').strip()   # pinyin names: Mandarin
         if not p: continue
         seen.add(slug);out.append((slug,p))
     return out
