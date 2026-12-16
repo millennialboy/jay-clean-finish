@@ -277,7 +277,7 @@ GUIDES['buzzer']=dict(title="Jay's toilet buzzer",blurb="A short cartoon about g
    <h3>How to use it</h3><ul>{COMMON_USE}</ul>
    <h3>Setting up the buzzer</h3><ul>
     <li>A vibrating watch or a phone in his pocket works well. Use a repeating timer, about every 60 to 90 minutes, plus 20 to 30 minutes after meals. Pick a picture of a toilet as the alarm label if the device shows one.</li>
-    <li>Teach it together first: when it buzzes, you both say "Buzz means toilet" and walk with him. Then walk a few steps behind. Then stay where you are and only point. Then do nothing.</li>
+    <li>Teach it together first: when it buzzes, you both say "Buzz means go" and walk with him. Then walk a few steps behind. Then stay where you are and only point. Then do nothing.</li>
     <li>Praise him the moment he heads off on his own, before he even gets there.</li>
    </ul></div><div>
    <h3>Why it works</h3><ul>
