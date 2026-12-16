@@ -105,9 +105,9 @@ CSS='''.cg h2{margin-top:36px}.cg .box{background:var(--panel);border-radius:20p
  .sks{grid-template-columns:1fr 1fr 1fr;gap:6px}.sk{border:1px solid #ccc;padding:6px 8px}.skh{font-size:14px}.skh img{width:64px}.cue{font-size:12px;margin:4px 0}.tip{font-size:11px}
  .grp{break-inside:avoid}.grp h3{font-size:17px;margin-top:10px}.grp h3 a{display:none}.gd{font-size:12px}
  .tb th,.tb td{padding:4px 6px}.words{font-size:12px}
- .pb{break-before:page}.qcpage{break-before:page;break-after:page}.qc{margin:0;border-width:3px;font-size:13.5px}.qc h2{font-size:26px}
+ .pb{break-before:page}.qcpage{break-before:page;break-after:page}.qc{margin:0;border-width:3px;font-size:15.5px}.qc h2{font-size:28px}.qc h3{font-size:19px;margin-top:14px}
  .logpage{page:land;break-before:page}.log td{height:64px}
- body.only-qc .cg>*:not(.qcpage){display:none!important}body.only-log .cg>*:not(.logpage){display:none!important}body.only-qc .qcpage,body.only-log .logpage{break-before:auto}
+ body.only-qc .cg .wrap>*:not(.qcpage){display:none!important}body.only-log .cg .wrap>*:not(.logpage){display:none!important}body.only-qc .qcpage,body.only-log .logpage{break-before:auto}
  a{color:inherit;text-decoration:none}}'''
 
 def qc():
