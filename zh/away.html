@@ -168,14 +168,15 @@ button.nqo.right{border-color:#2563eb}button.nqo.wrong{border-color:#d64045;opac
 </style>
 <style>body,button,input,select,textarea{font-family:Lexend,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","WenQuanYi Micro Hei",sans-serif}
 body{word-break:normal;line-break:strict}
-</style><style>.langsw{display:inline-flex;align-items:center;gap:4px;text-decoration:none;font-weight:700;font-size:15px;min-height:40px;padding:5px 14px;border-radius:999px;border:2px solid var(--line,#cfe0e4);background:var(--panel,#fff);color:var(--ink,#11313a)}
+</style><style>.langsw{display:inline-flex;align-items:center;gap:4px;justify-content:center;min-width:92px;box-sizing:border-box;text-decoration:none;font-weight:700;font-size:15px;min-height:40px;padding:5px 14px;border-radius:999px;border:2px solid var(--line,#cfe0e4);background:var(--panel,#fff);color:var(--ink,#11313a)}
 .langsw.float{position:absolute;top:10px;right:12px;z-index:30}
+@media (max-width:760px){body{padding-top:44px}.langsw.float{top:6px}}
 body.fsopen .langsw{display:none}
 @media print{.langsw{display:none}}
 </style></head>
-<body>
+<body><a class="langsw float" href="../away.html" hreflang="en" lang="en">English</a>
 <header class="band"><div class="wrap">
-<nav class="series"><a class="home" href="./">全部系列</a><a class="home mystars" href="progress.html"><svg aria-hidden="true" height="18" viewbox="0 0 40 40" width="18"><path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffc928"></path></svg> 我的星星</a><a class="langsw" href="../away.html" hreflang="en" lang="en">English</a></nav>
+<nav class="series"><a class="home" href="./">全部系列</a><a class="home mystars" href="progress.html"><svg aria-hidden="true" height="18" viewbox="0 0 40 40" width="18"><path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffc928"></path></svg> 我的星星</a></nav>
 <h1>在外面上厕所</h1>
 <button hidden="" id="inst" style="background:var(--accent);color:#fff;margin:0 0 12px">安装应用</button>
 <div hidden="" id="instTip" style="background:var(--panel);border-radius:14px;padding:10px 14px;margin:0 0 12px;font-weight:600"></div>

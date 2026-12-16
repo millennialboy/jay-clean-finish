@@ -24,8 +24,9 @@ FONT='Lexend,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","
 ZH_CSS=f'''body,button,input,select,textarea{{font-family:{FONT}}}
 body{{word-break:normal;line-break:strict}}
 '''
-SW_CSS='''.langsw{display:inline-flex;align-items:center;gap:4px;text-decoration:none;font-weight:700;font-size:15px;min-height:40px;padding:5px 14px;border-radius:999px;border:2px solid var(--line,#cfe0e4);background:var(--panel,#fff);color:var(--ink,#11313a)}
+SW_CSS='''.langsw{display:inline-flex;align-items:center;gap:4px;justify-content:center;min-width:92px;box-sizing:border-box;text-decoration:none;font-weight:700;font-size:15px;min-height:40px;padding:5px 14px;border-radius:999px;border:2px solid var(--line,#cfe0e4);background:var(--panel,#fff);color:var(--ink,#11313a)}
 .langsw.float{position:absolute;top:10px;right:12px;z-index:30}
+@media (max-width:760px){body{padding-top:44px}.langsw.float{top:6px}}
 body.fsopen .langsw{display:none}
 @media print{.langsw{display:none}}
 '''
@@ -69,12 +70,23 @@ JS=[
  ("""'Open the browser menu (⋮) and choose "Install app" or "Add to Home screen".'""","""'打开浏览器菜单（⋮），选择“安装应用”或“添加到主屏幕”。'"""),
  ("""register('sw.js')""","""register('../sw.js')"""),
 ]
-PJS=[  # personal.js, Chinese copy in zh/
- ("""async rollieHas(n){const sl=P.slug(n);""","""async rollieHas(n){return false;const sl=P.slug(n);"""),
- ("""lib.textContent='Rollie knows this name and will say it in her own voice.'""","""lib.textContent=''"""),
- ("""lib.textContent='Rollie doesn\\'t know "'+n+'" yet. Try another spelling, or record the name yourself below.';""","""lib.textContent='屏幕上的文字会用“'+n+'”。卷卷说到名字时，会播放你在下面录的声音。';"""),
+PJS=[  # personal.js, Chinese copy in zh/. 卷卷 says the name from her own library (zh/names/, tools/zh/names_zh.py);
+       # a parent's recording (saved on the English pages, same storage) is never played here.
+ ("""const listeners=[];""","""const listeners=[];
+// a name typed in Chinese characters is matched by its pinyin (明明 -> mingming), from tools/zh/hanzi-map.json
+const HZ={};Object.entries(HZMAP).forEach(([p,cs])=>{for(const c of cs)HZ[c]=p});const HZRE=/[\\u4e00-\\u9fff]/;"""),
+ ("""slug:n=>(n||'').toLowerCase().normalize('NFD').replace(/[^a-z]/g,''),""","""slug:n=>{n=n||'';if(HZRE.test(n))n=[...n].map(c=>HZ[c]||c).join('');return n.toLowerCase().normalize('NFD').replace(/[^a-z]/g,'')},
+ // which library name to use: the whole name, else without a surname (王浩然 -> haoran), else the first word
+ async key(n){n=(n||'').trim();if(!P._idx)P._idx=fetch('names/index.json').then(r=>r.ok?r.json():[]).then(a=>new Set(a)).catch(()=>new Set());const ix=await P._idx;
+  const ch=[...n],c=[P.slug(n)];if(HZRE.test(n)&&ch.length>1)c.push(P.slug(ch.slice(1).join('')));c.push(P.slug(n.split(/\\s+/)[0]));return c.find(x=>x&&ix.has(x))||''},"""),
+ ("""async rollieHas(n){const sl=P.slug(n);if(!sl)return false;if(!P._idx)P._idx=fetch('names/index.json').then(r=>r.ok?r.json():[]).then(a=>new Set(a)).catch(()=>new Set());return(await P._idx).has(sl)},""","""async rollieHas(n){return!!(await P.key(n))},"""),
+ ("""const r=await fetch('names/'+kind+'/'+P.slug(n)+'.mp3')""","""const r=await fetch('names/'+kind+'/'+(await P.key(n))+'.mp3')"""),
+ ("""async audio(){const r=await P.rollieAll();if(r)return{kinds:r,rollie:true};const w=await P.recording();return w?{buf:w,rollie:false}:null},""","""async audio(){const r=await P.rollieAll();return r?{kinds:r,rollie:true}:null},"""),
+ ("""lib.textContent='Rollie knows this name and will say it in her own voice.'""","""lib.textContent='卷卷会用她自己的声音说这个名字。按“听卷卷说”听一听。'"""),
+ ("""lib.textContent='Rollie doesn\\'t know "'+n+'" yet. Try another spelling, or record the name yourself below.';if(own)own.open=true""","""lib.textContent='卷卷还不会说“'+n+'”。屏幕上会显示这个名字，卷卷说话时还是说“小杰”。可以试试拼音或英文拼写，比如 Mingming。'"""),
+ ("""play.hidden=del.hidden=!a;""","""play.hidden=del.hidden=!a;go.hidden=true;if(own)own.hidden=!a;"""),
  ("""a?'Record again':'Record the name'""","""a?'重新录':'录下名字'"""),
- ("""say("This browser can't record sound. The typed name still shows on screen. To record, open the page in Safari or Chrome.")""","""say('这个浏览器不能录音。输入的名字仍然会显示在屏幕上。要录音，请用 Safari 或 Chrome 打开这个页面（在微信里可以点右上角 ··· 选“在浏览器中打开”）。')"""),
+ ("""say("This browser can't record sound. The typed name still shows on screen. To record, open the page in Safari or Chrome.")""","""say('')"""),
  ("""say('Recording deleted.')""","""say('录音已删除。')"""),
  ("""say('The microphone is blocked. Allow the microphone for this page, then try again.')""","""say('麦克风被禁止了。请允许这个页面使用麦克风，然后再试一次。')"""),
  ("""say("This browser can't record sound.")""","""say('这个浏览器不能录音。')"""),
@@ -117,22 +129,16 @@ def rel(v,tag):
 def fix_css(s): return re.sub(r'url\((?![\'"]?(?:data:|https?:|/))([\'"]?)([^)\'"]+)\1\)',lambda m:f'url({m[1]}../{m[2]}{m[1]})',s)
 def switch(soup,href,label,lang):
     a=soup.new_tag('a',href=href,attrs={'class':'langsw','hreflang':lang,'lang':lang});a.string=label
-    nav=soup.find('nav',class_='series')
-    if nav: nav.append(a)
-    else: a['class']='langsw float';soup.body.insert(0,a)
+    a['class']='langsw float';soup.body.insert(0,a)   # top right corner on every page, like the landing page
     st=soup.new_tag('style');st.string=SW_CSS;soup.head.append(st)
 def english_switch(f):
     """add (or refresh) the 中文 link on an English page"""
     s=open(f,encoding='utf-8').read();name=os.path.basename(f)
-    s=re.sub(r'<a class="langsw[^"]*"[^>]*>中文</a>','',s);s=re.sub(r'<style>\.langsw\{.*?</style>','',s,flags=re.S)
+    s=re.sub(r'\n?<a class="langsw[^"]*"[^>]*>中文</a>','',s);s=re.sub(r'<style>\.langsw\{.*?</style>\n?','',s,flags=re.S)
     # keep the file's original bytes: only insert the link and its style
     css=f'<style>{SW_CSS}</style>'
-    if 'class="series"' in s:
-        link=f'<a class="langsw" href="zh/{name}" hreflang="zh-CN" lang="zh-CN">中文</a>'
-        i=s.index('<nav class="series"');j=s.index('</nav>',i);s=s[:j]+link+s[j:]
-    else:
-        link=f'<a class="langsw float" href="zh/{name}" hreflang="zh-CN" lang="zh-CN">中文</a>'
-        i=s.index('<body');j=s.index('>',i)+1;s=s[:j]+'\n'+link+s[j:]
+    link=f'<a class="langsw float" href="zh/{name}" hreflang="zh-CN" lang="zh-CN">中文</a>'   # top right on every page
+    i=s.index('<body');j=s.index('>',i)+1;s=s[:j]+'\n'+link+s[j:]
     s=s.replace('</head>',css+'\n</head>',1)
     open(f,'w',encoding='utf-8').write(s)
 MISSING={}
@@ -181,6 +187,7 @@ if __name__=='__main__':
     p=open(f'{R}/personal.js',encoding='utf-8').read()
     for a,b in PJS:
         assert a in p,('personal.js changed:',a[:60]);p=p.replace(a,b)
+    p=p.replace('HZMAP',open(f'{HERE}/hanzi-map.json',encoding='utf-8').read().strip())
     open(f'{Z}/personal.js','w',encoding='utf-8').write(p)
     pages=sorted(glob.glob(f'{R}/*.html'))
     for f in pages:

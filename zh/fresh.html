@@ -154,12 +154,13 @@ button.nqo.right{border-color:#2563eb}button.nqo.wrong{border-color:#d64045;opac
 </style>
 <style>body,button,input,select,textarea{font-family:Lexend,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","WenQuanYi Micro Hei",sans-serif}
 body{word-break:normal;line-break:strict}
-</style><style>.langsw{display:inline-flex;align-items:center;gap:4px;text-decoration:none;font-weight:700;font-size:15px;min-height:40px;padding:5px 14px;border-radius:999px;border:2px solid var(--line,#cfe0e4);background:var(--panel,#fff);color:var(--ink,#11313a)}
+</style><style>.langsw{display:inline-flex;align-items:center;gap:4px;justify-content:center;min-width:92px;box-sizing:border-box;text-decoration:none;font-weight:700;font-size:15px;min-height:40px;padding:5px 14px;border-radius:999px;border:2px solid var(--line,#cfe0e4);background:var(--panel,#fff);color:var(--ink,#11313a)}
 .langsw.float{position:absolute;top:10px;right:12px;z-index:30}
+@media (max-width:760px){body{padding-top:44px}.langsw.float{top:6px}}
 body.fsopen .langsw{display:none}
 @media print{.langsw{display:none}}
 </style></head>
-<body>
+<body><a class="langsw float" href="../fresh.html" hreflang="en" lang="en">English</a>
 <svg aria-hidden="true" height="0" style="position:absolute" width="0"><defs>
 <lineargradient id="gWall" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e3f6f2"></stop><stop offset="1" stop-color="#c7ebe4"></stop></lineargradient>
 <lineargradient id="gFloor" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e6cfb3"></stop><stop offset="1" stop-color="#d6bb99"></stop></lineargradient>
@@ -171,10 +172,10 @@ body.fsopen .langsw{display:none}
 <radialgradient cx=".5" cy=".45" id="gVig" r=".75"><stop offset=".55" stop-color="#0a2a2a" stop-opacity="0"></stop><stop offset="1" stop-color="#0a2a2a" stop-opacity=".28"></stop></radialgradient>
 </defs></svg>
 <header class="band"><div class="wrap">
-<nav aria-label="本系列的各集" class="series"><a class="home" href="./">全部系列</a><a class="home mystars" href="progress.html"><svg aria-hidden="true" height="18" viewbox="0 0 40 40" width="18"><path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffc928"></path></svg> 我的星星</a><a class="home" href="routine.html">小杰上厕所全过程</a><a href="alarm.html"><b>1</b><span>身体闹钟</span></a><a href="sit.html"><b>2</b><span>坐马桶</span></a><a href="go.html"><b>3</b><span>放轻松拉出来</span></a><a href="wiping.html"><b>4</b><span>擦干净</span></a><a aria-current="page" class="on" href="fresh.html"><b>5</b><span>最后收尾</span></a><a class="langsw" href="../fresh.html" hreflang="en" lang="en">English</a></nav>
+<nav aria-label="本系列的各集" class="series"><a class="home" href="./">全部系列</a><a class="home mystars" href="progress.html"><svg aria-hidden="true" height="18" viewbox="0 0 40 40" width="18"><path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffc928"></path></svg> 我的星星</a><a class="home" href="routine.html">小杰上厕所全过程</a><a href="alarm.html"><b>1</b><span>身体闹钟</span></a><a href="sit.html"><b>2</b><span>坐马桶</span></a><a href="go.html"><b>3</b><span>放轻松拉出来</span></a><a href="wiping.html"><b>4</b><span>擦干净</span></a><a aria-current="page" class="on" href="fresh.html"><b>5</b><span>最后收尾</span></a></nav>
 <h1>小杰的最后收尾</h1>
 <p>小杰上厕所全过程，第5集，共5集。一部关于最后收尾的小动画：拉上内裤和外裤、冲水、和泡泡一起好好洗手，然后照镜子检查衣服。</p>
-<div class="play-note"><b>新功能：边看边玩！</b> 按“观看”。卷卷会暂停几次动画并提问：点对图片就能得到一颗星星。看完动画后，往下滑到 <a href="#order">把步骤排好顺序</a>。小提示：打开动画下面的 <b>专属定制</b> ，录下孩子的名字，卷卷就会叫他的名字。</div>
+<div class="play-note"><b>新功能：边看边玩！</b> 按“观看”。卷卷会暂停几次动画并提问：点对图片就能得到一颗星星。看完动画后，往下滑到 <a href="#order">把步骤排好顺序</a>。小提示：打开动画下面的 <b>专属定制</b> ，输入孩子的名字，卷卷就会叫他的名字。</div>
 <div class="tv">
 <div class="stage" id="stage">
 <svg aria-label="动画画面" id="scr" preserveaspectratio="xMidYMid slice" role="img" viewbox="0 0 1600 900"><g id="root"></g></svg>
@@ -199,10 +200,10 @@ body.fsopen .langsw{display:none}
 <details class="set">
 <summary>专属定制：名字、声音和外观</summary>
 <div class="me" data-personal="">
-<p class="me-lead">让孩子当主角：输入他的名字，动画屏幕上的文字就会用他的名字代替“小杰”。再录下你叫他名字的声音，卷卷说到“小杰”时就会换成你的录音。名字和录音只保存在这台手机或电脑上，不会上传。</p>
+<p class="me-lead">让孩子当主角：输入他的名字，动画屏幕上的文字就会用他的名字代替“小杰”，卷卷说到“小杰”时，也会用她自己的声音说出这个名字。名字只保存在这台手机或电脑上，不会上传。</p>
 <div class="row"><label for="meName">名字</label><input autocomplete="off" class="me-name" id="meName" maxlength="20" placeholder="孩子的名字"/><button class="me-hear" hidden="">听卷卷说</button></div>
 <p aria-live="polite" class="me-lib"></p>
-<details class="me-own"><summary>自己录下名字</summary>
+<details class="me-own"><summary>以前录的名字（中文版不会播放）</summary>
 <div class="row"><button class="me-go">录下名字</button><button class="me-play" hidden="">播放</button><button class="me-del" hidden="">删除</button></div>
 <p aria-live="polite" class="me-st"></p></details>
 </div>
