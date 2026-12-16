@@ -670,11 +670,11 @@ function advance(dt){
   if(act!==voiceActive){voiceActive=act;duck()}talkAmp+=(clamp(amp*5)-talkAmp)*.5}
  else if(an&&voiceActive>0){an.getFloatTimeDomainData(abuf);let s=0;for(let i=0;i<abuf.length;i+=4)s+=abuf[i]*abuf[i];const r=Math.sqrt(s/(abuf.length/4));talkAmp+=(clamp(r*5)-talkAmp)*.5}else talkAmp*=.7;
  if(inst)inst.draw(gT);
- if(playing&&inst&&sceneT>inst.tl.end+.9){if(cur<scenes.length-1){if(quizFor(cur)){showQuiz(cur);return 'quiz'}go(cur+1,true);return 'next'}else{setPlay(false);if(!earned){earned=true;addStar(3)}$('start').classList.remove('hide');$('startTxt').textContent='Watch again';return 'end'}}
+ if(playing&&inst&&sceneT>inst.tl.end+.9){if(cur<scenes.length-1){if(quizFor(cur)){showQuiz(cur);return 'quiz'}go(cur+1,true);return 'next'}else{setPlay(false);if(!earned){earned=true;addStar(3);if(JP)JP.watched(L.id)}$('start').classList.remove('hide');$('startTxt').textContent='Watch again';return 'end'}}
 }
 function frame(t){const dt=Math.min(.05,(t-lastF)/1000||0);lastF=t;advance(dt);requestAnimationFrame(frame)}
 function wake(){$('start').classList.add('hide');if(!started){started=true;return initAudio().catch(()=>{})}return Promise.resolve()}
-$('start').onclick=async()=>{if(phone()&&innerHeight>innerWidth&&!fsOn)setFS(true);const again=$('startTxt').textContent==='Watch again';$('start').classList.remove('hide');await wake();$('start').classList.add('hide');go(again?0:cur,true);earned=again?false:earned};
+$('start').onclick=async()=>{if(phone()&&innerHeight>innerWidth&&!fsOn)setFS(true);const again=$('startTxt').textContent==='Watch again';$('start').classList.remove('hide');await wake();$('start').classList.add('hide');if(JP&&(again||cur===0))JP.started(L.id);go(again?0:cur,true);earned=again?false:earned};
 $('play').onclick=async()=>{if(!started){$('start').click();return}if(!playing&&inst&&sceneT>inst.tl.end){go(cur===scenes.length-1?0:cur+1,true);return}setPlay(!playing)};
 const jump=async i=>{await wake();go(i,true)};
 
@@ -702,7 +702,8 @@ $('steps').innerHTML=scenes.map((s,k)=>`<button data-k="${k}">${k&&k<=NSTEP?`<b>
 /* ---------- stars, chart, look ---------- */
 const S={skin:'#e8b48a',top:'#3f7cf4',stars:0};try{Object.assign(S,JSON.parse(localStorage.getItem('jay-set')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('jay-set',JSON.stringify(S))}catch(e){}};
-function addStar(n){S.stars+=n;$('starN').textContent=S.stars;save();if(!REC&&L.id){try{const d=JSON.parse(localStorage.getItem('jay-done')||'{}');d[L.id]=1;localStorage.setItem('jay-done',JSON.stringify(d))}catch(e){}}}
+const JP=(!REC&&window.JP)||null; // progress.js: stars by day, lessons and questions, kept on this device only
+function addStar(n){S.stars+=n;$('starN').textContent=S.stars;save();if(JP)JP.star(L.id,n);if(!REC&&L.id){try{const d=JSON.parse(localStorage.getItem('jay-done')||'{}');d[L.id]=1;localStorage.setItem('jay-done',JSON.stringify(d))}catch(e){}}}
 K.addStar=addStar;
 $('starN').textContent=S.stars;
 function snap(k,t,gt=3.3){const sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','0 0 1600 900');sv.setAttribute('preserveAspectRatio','xMidYMid slice');const g=document.createElementNS(NS,'g');sv.appendChild(g);
@@ -764,11 +765,12 @@ function showQuiz(k){const Q=QZ[k];asked[k]=1;playing=false;$('play').textConten
   <button class="yt-skip">Skip</button></div>`;
  $('stage').appendChild(ov);caption('');
  const close=()=>{ov.remove();go(cur+1,true)};
- ov.querySelector('.yt-hear').onclick=()=>talk(Q.q);ov.querySelector('.yt-skip').onclick=()=>{stopVoices();close()};
+ const qt=CL[Q.q]?CL[Q.q].c:'';let wrong=0;
+ ov.querySelector('.yt-hear').onclick=()=>talk(Q.q);ov.querySelector('.yt-skip').onclick=()=>{stopVoices();if(JP)JP.skipped(L.id,k,qt,wrong);close()};
  let done=false;
  [...ov.querySelectorAll('.yt-o')].forEach(bt=>bt.onclick=()=>{if(done)return;
-  if(bt.dataset.ok==='1'){done=true;bt.classList.add('right');ov.classList.add('win');addStar(1);sfx('ding');sfx('sparkle');const d=talk(Q.yes||praise());setTimeout(close,Math.max(1800,d*1000+700))}
-  else{bt.classList.add('wrong');sfx('boing');talk(Q.no||pickOne(NO));setTimeout(()=>bt.classList.remove('wrong'),700)}});
+  if(bt.dataset.ok==='1'){done=true;if(JP)JP.answered(L.id,k,qt,wrong===0,wrong);bt.classList.add('right');ov.classList.add('win');addStar(1);sfx('ding');sfx('sparkle');const d=talk(Q.yes||praise());setTimeout(close,Math.max(1800,d*1000+700))}
+  else{wrong++;bt.classList.add('wrong');sfx('boing');talk(Q.no||pickOne(NO));setTimeout(()=>bt.classList.remove('wrong'),700)}});
  setTimeout(()=>talk(named('qn_turn')?['qn_turn',Q.q]:Q.q),250)}
 window.__quiz=k=>{if(QZ[k])showQuiz(k)};window.__qk=()=>Object.keys(QZ);
 if(quizOn&&$('mus')){const qb=document.createElement('button');qb.id='qz';qb.setAttribute('aria-pressed','true');qb.textContent='Questions on';qb.onclick=()=>{quizOn=!quizOn;qb.textContent=quizOn?'Questions on':'Questions off';qb.setAttribute('aria-pressed',quizOn)};$('mus').after(qb)}
@@ -779,15 +781,15 @@ if(L.order&&NSTEP>2){
  sec.innerHTML=`<div class="wrap"><h2>Put the steps in order</h2><p>Tap the pictures in order. What does Jay do first?</p><div class="og-slots" id="ogSlots"></div><div class="og-pool" id="ogPool"></div><div class="fb" id="ogFb" aria-live="polite"></div><button id="ogAgain" class="og-again hide">Play again</button></div>`;
  const anc=($('nqNow')&&$('nqNow').closest('section'))||document.querySelector('header.band').nextElementSibling;anc.before(sec);
  const thumbs={};const th=k=>thumbs[k]||(thumbs[k]=snap(k,L.snapAt&&L.snapAt[k]));
- function og(){let nextK=1;$('ogFb').textContent='';$('ogAgain').classList.add('hide');
+ let ogWrong=0;function og(){let nextK=1;ogWrong=0;$('ogFb').textContent='';$('ogAgain').classList.add('hide');
   $('ogSlots').innerHTML=[...Array(NSTEP)].map((_,i)=>`<div class="og-slot"><b>${i+1}</b></div>`).join('');
   let ks=[...Array(NSTEP)].map((_,i)=>i+1);do{ks.sort(()=>Math.random()-.5)}while(ks.every((v,i)=>v===i+1));
   $('ogPool').innerHTML=ks.map(k=>`<button class="nqo og-c" data-k="${k}" aria-label="${scenes[k].key}"><figure class="thumb">${th(k)}<figcaption>${scenes[k].key}</figcaption></figure></button>`).join('');
   [...$('ogPool').children].forEach(bt=>bt.onclick=async()=>{if(!started){started=true;await initAudio().catch(()=>{})}const k=+bt.dataset.k;
    if(k===nextK){const slot=$('ogSlots').children[k-1];slot.innerHTML=`<b>${k}</b><figure class="thumb">${th(k)}<figcaption>${scenes[k].key}</figcaption></figure>`;slot.classList.add('in');bt.remove();sfx('ding');
-    if(nextK===NSTEP){addStar(3);talk(named('qn_done')?'qn_done':'qorderdone');$('ogFb').textContent='All in order'+(kidName()?', '+kidName():'')+'! 3 stars!';$('ogAgain').classList.remove('hide')}
+    if(nextK===NSTEP){addStar(3);if(JP)JP.ordered(L.id,ogWrong);talk(named('qn_done')?'qn_done':'qorderdone');$('ogFb').textContent='All in order'+(kidName()?', '+kidName():'')+'! 3 stars!';$('ogAgain').classList.remove('hide')}
     else{talk(praise());$('ogFb').textContent='Yes'+(kidName()?', '+kidName():'')+'! Step '+k+'. What comes next?'}nextK++}
-   else{bt.classList.add('wrong');sfx('boing');talk(pickOne(NO));$('ogFb').textContent='Not that one yet. Which step is number '+nextK+'?';setTimeout(()=>bt.classList.remove('wrong'),700)}})}
+   else{ogWrong++;bt.classList.add('wrong');sfx('boing');talk(pickOne(NO));$('ogFb').textContent='Not that one yet. Which step is number '+nextK+'?';setTimeout(()=>bt.classList.remove('wrong'),700)}})}
  $('ogAgain').onclick=og;og()}
 
 /* ---------- video recording mode (?rec) ---------- */

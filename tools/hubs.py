@@ -1,7 +1,7 @@
 # Builds index.html (all series), routine.html and own.html (series hubs), own-plan.html and own-chart.html.
 import re,html,sys,os
 sys.path.insert(0,os.path.dirname(__file__))
-from page import PANEL,INTERACTIVE,PARTS,OWN,AWAY,DRESS,HYG,DAY,TRICKY,css,EXTRA_CSS,series
+from page import PANEL,INTERACTIVE,PARTS,OWN,AWAY,DRESS,HYG,DAY,TRICKY,SERIES,css,EXTRA_CSS,series
 src=open('wiping.html').read()
 inst=re.search(r'(<script>\n\(function\(\)\{const b=document.getElementById\(\'inst\'\).*?</script>)',src,re.S).group(1)
 HEAD='''<!DOCTYPE html>
@@ -39,6 +39,7 @@ HEAD='''<!DOCTYPE html>
 <body>
 '''
 TAIL='''<script src="personal.js"></script>
+<script src="progress.js"></script>
 <script>try{{const d=JSON.parse(localStorage.getItem('jay-done')||'{{}}');document.querySelectorAll('.card[data-id]').forEach(c=>{{if(d[c.dataset.id])c.querySelector('.done').hidden=false}})}}catch(e){{}}</script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{{}})</script>
 '''+inst.replace('{','{{').replace('}','}}')+'''
@@ -53,11 +54,22 @@ INSTALL='''<button id="inst" hidden style="background:var(--accent);color:#fff;m
 <div id="instTip" hidden style="background:var(--panel);border-radius:14px;padding:10px 14px;margin:0 0 12px;font-weight:600"></div>'''
 
 # landing
+WM_JS='''<script>addEventListener('DOMContentLoaded',function(){if(!window.JP)return;const w=JP.week(0),t=JP.dayKey();document.getElementById('wmN').textContent=w.total;
+document.getElementById('wmD').innerHTML=w.days.map(d=>`<i class="${d.n?'y':''}${d.k===t?' t':''}" title="${d.n} stars">${d.d.toLocaleDateString('en-GB',{weekday:'narrow'})}</i>`).join('')})</script>
+'''
+WM_CSS='''.wkmini{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;background:var(--panel);border:3px solid var(--star);border-radius:18px;padding:10px 16px;margin:0 0 6px;text-decoration:none;color:var(--ink);font-weight:700}
+.wkmini svg{width:30px;height:30px;vertical-align:-8px;margin-right:6px}.wm-t b{font-size:26px;margin-right:4px}
+.wm-d{display:flex;gap:5px}.wm-d i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--soft);font-size:14px}
+.wm-d i.y{background:var(--star);color:#11313a}.wm-d i.t{outline:3px solid var(--accent)}
+.wm-go{margin-left:auto;color:var(--accent)}
+.mystars svg{vertical-align:-3px}
+'''
 write('index.html',"Jay & Rollie toilet lessons","Cartoon lessons that teach toileting step by step, with Jay and Rollie the talking toilet roll.",f'''<header class="band"><div class="wrap">
 <h1>Jay &amp; Rollie toilet lessons</h1>
 {INSTALL}
 <p>Short cartoons with Jay and Rollie, the talking toilet roll, that teach toileting one small step at a time. Turn the sound on and pick a series.</p>
 <div class="play-note"><b>New: play along!</b> Every cartoon now stops a few times for Rollie's questions. Tap the right picture to earn a star. Under each cartoon there is a game: put the steps in order. You can also <a href="#mine">record your child's name</a> so Rollie says it.</div>
+<a class="wkmini" href="progress.html" id="wkMini"><span class="wm-t"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffc928"/></svg><b id="wmN">0</b> stars this week</span><span class="wm-d" id="wmD"></span><span class="wm-go">My stars &rarr;</span></a>
 <div class="cards big">
 {card('routine.html','wiping','5 cartoons',"Jay's toilet routine","The whole routine, from noticing the body signal to washing hands.")}
 {card('own.html','buzzer','2 cartoons + plan + chart','Going on my own','Going to the toilet by himself, when the buzzer says or his body tells him, and staying dry.',alt=True)}
@@ -80,16 +92,16 @@ write('index.html',"Jay & Rollie toilet lessons","Cartoon lessons that teach toi
   <li><b>Morning and bedtime</b> puts it all together into two daily routines.</li>
   <li><b>Tricky moments</b> are social stories for the times that go wrong or feel hard: asking in class, accidents, busy toilets, illness and trips.</li>
  </ul></div><div><ul>
-  <li>Stars are shared across all lessons and saved on this device.</li>
+  <li>Stars are shared across all lessons and saved on this device only. <a href="progress.html">My stars</a> shows the stars for each week, which cartoons have been watched and which play-along questions are still hard.</li>
   <li>Each cartoon also comes as an MP4 video for sharing.</li>
  </ul></div></div>
 </div></section>
-''')
+'''+WM_JS,extra=WM_CSS)
 
 # routine hub
 cards=''.join(card(f'{pid}.html',pid,f'Part {i}'+(' · Play along' if pid in INTERACTIVE else ''),t,d,did=pid) for i,(pid,t,d) in enumerate(PARTS,1))
 write('routine.html',"Jay's toilet routine","A five-part cartoon series that teaches the whole toilet routine, step by step.",f'''<header class="band"><div class="wrap">
-<nav class="series"><a class="home" href="./">All series</a></nav>
+<nav class="series"><a class="home" href="./">All series</a><a class="home mystars" href="progress.html"><svg viewBox="0 0 40 40" width="18" height="18" aria-hidden="true"><path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffc928"/></svg> My stars</a></nav>
 <h1>Jay's toilet routine</h1>
 {INSTALL}
 <p>Five short cartoons with Jay and Rollie. Together they cover the whole routine, from noticing the body signal to washing hands. Turn the sound on and pick a part.</p>
@@ -115,7 +127,7 @@ oc=''.join(card(f'{pid}.html',pid,f'Part {i}'+(' · Play along' if pid in INTERA
 oc+=card('own-plan.html','plan','For you','Parent plan','The day-by-day plan: log, toilet times, buzzer, prompts, rewards, accidents.',alt=True)
 oc+=card('own-chart.html','chart','Print','Star chart','A week of toilet trips. Tap or colour a star for each success.',alt=True)
 write('own.html','Going on my own',"Cartoons, a parent plan and a star chart for going to the toilet independently.",f'''<header class="band"><div class="wrap">
-<nav class="series"><a class="home" href="./">All series</a></nav>
+<nav class="series"><a class="home" href="./">All series</a><a class="home mystars" href="progress.html"><svg viewBox="0 0 40 40" width="18" height="18" aria-hidden="true"><path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffc928"/></svg> My stars</a></nav>
 <h1>Going on my own</h1>
 {INSTALL}
 <p>For when the hard part is getting to the toilet on time, without being told. Two cartoons for him, plus a plan and a star chart for you.</p>
@@ -243,7 +255,7 @@ $('clr').onclick=()=>{{S.c={{}};save();paint()}};paint()}})();
 ac=''.join(card(f'{pid}.html',pid,f'Part {i}'+(' · Play along' if pid in INTERACTIVE else ''),t,d,did=pid) for i,(pid,t,d) in enumerate(AWAY,1))
 ac+=card('away-cards.html','cards','Print','Cards and checklist','Pocket cards he can show, toilet signs to learn, and an outing checklist for you.',alt=True)
 write('away.html','Toilets away from home',"Cartoons and printable cards for using toilets in shops, school and other public places.",f'''<header class="band"><div class="wrap">
-<nav class="series"><a class="home" href="./">All series</a></nav>
+<nav class="series"><a class="home" href="./">All series</a><a class="home mystars" href="progress.html"><svg viewBox="0 0 40 40" width="18" height="18" aria-hidden="true"><path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffc928"/></svg> My stars</a></nav>
 <h1>Toilets away from home</h1>
 {INSTALL}
 <p>For taking the toilet routine out of the house: shops, school, the park. Two cartoons for him, plus pocket cards and an outing checklist.</p>
@@ -333,7 +345,7 @@ write('away-cards.html','Toilets away from home: cards and checklist',"Printable
 dc=''.join(card(f'{pid}.html',pid,f'Part {i}'+(' · Play along' if pid in INTERACTIVE else ''),t,d,did=pid) for i,(pid,t,d) in enumerate(DRESS,1))
 dc+=card('dress-chart.html','dresschart','Print','Dressing checklist','A picture checklist for the wardrobe door, with a tick for each day.',alt=True)
 write('dressing.html','Dressing myself',"Cartoons and a picture checklist for getting dressed independently.",f'''<header class="band"><div class="wrap">
-<nav class="series"><a class="home" href="./">All series</a></nav>
+<nav class="series"><a class="home" href="./">All series</a><a class="home mystars" href="progress.html"><svg viewBox="0 0 40 40" width="18" height="18" aria-hidden="true"><path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffc928"/></svg> My stars</a></nav>
 <h1>Dressing myself</h1>
 {INSTALL}
 <p>Getting dressed alone, in the right order and the right way round. Two cartoons for him, plus a picture checklist for the wardrobe door.</p>
@@ -374,7 +386,7 @@ write('dress-chart.html','Dressing checklist',"A printable picture checklist for
 hc=''.join(card(f'{pid}.html',pid,f'Part {i}'+(' · Play along' if pid in INTERACTIVE else ''),t,d,did=pid) for i,(pid,t,d) in enumerate(HYG,1))
 hc+=card('hygiene-chart.html','hygchart','Print','Shower steps and fresh chart','Shower steps for the bathroom wall, and a weekly fresh chart.',alt=True)
 write('hygiene.html','Shower and hygiene',"Cartoons and charts for showering independently and daily teen hygiene.",f"""<header class="band"><div class="wrap">
-<nav class="series"><a class="home" href="./">All series</a></nav>
+<nav class="series"><a class="home" href="./">All series</a><a class="home mystars" href="progress.html"><svg viewBox="0 0 40 40" width="18" height="18" aria-hidden="true"><path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffc928"/></svg> My stars</a></nav>
 <h1>Shower and hygiene</h1>
 {INSTALL}
 <p>Showering alone, and the daily jobs that keep a growing teen fresh. Two cartoons with Rollie and Sudsy, plus a shower steps sheet and a weekly chart.</p>
@@ -423,7 +435,7 @@ write('hygiene-chart.html','Shower steps and fresh chart',"A printable shower st
 yc=''.join(card(f'{pid}.html',pid,f'Part {i}'+(' · Play along' if pid in INTERACTIVE else ''),t,d,did=pid) for i,(pid,t,d) in enumerate(DAY,1))
 yc+=card('day-chart.html','daychart','Print','Picture schedules','Morning and bedtime picture schedules with a tick for each step.',alt=True)
 write('day.html','Morning and bedtime',"Cartoons and picture schedules for morning and bedtime routines.",f"""<header class="band"><div class="wrap">
-<nav class="series"><a class="home" href="./">All series</a></nav>
+<nav class="series"><a class="home" href="./">All series</a><a class="home mystars" href="progress.html"><svg viewBox="0 0 40 40" width="18" height="18" aria-hidden="true"><path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffc928"/></svg> My stars</a></nav>
 <h1>Morning and bedtime</h1>
 {INSTALL}
 <p>Two daily routines that bring it all together: toilet, washing, dressing and teeth, in the same order every day. Two cartoons, plus picture schedules for his door.</p>
@@ -460,7 +472,7 @@ write('day-chart.html','Picture schedules',"Printable morning and bedtime pictur
 tc=''.join(card(f'{pid}.html',pid,f'Story {i}'+(' · Play along' if pid in INTERACTIVE else ''),t,d,did=pid) for i,(pid,t,d) in enumerate(TRICKY,1))
 tc+=card('tricky-stories.html','trickystories','Print','Stories and cards to print','The four stories in his own words ("I can..."), with pictures, plus pocket cards with the words to say.',alt=True)
 write('tricky.html','Tricky moments',"Social stories with Jay and Rollie for tricky toilet moments: asking in class, after an accident, busy toilets, being ill or travelling.",f"""<header class="band"><div class="wrap">
-<nav class="series"><a class="home" href="./">All series</a></nav>
+<nav class="series"><a class="home" href="./">All series</a><a class="home mystars" href="progress.html"><svg viewBox="0 0 40 40" width="18" height="18" aria-hidden="true"><path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffc928"/></svg> My stars</a></nav>
 <h1>Tricky moments</h1>
 {INSTALL}
 <p>Social stories for the moments that make going on his own hard: needing to ask in class, an accident at school, busy and noisy toilets, and being ill or away from home. Each one shows what happens, how it might feel, and exactly what he can do and say.</p>
@@ -530,3 +542,111 @@ write('tricky-stories.html','Tricky moments: stories and cards to print',"Printa
 </div>
 </div></header>
 """,extra=ST_CSS)
+
+# progress: the child's stars by week, and a parent view of lessons and play-along questions (all on this device)
+import json
+LESSONS=json.dumps([dict(name=v['name'],hub=v['hub'],parts=[dict(id=p,t=t) for p,t,_ in v['parts']]) for v in SERIES.values()])
+PG_CSS='''
+.wk{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;background:var(--panel);border-radius:24px;padding:18px 22px;box-shadow:0 10px 30px rgba(10,40,45,.12)}
+.wk-big{display:flex;align-items:center;gap:12px}.wk-big svg{width:64px;height:64px}.wk-big b{font-size:56px;line-height:1;font-weight:800}
+.wk-big small{display:block;font-size:16px;color:var(--soft);font-weight:600}
+.wk-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;flex:1;min-width:280px}
+.wd{background:var(--bg);border-radius:16px;padding:8px 4px 10px;text-align:center;border:3px solid transparent}
+.wd.today{border-color:var(--accent)}.wd.future{opacity:.45}
+.wd i{display:block;font-style:normal;font-weight:700;font-size:14px;color:var(--soft)}
+.wd svg{width:34px;height:34px;display:block;margin:4px auto}.wd b{font-size:20px}
+.wd.zero svg path{fill:var(--line)}
+.wk-nav{display:flex;gap:8px;align-items:center;margin:14px 0 0}.wk-nav span{font-weight:700;min-width:12ch;text-align:center}
+.goal{width:100%;margin-top:4px}.goal-bar{height:22px;border-radius:12px;background:var(--bg);overflow:hidden}.goal-bar i{display:block;height:100%;background:linear-gradient(90deg,#ffc928,#ff7a45);border-radius:12px;transition:width .5s}
+.goal p{margin:6px 0 0;font-weight:700}
+.sum{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:12px 0 8px}
+.sum div{background:var(--bg);border-radius:16px;padding:12px 16px}.sum b{display:block;font-size:26px;font-weight:800}.sum span{color:var(--soft);font-weight:600}
+.hq{list-style:none;padding:0;margin:10px 0;display:grid;gap:10px}
+.hq li{background:var(--bg);border-radius:16px;padding:12px 16px;border-left:6px solid #d64045}.hq li.ok{border-left-color:#3fae7c}.hq li.mid{border-left-color:#ffc928}
+.hq q{display:block;font-weight:700;font-size:18px;quotes:none}.hq small{display:block;margin-top:2px}
+.hq a{color:var(--ok);font-weight:600}
+.ls{display:grid;gap:8px;margin:8px 0 18px}
+.lr{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;background:var(--bg);border-radius:16px;padding:8px;text-decoration:none;color:var(--ink)}
+.lr img{width:96px;height:54px;border-radius:10px;object-fit:cover;display:block}
+.lr b{display:block}.lr span{color:var(--soft);font-size:15px}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:8px;margin-right:6px;background:var(--line);color:var(--ink)}
+.chip.y{background:#3fae7c;color:#fff}.chip.s{background:#ffc928;color:#11313a}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.tools input{font:inherit;font-size:18px;width:6em;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink)}
+.tools button.warn{background:#d64045;color:#fff}
+.priv{background:#e6f7ee;color:#11313a;border-radius:16px;padding:10px 16px;font-weight:600}
+.guide .tools button{background:var(--line);color:var(--ink)}.guide .tools button.warn{background:#d64045;color:#fff}
+@media print{.series,#inst,#instTip,.wk-nav,.tools,.noprint{display:none!important}body{background:#fff}.band{padding:8px 0}.wk,.lr,.hq li,.sum div{box-shadow:none;break-inside:avoid}}
+'''
+write('progress.html','My stars',"Stars earned this week, lessons watched and which play-along questions are hard. Saved on this device only.",'''<header class="band"><div class="wrap">
+<nav class="series"><a class="home" href="./">All series</a><a class="home mystars on" href="progress.html" aria-current="page">My stars</a></nav>
+<h1 id="ttl">My stars</h1>
+__INSTALL__
+<p>Every right answer, every finished cartoon and every steps game earns stars. Here are the stars for this week.</p>
+<div class="wk" id="wk" aria-live="polite"></div>
+<div class="wk-nav"><button id="prevW" aria-label="Week before">&larr; Week before</button><span id="wkName">This week</span><button id="nextW" aria-label="Week after">Week after &rarr;</button></div>
+</div></header>
+<section class="band guide"><div class="wrap">
+ <h2>For parents: progress</h2>
+ <p class="priv">Saved only on this phone or computer. Nothing is sent anywhere and there is no account. Another phone, another browser, or clearing the browser's data starts fresh. Inside WeChat the stars are kept apart from the phone's own browser, so use the same one each time.</p>
+ <div class="sum" id="sum"></div>
+ <h3>Questions that are hard right now</h3>
+ <p id="hqLead">Questions where the first tap was wrong, or that were skipped. Watch that part again together, pause before the question and talk about the pictures.</p>
+ <ul class="hq" id="hq"></ul>
+ <details id="allQ"><summary><b>All questions answered</b></summary><ul class="hq" id="hqAll"></ul></details>
+ <h3>Lessons</h3>
+ <div id="les"></div>
+ <h3>Weekly goal</h3>
+ <div class="tools"><label for="goalIn">Stars to aim for each week</label><input id="goalIn" type="number" min="0" max="500" inputmode="numeric" placeholder="e.g. 20"><button id="goalSet">Save goal</button><small>0 or empty means no goal. Agree a small reward for reaching it.</small></div>
+ <div class="tools"><button id="prn">Print or save as PDF</button><button id="rst">Clear all stars and progress</button><span id="rstMsg" aria-live="polite"></span></div>
+</div></section>
+<script>
+addEventListener('DOMContentLoaded',function(){
+const LESSONS=__LESSONS__;const JP=window.JP,$=id=>document.getElementById(id);if(!JP)return;
+const STAR='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffc928"/></svg>';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nm=()=>{try{return(window.PERSONAL&&PERSONAL.name())||''}catch(e){return''}};
+const withName=s=>nm()?s.replace(/\\bJay\\b/g,nm()):s;
+const fmt=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})};
+const allStars=()=>{try{return JSON.parse(localStorage.getItem('jay-set')||'{}').stars||0}catch(e){return 0}};
+const legacy=()=>{try{return JSON.parse(localStorage.getItem('jay-done')||'{}')}catch(e){return{}}};
+let off=0;
+function week(){const o=JP.load(),w=JP.week(off,o),today=JP.dayKey();
+ $('ttl').textContent=nm()?nm()+"'s stars":'My stars';
+ $('wkName').textContent=off===0?'This week':off===-1?'Last week':'Week of '+fmt(JP.dayKey(w.start));$('nextW').disabled=off>=0;
+ const g=o.goal||0;
+ $('wk').innerHTML=`<div class="wk-big">${STAR}<div><b>${w.total}</b><small>${off===0?'stars this week':'stars that week'}</small></div></div>
+ <div class="wk-days">${w.days.map(d=>`<div class="wd${d.k===today?' today':''}${d.k>today?' future':''}${d.n?'':' zero'}"><i>${d.d.toLocaleDateString('en-GB',{weekday:'short'})}</i>${STAR}<b>${d.k>today?'':d.n}</b></div>`).join('')}</div>
+ ${g?`<div class="goal"><div class="goal-bar"><i style="width:${Math.min(100,Math.round(w.total/g*100))}%"></i></div><p>${w.total>=g?'Goal reached! '+g+' stars. Well done!':(g-w.total)+' more star'+(g-w.total>1?'s':'')+' to reach the goal of '+g+'.'}</p></div>`:''}`}
+function parent(){const o=JP.load(),L=legacy(),all=LESSONS.flatMap(s=>s.parts);
+ const tw=JP.week(0,o),lw=JP.week(-1,o);
+ const seen=id=>{const l=o.lessons[id];return l?l.w>0:!!L[id]};const watched=all.filter(p=>seen(p.id)).length;
+ const qs=Object.entries(o.q).map(([k,r])=>{const[id,sc]=k.split(':');return{id,sc:+sc,...r}});
+ const ft=qs.reduce((a,r)=>a+r.ft,0),tries=qs.reduce((a,r)=>a+r.n,0);
+ $('sum').innerHTML=[[tw.total,'stars this week'],[lw.total,'stars last week'],[allStars(),'stars in all'],[watched+' of '+all.length,'cartoons watched to the end'],[tries?Math.round(ft/tries*100)+'%':'–','questions right on the first tap'],[tw.days.filter(d=>d.n).length+' of 7','days with stars this week']]
+  .map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+ const title=id=>{for(const s of LESSONS){const i=s.parts.findIndex(p=>p.id===id);if(i>=0)return s.name+', part '+(i+1)+': '+s.parts[i].t}return id};
+ const score=r=>r.n?(r.n-r.ft)/r.n:0;
+ const row=r=>{const sc=score(r),cls=sc>=.5?'':sc>0?'mid':'ok';
+  return `<li class="${cls}"><q>${esc(withName(r.t||'Question'))}</q><small>Right on the first tap ${r.ft} of ${r.n} time${r.n>1?'s':''}${r.wr?' · '+r.wr+' wrong tap'+(r.wr>1?'s':''):''}${r.sk?' · skipped '+r.sk+'×':''} · last ${fmt(r.last)}</small><small><a href="${r.id}.html">${esc(withName(title(r.id)))}</a></small></li>`};
+ const hard=qs.filter(r=>score(r)>0).sort((a,b)=>score(b)-score(a)||b.n-a.n||(b.last>a.last?1:-1));
+ $('hq').innerHTML=hard.slice(0,8).map(row).join('')||`<li class="ok"><q>${qs.length?'None right now. Every question answered so far was right on the first tap.':'No questions answered yet.'}</q><small>${qs.length?'Try a new part, or turn the questions back on if they are off.':'Watch a cartoon with "Questions on" and tap the pictures when Rollie asks.'}</small></li>`;
+ $('hqLead').hidden=!hard.length;
+ $('allQ').hidden=!qs.length;
+ $('hqAll').innerHTML=[...qs].sort((a,b)=>a.id===b.id?a.sc-b.sc:title(a.id)<title(b.id)?-1:1).map(row).join('');
+ $('les').innerHTML=LESSONS.map(s=>`<h4 style="margin:14px 0 4px"><a href="${s.hub}">${esc(withName(s.name))}</a></h4><div class="ls">${s.parts.map((p,i)=>{const l=o.lessons[p.id],og=o.order[p.id];
+   const q=qs.filter(r=>r.id===p.id),qf=q.reduce((a,r)=>a+r.ft,0),qn=q.reduce((a,r)=>a+r.n,0);
+   const st=l&&l.w?`<span class="chip y">Watched ${l.w}×</span>`:!l&&L[p.id]?'<span class="chip y">Watched</span>':l?'<span class="chip s">Started</span>':'<span class="chip">Not yet</span>';
+   const bits=[];if(l&&l.s)bits.push(l.s+' stars');if(qn)bits.push('questions right first time '+qf+' of '+qn);if(og)bits.push('steps game done '+og.n+'×'+(og.best===0?', no mistakes':''));if(l&&l.last)bits.push('last '+fmt(l.last));
+   return `<a class="lr" href="${p.id}.html"><img src="thumbs/${p.id}.jpg" alt="" width="96" height="54" loading="lazy"><div><b>Part ${i+1}: ${esc(withName(p.t))}</b>${st}<span>${bits.join(' · ')||'Nothing yet'}</span></div></a>`}).join('')}</div>`).join('');
+ $('goalIn').value=o.goal||''}
+function all(){week();parent()}
+$('prevW').onclick=()=>{off--;week()};$('nextW').onclick=()=>{if(off<0){off++;week()}};
+$('goalSet').onclick=()=>{JP.setGoal(+$('goalIn').value||0);all();$('goalSet').textContent='Saved';setTimeout(()=>$('goalSet').textContent='Save goal',1500)};
+$('prn').onclick=()=>{$('allQ').open=true;print()};
+let arm=0;$('rst').onclick=()=>{if(!arm){arm=1;$('rst').classList.add('warn');$('rst').textContent='Tap again to clear everything';$('rstMsg').textContent='This removes all stars and progress on this device. The name and recording are kept.';setTimeout(()=>{if(arm){arm=0;$('rst').classList.remove('warn');$('rst').textContent='Clear all stars and progress';$('rstMsg').textContent=''}},5000);return}
+ arm=0;JP.reset();$('rst').classList.remove('warn');$('rst').textContent='Clear all stars and progress';$('rstMsg').textContent='Cleared.';off=0;all()};
+addEventListener('pageshow',all);addEventListener('storage',all);all();
+});
+</script>
+'''.replace('__LESSONS__',LESSONS).replace('__INSTALL__',INSTALL),extra=PG_CSS)

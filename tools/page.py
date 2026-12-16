@@ -78,7 +78,7 @@ def group(cur):
         if cur in [p[0] for p in v['parts']] or cur in [e[0] for e in v['extras']]: return v
 def series(cur):
     g=group(cur)
-    out=[f'<nav class="series" aria-label="Lessons in the series"><a class="home" href="./">All series</a><a class="home" href="{g["hub"]}">{html.escape(g["name"])}</a>']
+    out=[f'<nav class="series" aria-label="Lessons in the series"><a class="home" href="./">All series</a><a class="home mystars" href="progress.html"><svg viewBox="0 0 40 40" width="18" height="18" aria-hidden="true"><path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffc928"/></svg> My stars</a><a class="home" href="{g["hub"]}">{html.escape(g["name"])}</a>']
     for i,(pid,t,_) in enumerate(g['parts'],1):
         out.append(f'<a href="{pid}.html"{" class=\"on\" aria-current=\"page\"" if pid==cur else ""}><b>{i}</b><span>{t}</span></a>')
     for href,t in g['extras']:
@@ -174,6 +174,7 @@ def page(pid,title,blurb,guide,chartnote):
 <script src="quiz-audio.js"></script>
 <script src="{pid}.js"></script>
 <script src="personal.js"></script>
+<script src="progress.js"></script>
 <script src="engine.js"></script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{{}})</script>
 </body>

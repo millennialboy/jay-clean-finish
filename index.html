@@ -163,6 +163,12 @@ button.nqo.right{border-color:#2563eb}button.nqo.wrong{border-color:#d64045;opac
 .no.alt{background:#2563eb}
 .done{display:inline-block;margin-top:10px;color:#fff;background:var(--ok);font-weight:700;font-size:14px;padding:2px 10px;border-radius:8px}
 .done[hidden]{display:none}
+.wkmini{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;background:var(--panel);border:3px solid var(--star);border-radius:18px;padding:10px 16px;margin:0 0 6px;text-decoration:none;color:var(--ink);font-weight:700}
+.wkmini svg{width:30px;height:30px;vertical-align:-8px;margin-right:6px}.wm-t b{font-size:26px;margin-right:4px}
+.wm-d{display:flex;gap:5px}.wm-d i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--soft);font-size:14px}
+.wm-d i.y{background:var(--star);color:#11313a}.wm-d i.t{outline:3px solid var(--accent)}
+.wm-go{margin-left:auto;color:var(--accent)}
+.mystars svg{vertical-align:-3px}
 
 </style>
 </head>
@@ -173,6 +179,7 @@ button.nqo.right{border-color:#2563eb}button.nqo.wrong{border-color:#d64045;opac
 <div id="instTip" hidden style="background:var(--panel);border-radius:14px;padding:10px 14px;margin:0 0 12px;font-weight:600"></div>
 <p>Short cartoons with Jay and Rollie, the talking toilet roll, that teach toileting one small step at a time. Turn the sound on and pick a series.</p>
 <div class="play-note"><b>New: play along!</b> Every cartoon now stops a few times for Rollie's questions. Tap the right picture to earn a star. Under each cartoon there is a game: put the steps in order. You can also <a href="#mine">record your child's name</a> so Rollie says it.</div>
+<a class="wkmini" href="progress.html" id="wkMini"><span class="wm-t"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffc928"/></svg><b id="wmN">0</b> stars this week</span><span class="wm-d" id="wmD"></span><span class="wm-go">My stars &rarr;</span></a>
 <div class="cards big">
 <a class="card" href="routine.html"><img src="thumbs/wiping.jpg" alt="" width="800" height="450" loading="lazy"><div class="ct"><span class="no">5 cartoons</span><h2>Jay's toilet routine</h2><p>The whole routine, from noticing the body signal to washing hands.</p></div></a>
 <a class="card" href="own.html"><img src="thumbs/buzzer.jpg" alt="" width="800" height="450" loading="lazy"><div class="ct"><span class="no alt">2 cartoons + plan + chart</span><h2>Going on my own</h2><p>Going to the toilet by himself, when the buzzer says or his body tells him, and staying dry.</p></div></a>
@@ -202,11 +209,14 @@ button.nqo.right{border-color:#2563eb}button.nqo.wrong{border-color:#d64045;opac
   <li><b>Morning and bedtime</b> puts it all together into two daily routines.</li>
   <li><b>Tricky moments</b> are social stories for the times that go wrong or feel hard: asking in class, accidents, busy toilets, illness and trips.</li>
  </ul></div><div><ul>
-  <li>Stars are shared across all lessons and saved on this device.</li>
+  <li>Stars are shared across all lessons and saved on this device only. <a href="progress.html">My stars</a> shows the stars for each week, which cartoons have been watched and which play-along questions are still hard.</li>
   <li>Each cartoon also comes as an MP4 video for sharing.</li>
  </ul></div></div>
 </div></section>
+<script>addEventListener('DOMContentLoaded',function(){if(!window.JP)return;const w=JP.week(0),t=JP.dayKey();document.getElementById('wmN').textContent=w.total;
+document.getElementById('wmD').innerHTML=w.days.map(d=>`<i class="${d.n?'y':''}${d.k===t?' t':''}" title="${d.n} stars">${d.d.toLocaleDateString('en-GB',{weekday:'narrow'})}</i>`).join('')})</script>
 <script src="personal.js"></script>
+<script src="progress.js"></script>
 <script>try{const d=JSON.parse(localStorage.getItem('jay-done')||'{}');document.querySelectorAll('.card[data-id]').forEach(c=>{if(d[c.dataset.id])c.querySelector('.done').hidden=false})}catch(e){}</script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 <script>
