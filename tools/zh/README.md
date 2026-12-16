@@ -51,6 +51,10 @@ names of the English library (same spellings and pronunciation) in four Mandarin
 per spot in a line (s: starts a sentence "小杰在看书。", m: middle "现在，小杰可以挑了。",
 x: before ！ "做得好，小杰！", f: before 。 "晚安，小杰。"), and cuts it out with the voice's own timings
 -> `zh/names/<kind>/<slug>.mp3` + `zh/names/index.json` (about 2.5 hours on 4 cores).
+`names_fit.py` then fits every clip to the pitch and loudness 小杰 really has at that spot (targets measured
+from all real lines, `name-targets.json`; pitch shifted with rubberband, formants kept): left alone, names came
+out 2 to 6 semitones too high (English names have no tones) and 1 to 3 dB too loud, which is what sounded
+"out of sync". Run it after `names_zh.py`.
 A name typed in Chinese characters is matched by its pinyin (`hanzi-map.json`, from `hanzi_map.py`):
 the whole name, then without the surname (王浩然 -> haoran).
 
