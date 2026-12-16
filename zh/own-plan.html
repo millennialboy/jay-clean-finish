@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>自己去上厕所：家长计划</title>
+<meta content="一个一步一步的计划，帮助有发育迟缓的青少年自己去上厕所，减少尿裤子。" name="description"/>
+<style>@font-face{font-family:Lexend;font-style:normal;font-weight:400 800;font-display:swap;src:url(../fonts/lexend.woff2) format('woff2')}</style>
+<link href="../manifest.webmanifest" rel="manifest"/>
+<meta content="#0f2a30" name="theme-color"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="Jay" name="apple-mobile-web-app-title"/>
+<link href="../icon-180.png" rel="apple-touch-icon"/>
+<link href="../icon-192.png" rel="icon"/>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e6f5f2,#0d2226);--panel:light-dark(#ffffff,#15323a);--ink:light-dark(#11313a,#e7f5f3);--soft:light-dark(#4a6870,#a9c6c9);--line:light-dark(#c9e2de,#2a4b52);--accent:#ff7a45;--star:#ffc928;--ok:#2563eb;--skin:#e8b48a;--top:#3f7cf4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,4vw,56px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 8px;font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:0 0 12px}
+h3{font-size:20px;margin:22px 0 6px}
+p{max-width:68ch}
+header p{margin:0 0 18px;color:var(--soft);font-size:18px}
+.tv{background:#0f2a30;border-radius:24px;overflow:hidden;box-shadow:0 18px 50px rgba(10,40,45,.25)}
+.stage{position:relative;aspect-ratio:16/9;width:100%;background:#cfeee8;overflow:hidden}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pill{position:absolute;left:2.2%;top:3.5%;background:var(--accent);color:#fff;font-weight:800;font-size:clamp(16px,2.6vw,30px);padding:.25em .7em;border-radius:.6em;box-shadow:0 4px 0 rgba(0,0,0,.15);transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .3s}
+.pill.hide{opacity:0;transform:scale(.6)}
+.cnt{position:absolute;right:2.2%;top:3.5%;background:rgba(255,255,255,.92);color:#11313a;font-weight:600;font-size:clamp(12px,1.4vw,16px);padding:.35em .8em;border-radius:1em}
+.cap{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);width:max-content;max-width:88%;background:rgba(12,32,38,.82);color:#fff;font-weight:600;font-size:clamp(15px,2.3vw,27px);line-height:1.3;padding:.35em .8em;border-radius:.6em;text-align:center;transition:opacity .25s}
+.cap:empty{opacity:0}
+.start{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,30,35,.35);border:0;border-radius:0;cursor:pointer;padding:0;width:100%;height:100%}
+.start:hover{background:rgba(10,30,35,.25)}
+.start span{display:flex;align-items:center;gap:.5em;background:var(--accent);color:#fff;font-weight:800;font-size:clamp(20px,3vw,34px);padding:.5em 1.1em;border-radius:1em;box-shadow:0 8px 0 rgba(0,0,0,.18)}
+.start svg{width:1.1em;height:1.1em}
+.start small{display:block;color:#fff;font-size:15px;margin-top:10px;text-align:center}
+.start.hide{display:none}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;align-items:center;background:#0f2a30}
+button{font:inherit;font-weight:600;min-height:46px;padding:8px 18px;border-radius:14px;border:0;background:#1d4048;color:#e7f5f3;cursor:pointer}
+button:hover{background:#25505a}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.main{background:var(--accent);color:#fff;min-width:120px}
+.ctl .sp{flex:1}
+.stars{font-weight:700;color:#fff;display:flex;align-items:center;gap:6px;padding-right:6px}
+.stars svg{width:24px;height:24px}
+.steps{display:flex;gap:6px;overflow-x:auto;padding:4px 14px 14px;background:#0f2a30;scrollbar-width:thin}
+.steps button{flex:none;min-height:40px;padding:6px 12px;font-size:14px;font-weight:600;background:#163840;color:#bcd7d6;border-radius:12px}
+.steps button b{color:var(--star);margin-right:5px}
+.steps button.on{background:#e7f5f3;color:#11313a}
+.steps button.done{color:#fff}
+details.set{margin-top:14px;background:var(--panel);border-radius:18px;padding:12px 20px}
+details.set summary{cursor:pointer;font-weight:600;min-height:32px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.row>span{width:8em}
+.sw{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;border:2px solid var(--line)}
+.sw.on{outline:3px solid var(--ink);outline-offset:2px}
+.quiz{background:#11313a;color:#e7f5f3}
+.quiz .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:center}
+@media(min-width:800px){.quiz .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.paper{background:#cfeee8;border-radius:22px;max-width:460px;width:100%;overflow:hidden}
+.paper svg{display:block;width:100%}
+.quiz button{font-size:20px;min-height:60px}
+.quiz .fb{font-size:22px;font-weight:600;min-height:2.6em;margin-top:14px}
+.chart{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:16px}
+.thumb{background:var(--panel);border-radius:16px;overflow:hidden;margin:0}
+.thumb svg{display:block;width:100%;aspect-ratio:16/9}
+.thumb figcaption{padding:8px 12px;font-weight:600;font-size:16px}
+.thumb figcaption b{color:var(--accent);margin-right:6px}
+.guide{background:var(--panel)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 48px}
+@media(min-width:860px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.guide li{margin:6px 0}
+.guess{background:var(--bg);border-radius:18px;padding:6px 22px 14px;margin-top:22px}
+.tag{display:inline-block;background:var(--star);color:#11313a;font-size:13px;font-weight:700;padding:1px 8px;border-radius:8px;margin-right:6px}
+small{color:var(--soft);font-size:14px}
+.stage{container-type:inline-size}
+.pill{font-size:clamp(14px,2.6cqw,30px)}.cnt{font-size:clamp(11px,1.4cqw,16px)}.cap{font-size:clamp(14px,2.4cqw,27px)}.start span{font-size:clamp(18px,3.2cqw,34px)}
+#fsb svg{width:20px;height:20px;vertical-align:-4px}
+.tv.fs{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100dvh;z-index:100;border-radius:0;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#000;container-type:size}
+.tv.fs .stage{width:min(100cqw,calc((100cqh - 62px)*16/9));flex:none}
+.tv.fs .ctl{width:min(100cqw,calc((100cqh - 62px)*16/9));padding:6px 8px;gap:6px;flex-wrap:nowrap;background:#000}
+.tv.fs .ctl button{min-height:44px;padding:6px 12px;font-size:15px}
+.tv.fs .steps,.tv.fs #again,.tv.fs .stars{display:none}
+@media (orientation:portrait){.tv.fs.rot{width:100vh;width:100dvh;height:100vw;transform:translateX(100vw) rotate(90deg);transform-origin:top left}}
+body.fsopen{overflow:hidden}
+@media (max-width:700px){.band{padding-left:10px;padding-right:10px}header h1{font-size:30px}header p{font-size:16px;margin-bottom:12px}.tv{border-radius:16px}.ctl{gap:6px;padding:8px}.ctl button{padding:8px 12px}#again{display:none}}
+@media (orientation:landscape) and (max-height:560px){header.band{padding-top:0}header h1,header>.wrap>p{display:none}.tv:not(.fs){display:flex;flex-direction:column;align-items:center;height:100vh;height:100dvh;border-radius:0;margin:0 calc(-1*max(4vw,16px));container-type:size}.tv:not(.fs) .stage{width:min(100cqw,calc((100cqh - 62px)*16/9));flex:none}.tv:not(.fs) .ctl{width:min(100cqw,calc((100cqh - 62px)*16/9));padding:6px 8px;gap:6px;flex-wrap:nowrap}.tv:not(.fs) .ctl button{min-height:44px;padding:6px 12px;font-size:15px}.tv:not(.fs) .steps,.tv:not(.fs) #again,.tv:not(.fs) .stars{display:none}}
+.series{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;align-items:center}
+.series a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);background:var(--panel);border:2px solid var(--line);padding:5px 12px 5px 6px;border-radius:999px;font-weight:600;font-size:15px;min-height:40px}
+.series a b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--line);color:var(--ink);font-size:14px}
+.series a.on{border-color:var(--accent)}.series a.on b{background:var(--accent);color:#fff}
+.series a.home{padding:5px 14px}
+.series a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.nq .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+@media(min-width:800px){.nq .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}}
+.nq .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nq .thumb{color:#11313a;background:#fff}
+button.nqo{padding:0;background:none;border-radius:16px;min-height:0;border:4px solid transparent;text-align:left}
+button.nqo:hover{background:none;border-color:#ffc928}
+button.nqo.right{border-color:#2563eb}button.nqo.wrong{border-color:#d64045;opacity:.6}
+.nextp{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:14px;margin-top:8px}
+@media (max-width:700px){.series a span{display:none}.series a{padding:5px 6px}.series a.home{padding:5px 12px}}
+.me{margin:6px 0 10px}.me .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.me-lead{margin:4px 0;color:var(--soft)}.me-name{font:inherit;font-size:18px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;min-width:220px}
+.me label{font-weight:700}.me-lib{font-weight:600;margin:2px 0;color:#1f7a50}.me-own{margin-top:6px}.me-own summary{cursor:pointer;font-weight:600}.me-st{font-weight:600;min-height:1.2em;margin:4px 0}.me.rec .me-st{color:#d64045}.me.rec .me-go{background:#d64045;color:#fff}
+.me-card{background:var(--panel);border-radius:18px;padding:14px 20px;margin:16px 0}.me-card h2{margin:0 0 4px}
+.cnt.btn{cursor:pointer;background:#3fae7c;color:#fff;font-weight:800;pointer-events:auto;z-index:3}
+.play-note{background:#fff3c4;border:3px solid #ffc928;border-radius:16px;padding:10px 16px;margin:0 0 14px;font-weight:600;color:#11313a}.play-note b{color:#d0570f}
+.yt{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,30,35,.55);z-index:5;container-type:inline-size}
+.yt-box{background:#fff;border-radius:22px;padding:2.2cqw 2.6cqw;width:86%;box-shadow:0 10px 40px rgba(0,0,0,.25);text-align:center}
+.yt-top{display:flex;justify-content:space-between;align-items:center}
+.yt-tag{background:#ff7a45;color:#fff;font-weight:800;border-radius:999px;padding:.25em .9em;font-size:max(15px,2.4cqw)}
+.yt-hear,.yt-hear:hover{background:#e8f1ff;color:#2563eb;border:0;border-radius:50%;width:max(44px,5.4cqw);height:max(44px,5.4cqw);padding:0;display:grid;place-items:center;cursor:pointer}.yt-hear svg{width:60%}
+.yt-q{font-weight:800;color:#11313a;font-size:max(17px,3.1cqw);line-height:1.25;margin:1.4cqw 0 1.8cqw}
+.yt-opts{display:grid;grid-template-columns:1fr 1fr;gap:2.2cqw}
+.yt-o{background:#fff;border:5px solid #dbe6ea;border-radius:18px;padding:1cqw;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.8cqw;color:#11313a;font-size:max(15px,2.5cqw);transition:transform .15s}
+.yt-o:hover,.yt-o:focus-visible,.yt-o:active{background:#fff;color:#11313a;border-color:#ffc928;transform:scale(1.03)}
+.yt-pic{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#eef4f6}.yt-pic svg{width:100%;height:100%;display:block}
+.yt-o.right,.yt-o.right:hover{border-color:#3fae7c;background:#e6f7ee;animation:ytpop .5s}
+.yt-o.wrong,.yt-o.wrong:hover{background:#fff;border-color:#d64045;animation:ytshake .5s}
+.yt.win .yt-o:not(.right){opacity:.35}
+.yt-skip{margin-top:1.4cqw;background:none;border:0;color:#5b6b72;text-decoration:underline;font-size:max(13px,1.6cqw);cursor:pointer;min-height:0}
+@container (max-width:640px){.yt-box{padding:8px 12px;width:90%}.yt-q{font-size:15px;margin:4px 0 8px}.yt-o{font-size:14px;padding:4px;gap:2px;border-width:4px}.yt-tag{font-size:13px}.yt-hear,.yt-hear:hover{width:34px;height:34px}.yt-pic{aspect-ratio:2.1/1}.yt-skip{margin-top:4px;font-size:12px}}
+@keyframes ytshake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+@keyframes ytpop{50%{transform:scale(1.08)}}
+.og-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.og-slot{border:3px dashed #b9cdd3;border-radius:16px;min-height:110px;position:relative;display:grid;place-items:center;background:#fff}
+.og-slot>b{position:absolute;top:6px;left:8px;z-index:1;background:#ff7a45;color:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center}
+.og-slot.in{border:3px solid #3fae7c;animation:ytpop .4s}.og-slot .thumb{margin:0;width:100%}
+.og-pool{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+button.og-c.wrong{border-color:#d64045;animation:ytshake .5s}
+.og-again{margin-top:10px}.og-again.hide{display:none}
+.series{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;align-items:center}
+.series a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);background:var(--panel);border:2px solid var(--line);padding:5px 12px 5px 6px;border-radius:999px;font-weight:600;font-size:15px;min-height:40px}
+.series a b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--line);color:var(--ink);font-size:14px}
+.series a.on{border-color:var(--accent)}.series a.on b{background:var(--accent);color:#fff}
+.series a.home{padding:5px 14px}
+.series a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.nq .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+@media(min-width:800px){.nq .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}}
+.nq .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nq .thumb{color:#11313a;background:#fff}
+button.nqo{padding:0;background:none;border-radius:16px;min-height:0;border:4px solid transparent;text-align:left}
+button.nqo:hover{background:none;border-color:#ffc928}
+button.nqo.right{border-color:#2563eb}button.nqo.wrong{border-color:#d64045;opacity:.6}
+.nextp{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:14px;margin-top:8px}
+@media (max-width:700px){.series a span{display:none}.series a{padding:5px 6px}.series a.home{padding:5px 12px}}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin-top:20px}
+.cards.big{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.card{display:flex;flex-direction:column;background:var(--panel);border-radius:22px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 10px 30px rgba(10,40,45,.12);border:3px solid transparent;transition:transform .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.card img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.ct{padding:14px 18px 18px}.ct h2{font-size:26px;margin:4px 0 4px}.ct p{margin:0;color:var(--soft)}
+.no{display:inline-block;background:var(--accent);color:#fff;font-weight:800;font-size:14px;padding:2px 10px;border-radius:8px}
+.no.alt{background:#2563eb}
+.done{display:inline-block;margin-top:10px;color:#fff;background:var(--ok);font-weight:700;font-size:14px;padding:2px 10px;border-radius:8px}
+.done[hidden]{display:none}
+.plan h2{margin-top:34px}.plan ol>li{margin:8px 0}
+.stage{background:var(--panel);border-radius:20px;padding:6px 22px 14px;margin:18px 0}
+.stage h2{margin-top:14px}.stage h2 b{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;margin-right:10px;font-size:22px;vertical-align:3px}
+table{border-collapse:collapse;width:100%;background:#fff;color:#11313a}
+th,td{border:1.5px solid #c9e2de;padding:6px 8px;text-align:left}
+.log td{height:30px}.log th{font-size:14px}
+.ladder td:first-child{font-weight:800;color:var(--accent);width:3em;text-align:center}
+.keybox{background:var(--bg);border-radius:14px;padding:10px 16px}
+.printbtn{background:var(--accent);color:#fff}
+@media print{.series,.printbtn,#inst,#instTip{display:none!important}body{background:#fff;color:#000;font-size:13px}.band{padding:8px 0}.stage{break-inside:avoid;border:1px solid #ccc}.logpage{break-before:page}}
+</style>
+<style>body,button,input,select,textarea{font-family:Lexend,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","WenQuanYi Micro Hei",sans-serif}
+body{word-break:normal;line-break:strict}
+</style><style>.langsw{display:inline-flex;align-items:center;gap:4px;text-decoration:none;font-weight:700;font-size:15px;min-height:40px;padding:5px 14px;border-radius:999px;border:2px solid var(--line,#cfe0e4);background:var(--panel,#fff);color:var(--ink,#11313a)}
+.langsw.float{position:absolute;top:10px;right:12px;z-index:30}
+body.fsopen .langsw{display:none}
+@media print{.langsw{display:none}}
+</style></head>
+<body>
+<header class="band plan"><div class="wrap">
+<nav aria-label="本系列的各集" class="series"><a class="home" href="./">全部系列</a><a class="home mystars" href="progress.html"><svg aria-hidden="true" height="18" viewbox="0 0 40 40" width="18"><path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffc928"></path></svg> 我的星星</a><a class="home" href="own.html">自己去上厕所</a><a href="buzzer.html"><b>1</b><span>厕所提醒器</span></a><a href="dry.html"><b>2</b><span>保持干爽</span></a><a class="home on" href="own-plan.html">家长计划</a><a class="home" href="own-chart.html">星星表</a><a class="langsw" href="../own-plan.html" hreflang="en" lang="en">English</a></nav>
+<div hidden=""><button hidden="" id="inst" style="background:var(--accent);color:#fff;margin:0 0 12px">安装应用</button>
+<div hidden="" id="instTip" style="background:var(--panel);border-radius:14px;padding:10px 14px;margin:0 0 12px;font-weight:600"></div></div>
+<h1>自己去上厕所：家长计划</h1>
+<p>这个计划适用于主要问题是没能及时去厕所、所以经常尿裤子的情况。当每个照顾他的人（家里、学校、照护者）都用同样的时间、同样的话和同样的奖励时，效果最好。请打印出来分享，连同<a href="carers.html">给老师、家人和照护者的指南</a>一起。</p>
+<button class="printbtn" onclick="print()">打印这个计划</button>
+<div class="stage"><h2><b>1</b>第1周：观察并记录</h2>
+<p>先什么都不要改。一周内，大约每30分钟检查一次，在下面的记录表里写一个字母：</p>
+<p class="keybox"><b>D</b> 干的 <b>W</b> 湿了 <b>S</b> 拉在裤子里（便便） <b>T</b> 用了厕所 <b>M</b> 吃饭或喝了很多水</p>
+<p>一周后你就能看出他的规律：他能保持干爽多久，以及尿裤子常发生在什么时间（通常在吃饭喝水后30到60分钟）。</p></div>
+<div class="stage"><h2><b>2</b>设定他的上厕所时间</h2><ul>
+<li>选一个比他平时保持干爽的时间稍短一点的间隔。对大多数孩子来说，是每60到90分钟一次。</li>
+<li>加上固定时间：起床后、每顿饭后20到30分钟、出门前和睡觉前。</li>
+<li>每次坐的时间都很短：大约3分钟。没出来也没关系，他试过了。千万不要把让他坐着当作惩罚。</li>
+</ul></div>
+<div class="stage"><h2><b>3</b>厕所提醒器，以及逐渐减少帮助</h2>
+<p>设置会震动的手表或他口袋里的手机，在每个上厕所时间震动。先一起看<a href="buzzer.html">小杰的厕所提醒器</a>。一震动，只说“一震就去”。然后一次退一级：</p>
+<table class="ladder"><tbody>
+<tr><td>1</td><td>陪他走到厕所，手搭在他的肩上。</td></tr>
+<tr><td>2</td><td>在他后面隔几步跟着。</td></tr>
+<tr><td>3</td><td>待在原地。指一指，说“一震就去”。</td></tr>
+<tr><td>4</td><td>只指一指，或者出示厕所卡。不说话。</td></tr>
+<tr><td>5</td><td>什么都不做。提醒器是他唯一的提醒。</td></tr>
+</tbody></table>
+<p>连续3天顺利以后，进到下一级。如果又开始尿裤子，就退回一级，过几天再说。这很正常，不是失败。</p></div>
+<div class="stage"><h2><b>4</b>有效的奖励</h2><ul>
+<li><b>要快。</b>成功后几秒钟之内就表扬，并说出来：“你自己去了！真是高手！”</li>
+<li>每次成功，就在<a href="own-chart.html">星星表</a>上<b>贴一颗星星</b>。没有任何人提醒、自己去了，得<b>一颗金星</b>。</li>
+<li>检查时<b>裤子是干的，也得一颗星星</b>。</li>
+<li>攒够约定数量的星星后（从5到10颗开始），<b>由他自己选奖品</b>。比如：多一点游戏时间、喜欢的零食、出去玩一次、选晚饭吃什么。</li>
+<li>绝不收回星星。奖励只给成功。尿裤子只是这次没有星星。</li>
+</ul></div>
+<div class="stage"><h2><b>5</b>不小心尿裤子时</h2><ul>
+<li>保持平静，少说话：“你尿裤子了。我们去换衣服吧。”</li>
+<li>他尽量自己做：脱下湿衣服，放进洗衣篮，换上干的。保持中立，不当作惩罚。</li>
+<li>不责备，也不要额外大惊小怪或给太多关注。表扬他告诉了你。</li>
+<li>写在记录表上。如果总是在同一时间尿裤子，就在那之前15分钟加一次提醒。</li>
+<li>一起看<a href="dry.html">小杰保持干爽</a>，学习该怎么做。</li>
+</ul></div>
+<div class="stage"><h2><b>6</b>慢慢拉长间隔</h2><ul>
+<li>连续3天都保持干爽后，提醒的间隔加15分钟。</li>
+<li>每次他不靠提醒器、因为自己身体的信号去了，都要大大地庆祝。这才是真正的目标。</li>
+<li>几周以后，提醒器就变成备用，然后可以不用了。</li>
+</ul></div>
+<div class="stage"><h2>出现以下情况，请咨询他的医生</h2><ul>
+<li>便便很硬、会疼，或者两三天以上才拉一次（便秘是尿裤子、拉裤子常见又容易被忽略的原因）。</li>
+<li>尿尿时会疼、次数特别多、气味很重，或者有血。</li>
+<li>他本来做得很好，突然开始经常尿裤子。</li>
+</ul><p><small>晚上不尿床是另外发展的，通常会晚一些。这个计划针对的是白天。</small></p></div>
+<div class="logpage"><h2>第1周记录表</h2><p>D 干的，W 湿了，S 拉在裤子里，T 用了厕所，M 吃饭或喝了很多水。</p><table class="log"><thead><tr><th>时间</th><th>周一</th><th>周二</th><th>周三</th><th>周四</th><th>周五</th><th>周六</th><th>周日</th></tr></thead><tbody><tr><th>7:00</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>8:00</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>9:00</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>10:00</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>11:00</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>12:00</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>13:00</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>14:00</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>15:00</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>16:00</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>17:00</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>18:00</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>19:00</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>20:00</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>21:00</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+</div></header>
+<script src="i18n.js"></script><script src="personal.js"></script>
+<script src="../progress.js"></script>
+<script>try{const d=JSON.parse(localStorage.getItem('jay-done')||'{}');document.querySelectorAll('.card[data-id]').forEach(c=>{if(d[c.dataset.id])c.querySelector('.done').hidden=false})}catch(e){}</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(()=>{})</script>
+<script>
+(function(){const b=document.getElementById('inst'),tip=document.getElementById('instTip');let ev=null;
+const standalone=matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone;
+if(standalone)return;
+const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua),wx=/MicroMessenger/i.test(ua);
+if(wx){tip.hidden=false;tip.textContent='安装方法：点右上角的 ···，选择“在浏览器中打开”，再点“安装应用”。';return}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});
+window.addEventListener('appinstalled',()=>{b.hidden=true;tip.hidden=false;tip.textContent='安装好了！从手机桌面打开“Jay”。'});
+b.onclick=async()=>{if(ev){ev.prompt();await ev.userChoice.catch(()=>{});ev=null;b.hidden=true}else{tip.hidden=false;tip.textContent=ios?'点“分享”按钮（带箭头的方框），再点“添加到主屏幕”。':'打开浏览器菜单（⋮），选择“安装应用”或“添加到主屏幕”。'}};
+if(ios){b.hidden=false}
+setTimeout(()=>{if(!ev&&!ios&&/Android/.test(ua))b.hidden=false},4000);
+})();
+</script>
+</body>
+</html>

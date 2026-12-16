@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>给老师、家人和照护者的指南</title>
+<meta content="一份给学校老师、家人和照护者共用的指南：和小杰与卷卷上厕所课程一样的话、步骤和平静的回应，附速查卡和家校记录表。" name="description"/>
+<style>@font-face{font-family:Lexend;font-style:normal;font-weight:400 800;font-display:swap;src:url(../fonts/lexend.woff2) format('woff2')}</style>
+<link href="../manifest.webmanifest" rel="manifest"/>
+<meta content="#0f2a30" name="theme-color"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="Jay" name="apple-mobile-web-app-title"/>
+<link href="../icon-180.png" rel="apple-touch-icon"/>
+<link href="../icon-192.png" rel="icon"/>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e6f5f2,#0d2226);--panel:light-dark(#ffffff,#15323a);--ink:light-dark(#11313a,#e7f5f3);--soft:light-dark(#4a6870,#a9c6c9);--line:light-dark(#c9e2de,#2a4b52);--accent:#ff7a45;--star:#ffc928;--ok:#2563eb;--skin:#e8b48a;--top:#3f7cf4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,4vw,56px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 8px;font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:0 0 12px}
+h3{font-size:20px;margin:22px 0 6px}
+p{max-width:68ch}
+header p{margin:0 0 18px;color:var(--soft);font-size:18px}
+.tv{background:#0f2a30;border-radius:24px;overflow:hidden;box-shadow:0 18px 50px rgba(10,40,45,.25)}
+.stage{position:relative;aspect-ratio:16/9;width:100%;background:#cfeee8;overflow:hidden}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pill{position:absolute;left:2.2%;top:3.5%;background:var(--accent);color:#fff;font-weight:800;font-size:clamp(16px,2.6vw,30px);padding:.25em .7em;border-radius:.6em;box-shadow:0 4px 0 rgba(0,0,0,.15);transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .3s}
+.pill.hide{opacity:0;transform:scale(.6)}
+.cnt{position:absolute;right:2.2%;top:3.5%;background:rgba(255,255,255,.92);color:#11313a;font-weight:600;font-size:clamp(12px,1.4vw,16px);padding:.35em .8em;border-radius:1em}
+.cap{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);width:max-content;max-width:88%;background:rgba(12,32,38,.82);color:#fff;font-weight:600;font-size:clamp(15px,2.3vw,27px);line-height:1.3;padding:.35em .8em;border-radius:.6em;text-align:center;transition:opacity .25s}
+.cap:empty{opacity:0}
+.start{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,30,35,.35);border:0;border-radius:0;cursor:pointer;padding:0;width:100%;height:100%}
+.start:hover{background:rgba(10,30,35,.25)}
+.start span{display:flex;align-items:center;gap:.5em;background:var(--accent);color:#fff;font-weight:800;font-size:clamp(20px,3vw,34px);padding:.5em 1.1em;border-radius:1em;box-shadow:0 8px 0 rgba(0,0,0,.18)}
+.start svg{width:1.1em;height:1.1em}
+.start small{display:block;color:#fff;font-size:15px;margin-top:10px;text-align:center}
+.start.hide{display:none}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;align-items:center;background:#0f2a30}
+button{font:inherit;font-weight:600;min-height:46px;padding:8px 18px;border-radius:14px;border:0;background:#1d4048;color:#e7f5f3;cursor:pointer}
+button:hover{background:#25505a}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.main{background:var(--accent);color:#fff;min-width:120px}
+.ctl .sp{flex:1}
+.stars{font-weight:700;color:#fff;display:flex;align-items:center;gap:6px;padding-right:6px}
+.stars svg{width:24px;height:24px}
+.steps{display:flex;gap:6px;overflow-x:auto;padding:4px 14px 14px;background:#0f2a30;scrollbar-width:thin}
+.steps button{flex:none;min-height:40px;padding:6px 12px;font-size:14px;font-weight:600;background:#163840;color:#bcd7d6;border-radius:12px}
+.steps button b{color:var(--star);margin-right:5px}
+.steps button.on{background:#e7f5f3;color:#11313a}
+.steps button.done{color:#fff}
+details.set{margin-top:14px;background:var(--panel);border-radius:18px;padding:12px 20px}
+details.set summary{cursor:pointer;font-weight:600;min-height:32px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.row>span{width:8em}
+.sw{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;border:2px solid var(--line)}
+.sw.on{outline:3px solid var(--ink);outline-offset:2px}
+.quiz{background:#11313a;color:#e7f5f3}
+.quiz .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:center}
+@media(min-width:800px){.quiz .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.paper{background:#cfeee8;border-radius:22px;max-width:460px;width:100%;overflow:hidden}
+.paper svg{display:block;width:100%}
+.quiz button{font-size:20px;min-height:60px}
+.quiz .fb{font-size:22px;font-weight:600;min-height:2.6em;margin-top:14px}
+.chart{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:16px}
+.thumb{background:var(--panel);border-radius:16px;overflow:hidden;margin:0}
+.thumb svg{display:block;width:100%;aspect-ratio:16/9}
+.thumb figcaption{padding:8px 12px;font-weight:600;font-size:16px}
+.thumb figcaption b{color:var(--accent);margin-right:6px}
+.guide{background:var(--panel)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 48px}
+@media(min-width:860px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.guide li{margin:6px 0}
+.guess{background:var(--bg);border-radius:18px;padding:6px 22px 14px;margin-top:22px}
+.tag{display:inline-block;background:var(--star);color:#11313a;font-size:13px;font-weight:700;padding:1px 8px;border-radius:8px;margin-right:6px}
+small{color:var(--soft);font-size:14px}
+.stage{container-type:inline-size}
+.pill{font-size:clamp(14px,2.6cqw,30px)}.cnt{font-size:clamp(11px,1.4cqw,16px)}.cap{font-size:clamp(14px,2.4cqw,27px)}.start span{font-size:clamp(18px,3.2cqw,34px)}
+#fsb svg{width:20px;height:20px;vertical-align:-4px}
+.tv.fs{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100dvh;z-index:100;border-radius:0;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#000;container-type:size}
+.tv.fs .stage{width:min(100cqw,calc((100cqh - 62px)*16/9));flex:none}
+.tv.fs .ctl{width:min(100cqw,calc((100cqh - 62px)*16/9));padding:6px 8px;gap:6px;flex-wrap:nowrap;background:#000}
+.tv.fs .ctl button{min-height:44px;padding:6px 12px;font-size:15px}
+.tv.fs .steps,.tv.fs #again,.tv.fs .stars{display:none}
+@media (orientation:portrait){.tv.fs.rot{width:100vh;width:100dvh;height:100vw;transform:translateX(100vw) rotate(90deg);transform-origin:top left}}
+body.fsopen{overflow:hidden}
+@media (max-width:700px){.band{padding-left:10px;padding-right:10px}header h1{font-size:30px}header p{font-size:16px;margin-bottom:12px}.tv{border-radius:16px}.ctl{gap:6px;padding:8px}.ctl button{padding:8px 12px}#again{display:none}}
+@media (orientation:landscape) and (max-height:560px){header.band{padding-top:0}header h1,header>.wrap>p{display:none}.tv:not(.fs){display:flex;flex-direction:column;align-items:center;height:100vh;height:100dvh;border-radius:0;margin:0 calc(-1*max(4vw,16px));container-type:size}.tv:not(.fs) .stage{width:min(100cqw,calc((100cqh - 62px)*16/9));flex:none}.tv:not(.fs) .ctl{width:min(100cqw,calc((100cqh - 62px)*16/9));padding:6px 8px;gap:6px;flex-wrap:nowrap}.tv:not(.fs) .ctl button{min-height:44px;padding:6px 12px;font-size:15px}.tv:not(.fs) .steps,.tv:not(.fs) #again,.tv:not(.fs) .stars{display:none}}
+.series{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;align-items:center}
+.series a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);background:var(--panel);border:2px solid var(--line);padding:5px 12px 5px 6px;border-radius:999px;font-weight:600;font-size:15px;min-height:40px}
+.series a b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--line);color:var(--ink);font-size:14px}
+.series a.on{border-color:var(--accent)}.series a.on b{background:var(--accent);color:#fff}
+.series a.home{padding:5px 14px}
+.series a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.nq .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+@media(min-width:800px){.nq .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}}
+.nq .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nq .thumb{color:#11313a;background:#fff}
+button.nqo{padding:0;background:none;border-radius:16px;min-height:0;border:4px solid transparent;text-align:left}
+button.nqo:hover{background:none;border-color:#ffc928}
+button.nqo.right{border-color:#2563eb}button.nqo.wrong{border-color:#d64045;opacity:.6}
+.nextp{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:14px;margin-top:8px}
+@media (max-width:700px){.series a span{display:none}.series a{padding:5px 6px}.series a.home{padding:5px 12px}}
+.me{margin:6px 0 10px}.me .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.me-lead{margin:4px 0;color:var(--soft)}.me-name{font:inherit;font-size:18px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;min-width:220px}
+.me label{font-weight:700}.me-lib{font-weight:600;margin:2px 0;color:#1f7a50}.me-own{margin-top:6px}.me-own summary{cursor:pointer;font-weight:600}.me-st{font-weight:600;min-height:1.2em;margin:4px 0}.me.rec .me-st{color:#d64045}.me.rec .me-go{background:#d64045;color:#fff}
+.me-card{background:var(--panel);border-radius:18px;padding:14px 20px;margin:16px 0}.me-card h2{margin:0 0 4px}
+.cnt.btn{cursor:pointer;background:#3fae7c;color:#fff;font-weight:800;pointer-events:auto;z-index:3}
+.play-note{background:#fff3c4;border:3px solid #ffc928;border-radius:16px;padding:10px 16px;margin:0 0 14px;font-weight:600;color:#11313a}.play-note b{color:#d0570f}
+.yt{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,30,35,.55);z-index:5;container-type:inline-size}
+.yt-box{background:#fff;border-radius:22px;padding:2.2cqw 2.6cqw;width:86%;box-shadow:0 10px 40px rgba(0,0,0,.25);text-align:center}
+.yt-top{display:flex;justify-content:space-between;align-items:center}
+.yt-tag{background:#ff7a45;color:#fff;font-weight:800;border-radius:999px;padding:.25em .9em;font-size:max(15px,2.4cqw)}
+.yt-hear,.yt-hear:hover{background:#e8f1ff;color:#2563eb;border:0;border-radius:50%;width:max(44px,5.4cqw);height:max(44px,5.4cqw);padding:0;display:grid;place-items:center;cursor:pointer}.yt-hear svg{width:60%}
+.yt-q{font-weight:800;color:#11313a;font-size:max(17px,3.1cqw);line-height:1.25;margin:1.4cqw 0 1.8cqw}
+.yt-opts{display:grid;grid-template-columns:1fr 1fr;gap:2.2cqw}
+.yt-o{background:#fff;border:5px solid #dbe6ea;border-radius:18px;padding:1cqw;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.8cqw;color:#11313a;font-size:max(15px,2.5cqw);transition:transform .15s}
+.yt-o:hover,.yt-o:focus-visible,.yt-o:active{background:#fff;color:#11313a;border-color:#ffc928;transform:scale(1.03)}
+.yt-pic{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#eef4f6}.yt-pic svg{width:100%;height:100%;display:block}
+.yt-o.right,.yt-o.right:hover{border-color:#3fae7c;background:#e6f7ee;animation:ytpop .5s}
+.yt-o.wrong,.yt-o.wrong:hover{background:#fff;border-color:#d64045;animation:ytshake .5s}
+.yt.win .yt-o:not(.right){opacity:.35}
+.yt-skip{margin-top:1.4cqw;background:none;border:0;color:#5b6b72;text-decoration:underline;font-size:max(13px,1.6cqw);cursor:pointer;min-height:0}
+@container (max-width:640px){.yt-box{padding:8px 12px;width:90%}.yt-q{font-size:15px;margin:4px 0 8px}.yt-o{font-size:14px;padding:4px;gap:2px;border-width:4px}.yt-tag{font-size:13px}.yt-hear,.yt-hear:hover{width:34px;height:34px}.yt-pic{aspect-ratio:2.1/1}.yt-skip{margin-top:4px;font-size:12px}}
+@keyframes ytshake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+@keyframes ytpop{50%{transform:scale(1.08)}}
+.og-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.og-slot{border:3px dashed #b9cdd3;border-radius:16px;min-height:110px;position:relative;display:grid;place-items:center;background:#fff}
+.og-slot>b{position:absolute;top:6px;left:8px;z-index:1;background:#ff7a45;color:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center}
+.og-slot.in{border:3px solid #3fae7c;animation:ytpop .4s}.og-slot .thumb{margin:0;width:100%}
+.og-pool{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+button.og-c.wrong{border-color:#d64045;animation:ytshake .5s}
+.og-again{margin-top:10px}.og-again.hide{display:none}
+.series{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;align-items:center}
+.series a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);background:var(--panel);border:2px solid var(--line);padding:5px 12px 5px 6px;border-radius:999px;font-weight:600;font-size:15px;min-height:40px}
+.series a b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--line);color:var(--ink);font-size:14px}
+.series a.on{border-color:var(--accent)}.series a.on b{background:var(--accent);color:#fff}
+.series a.home{padding:5px 14px}
+.series a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.nq .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+@media(min-width:800px){.nq .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}}
+.nq .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nq .thumb{color:#11313a;background:#fff}
+button.nqo{padding:0;background:none;border-radius:16px;min-height:0;border:4px solid transparent;text-align:left}
+button.nqo:hover{background:none;border-color:#ffc928}
+button.nqo.right{border-color:#2563eb}button.nqo.wrong{border-color:#d64045;opacity:.6}
+.nextp{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:14px;margin-top:8px}
+@media (max-width:700px){.series a span{display:none}.series a{padding:5px 6px}.series a.home{padding:5px 12px}}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin-top:20px}
+.cards.big{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.card{display:flex;flex-direction:column;background:var(--panel);border-radius:22px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 10px 30px rgba(10,40,45,.12);border:3px solid transparent;transition:transform .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.card img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.ct{padding:14px 18px 18px}.ct h2{font-size:26px;margin:4px 0 4px}.ct p{margin:0;color:var(--soft)}
+.no{display:inline-block;background:var(--accent);color:#fff;font-weight:800;font-size:14px;padding:2px 10px;border-radius:8px}
+.no.alt{background:#2563eb}
+.done{display:inline-block;margin-top:10px;color:#fff;background:var(--ok);font-weight:700;font-size:14px;padding:2px 10px;border-radius:8px}
+.done[hidden]{display:none}
+.cg h2{margin-top:36px}.cg .box{background:var(--panel);border-radius:20px;padding:6px 22px 16px;margin:18px 0}
+.rules{counter-reset:r;list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.rules li{background:var(--panel);border-radius:18px;padding:14px 16px 14px 62px;position:relative;min-height:56px}
+.rules li::before{counter-increment:r;content:counter(r);position:absolute;left:14px;top:14px;width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:grid;place-items:center;font-size:20px}
+.rules b{display:block;font-size:19px}
+.tb{border-collapse:collapse;width:100%;background:#fff;color:#11313a}.tb th,.tb td{border:1.5px solid #c9e2de;padding:7px 9px;text-align:left;vertical-align:top}
+.tb thead th{background:#e6f5f2}
+.grp h3{margin:26px 0 2px;font-size:24px}.grp h3 a{font-size:15px;font-weight:600;margin-left:8px}.gd{margin:0 0 8px;color:var(--soft)}
+.sks{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.sk{background:var(--panel);border-radius:18px;padding:10px 14px 12px;break-inside:avoid}
+.skh{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);font-weight:800;font-size:19px}.skh img{width:96px;height:auto;border-radius:8px;flex:none}
+.cue{margin:8px 0 6px;padding-left:1.6em;font-weight:700}.cue li{margin:2px 0}
+.tip{margin:6px 0 0;font-size:15px;color:var(--soft)}
+.ladder td:first-child{font-weight:800;color:var(--accent);width:3em;text-align:center}
+.fill{display:flex;gap:10px;align-items:flex-end;margin:10px 0}.fill span{flex:none;max-width:55%}.fill i{flex:1;border-bottom:2px dotted #9fb0bb;height:1.3em}
+.bag{columns:2;font-size:18px;line-height:1.8}.bag .tk{display:inline-block;width:22px;height:22px;border:3px solid #9fb0bb;border-radius:6px;vertical-align:middle;margin-right:8px}
+.do{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.do>div{border-radius:16px;padding:4px 18px 10px}.do .y{background:#e3f6ea;color:#11313a}.do .n{background:#fde8e3;color:#11313a}
+.printbtns{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.printbtns button{background:var(--accent);color:#fff}.printbtns button.s{background:var(--panel);color:var(--ink)}
+.toc{columns:2;margin:10px 0}.toc a{font-weight:600}
+/* quick card */
+.qc{background:#fff;color:#11313a;border:4px solid var(--accent);border-radius:24px;padding:16px 22px;margin:18px 0}
+.qc h2{margin:0 0 4px;font-size:30px}.qc h3{margin:12px 0 4px;font-size:19px;color:#c4501f}
+.qcg{display:grid;grid-template-columns:1fr 1fr;gap:4px 26px}.qc ul{margin:0;padding-left:1.2em}.qc li{margin:2px 0}
+.qc .say{font-weight:800}.qc .rt{font-weight:700;line-height:1.5}.qc .rt span{white-space:nowrap}
+@media(max-width:700px){.qcg{grid-template-columns:1fr}}
+.logpage h2{margin-top:10px}.log td{height:58px}.log th{font-size:14px}.log tbody th{width:3em}
+@page{size:A4 portrait;margin:11mm}@page land{size:A4 landscape;margin:9mm}
+@media print{.series,.printbtns,#inst,#instTip,.toc,.webonly{display:none!important}body{background:#fff;color:#000;font-size:12.5px}.band{padding:0}
+ .cg h2{margin-top:16px;font-size:22px;break-after:avoid}.box h3{break-after:avoid}.cg h1{font-size:28px}.box,.sk,.rules li,.qc,.do>div,.tb thead th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .box{border:1px solid #ccc;break-inside:avoid;margin:10px 0}.rules li{border:1px solid #ccc;break-inside:avoid;padding:8px 10px 8px 52px}.rules li::before{-webkit-print-color-adjust:exact;print-color-adjust:exact;top:8px;left:10px;width:30px;height:30px;font-size:17px}
+ .rules{grid-template-columns:1fr 1fr 1fr;gap:6px}.rules b{font-size:15px}
+ .sks{grid-template-columns:1fr 1fr 1fr;gap:6px}.sk{border:1px solid #ccc;padding:6px 8px}.skh{font-size:14px}.skh img{width:64px}.cue{font-size:12px;margin:4px 0}.tip{font-size:11px}
+ .grp{break-inside:avoid}.grp h3{font-size:17px;margin-top:10px}.grp h3 a{display:none}.gd{font-size:12px}
+ .tb th,.tb td{padding:4px 6px}.words{font-size:12px}
+ .pb{break-before:page}.qcpage{break-before:page;break-after:page}.qc{margin:0;border-width:3px;font-size:15.5px}.qc h2{font-size:28px}.qc h3{font-size:19px;margin-top:14px}
+ .logpage{page:land;break-before:page}.log td{height:64px}
+ body.only-qc .cg .wrap>*:not(.qcpage){display:none!important}body.only-log .cg .wrap>*:not(.logpage){display:none!important}body.only-qc .qcpage,body.only-log .logpage{break-before:auto}
+ a{color:inherit;text-decoration:none}}
+</style>
+<style>body,button,input,select,textarea{font-family:Lexend,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","WenQuanYi Micro Hei",sans-serif}
+body{word-break:normal;line-break:strict}
+</style><style>.langsw{display:inline-flex;align-items:center;gap:4px;text-decoration:none;font-weight:700;font-size:15px;min-height:40px;padding:5px 14px;border-radius:999px;border:2px solid var(--line,#cfe0e4);background:var(--panel,#fff);color:var(--ink,#11313a)}
+.langsw.float{position:absolute;top:10px;right:12px;z-index:30}
+body.fsopen .langsw{display:none}
+@media print{.langsw{display:none}}
+</style></head>
+<body>
+<header class="band cg"><div class="wrap">
+<nav class="series"><a class="home" href="./">全部系列</a><a class="home mystars" href="progress.html"><svg aria-hidden="true" height="18" viewbox="0 0 40 40" width="18"><path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffc928"></path></svg> 我的星星</a><a class="langsw" href="../carers.html" hreflang="en" lang="en">English</a></nav>
+<div hidden=""><button hidden="" id="inst" style="background:var(--accent);color:#fff;margin:0 0 12px">安装应用</button>
+<div hidden="" id="instTip" style="background:var(--panel);border-radius:14px;padding:10px 14px;margin:0 0 12px;font-weight:600"></div></div>
+<h1>给老师、家人和照护者的指南</h1>
+<p>这份指南写给每一位帮助他上厕所的人：家人、老师、助教和照护者。当每个大人在家里和学校都用<b>同样的话、同样的步骤和同样平静的回应</b>时，他学得最快。这里的话就是卷卷在动画里说的原话，所以他从你这里听到的，和他看过的一样。</p>
+<p>他是一个青少年。和他说话，而不是当着他的面谈论他；上厕所的事要私下、低调地说，尽量让他自己做决定。</p>
+<div class="printbtns"><button onclick="print()">打印整份指南</button><button class="s" data-only="qc">打印速查卡</button><button class="s" data-only="log">打印家校记录表</button></div>
+<div class="toc webonly"><a href="#rules">每个人都要做到的五件事</a><br/><a href="#words">我们都用的话</a><br/><a href="#times">上厕所时间和提醒器</a><br/><a href="#less">减少帮助</a><br/><a href="#skills">每一项本领，一步一步</a><br/><a href="#play">边看边玩的课和星星表</a><br/><a href="#school">学校的安排</a><br/><a href="#oops">不小心尿裤子时</a><br/><a href="#dignity">隐私和尊严</a><br/><a href="#doctor">什么时候该看医生</a><br/><a href="#quick">速查卡</a><br/><a href="#log">家校记录表</a></div>
+<h2 id="rules">每个人都要做到的五件事</h2>
+<ol class="rules">
+<li><b>同样简短的话。</b>每次都用下面卷卷的口令。话越少越好。</li>
+<li><b>他随时可以去。</b>他提出来，回答就是可以。“很急”的意思是马上去。</li>
+<li><b>同样的上厕所时间。</b>家里和学校用同样的时间、同样的提醒器。</li>
+<li><b>指一指，不要说，并且慢慢少帮。</b>他需要多少帮助就给多少，然后每周少一点。</li>
+<li><b>对意外保持平静。</b>简短、私下、友善。不责备，不大惊小怪。他说出来要表扬。</li>
+</ol>
+<h2 id="words">我们都用的话</h2>
+<p>他要说的每句话，也印在<a href="tricky-stories.html">难办的时候</a>和<a href="away-cards.html">在外面上厕所</a>的可打印口袋卡片上。他可以说出来，也可以出示卡片。</p>
+<table class="tb words"><thead><tr><th>什么时候</th><th>他说的或出示的</th><th>你说的</th></tr></thead><tbody><tr><td>到了上厕所时间，或者提醒器震动了</td><td><b></b></td><td>一震就去。（或者：该上厕所了。）</td></tr><tr><td>你看到他的信号：扭来扭去、突然安静、用手捂着</td><td><b></b></td><td>身体闹钟响了。该上厕所了。</td></tr><tr><td>他要上厕所</td><td><b>我要上厕所。（或者他出示厕所卡。）</b></td><td>谢谢你告诉我。去吧。</td></tr><tr><td>在上课时</td><td><b>老师，我可以去上厕所吗？（举手，或者把厕所卡放在桌上。）</b></td><td>可以。（每次都可以。）</td></tr><tr><td>他等不了了</td><td><b>我现在就要去。很急。</b></td><td>马上去。（不问，不让他等。）</td></tr><tr><td>尿裤子以后</td><td><b>我尿裤子了。（或者他出示卡片。）</b></td><td>谢谢你告诉我。你尿裤子了。我们去换衣服吧。</td></tr><tr><td>在外面</td><td><b>你好，请问厕所在哪里？</b></td><td>我们一起找找标志。</td></tr><tr><td>有人敲他的隔间门</td><td><b>里面有人。</b></td><td></td></tr><tr><td>厕所人多或很吵</td><td><b>我们能找一个安静的厕所吗？</b></td><td>可以。我们找一个安静一点的。</td></tr><tr><td>身体不舒服</td><td><b>我肚子疼。</b></td><td>谢谢你告诉我。我们现在就去厕所。</td></tr><tr><td>出远门时</td><td><b>我一会儿要上厕所。</b></td><td>谢谢你早点告诉我。我们很快就停下来。</td></tr><tr><td>他自己去了</td><td><b></b></td><td>你自己去了！真是高手！（再加一颗金星。）</td></tr></tbody></table>
+<p><small>动画里说“尿尿”和“便便”。用他家里习惯的说法，并写在约定页上，让学校也用同样的说法。</small></p>
+<h2 id="times">上厕所时间和提醒器</h2>
+<div class="box"><ul>
+<li><b>固定时间：</b>起床后、每顿饭后20到30分钟、出门前和睡觉前。</li>
+<li><b>中间：</b>每60到90分钟一次，比他平时能保持干爽的时间稍短一点。会震动的手表或口袋里的手机，在每个上厕所时间震动，在家和在学校都一样。</li>
+<li><b>每次坐的时间都很短：</b>大约3分钟。没出来也没关系，他试过了。千万不要把让他坐着当作惩罚。</li>
+<li><b>提醒器一震动，</b>只说“一震就去”。他停下手里的事就去。如果两次提醒之间身体闹钟响了，那也是上厕所时间。</li>
+<li><b>慢慢拉长间隔：</b>连续3天都保持干爽后，提醒的间隔加15分钟。如果每天同一时间总是尿裤子，就在那个时间之前15分钟加一次提醒。</li>
+<li>完整的每日计划和第一周记录表，在<a href="own-plan.html">家长计划</a>里。</li>
+</ul></div>
+<h2 id="less">减少帮助</h2>
+<p>连续3天顺利以后，进到下一步。如果又开始尿裤子，就退回一步，过几天再说。这很正常，不是失败。在记录表上写下他现在在第几步，让家里和学校给同样程度的帮助。</p>
+<table class="tb ladder"><tbody>
+<tr><td>1</td><td>陪他走到厕所，手搭在他的肩上。</td></tr>
+<tr><td>2</td><td>在他后面隔几步跟着。</td></tr>
+<tr><td>3</td><td>待在原地。指一指，说“一震就去”。</td></tr>
+<tr><td>4</td><td>只指一指，或者出示厕所卡。不说话。</td></tr>
+<tr><td>5</td><td>什么都不做。提醒器是他唯一的提醒。</td></tr>
+</tbody></table>
+<p>在卫生间里面也是一样：手把手，然后碰一下手肘，然后指一指图片，最后不用帮。很多家庭从最后一步开始教：他先自己完成最后一步，然后最后两步，以此类推。</p>
+<h2 class="pb" id="skills">每一项本领，一步一步</h2>
+<p>这些是卷卷在每部动画结尾按顺序说的口令。你帮忙时也用同样的说法。点每个标题可以打开那部动画。</p>
+<section class="grp"><h3>小杰上厕所全过程 <a href="routine.html">打开</a></h3><p class="gd">他进了卫生间以后要做的事，分成五集。</p><div class="sks"><div class="sk"><a class="skh" href="alarm.html"><img alt="" height="90" loading="lazy" src="thumbs/alarm.jpg" width="160"/><span>身体闹钟</span></a>
+<ol class="cue"><li>身体闹钟响了。</li><li>暂停。</li><li>说出来。</li><li>走过去。</li><li>开灯，关门。</li><li>掀开盖子。</li><li>按时去试试。</li></ol><p class="tip"><b>你要做的：</b>在固定的时间让他去坐一坐，即使没有信号。看到他的信号（扭来扭去、突然安静、用手捂着）时，平静地说：“身体闹钟响了。该上厕所了。”</p></div><div class="sk"><a class="skh" href="sit.html"><img alt="" height="90" loading="lazy" src="thumbs/sit.jpg" width="160"/><span>坐马桶</span></a>
+<ol class="cue"><li>转过身。</li><li>裤子拉到膝盖。</li><li>往后坐好。</li><li>脚踩小凳子。</li><li>往下按。</li><li>放轻松。</li></ol><p class="tip"><b>你要做的：</b>裤子拉到膝盖，不要拉到地上。他脚下放一个小凳子。学习期间他坐着尿尿。</p></div><div class="sk"><a class="skh" href="go.html"><img alt="" height="90" loading="lazy" src="thumbs/go.jpg" width="160"/><span>放轻松拉出来</span></a>
+<ol class="cue"><li>等一等，放轻松。</li><li>让尿出来。</li><li>往前倾，深呼吸。</li><li>轻轻用力。</li><li>扑通！</li><li>给它一点时间。</li><li>尿裤子了？告诉别人。</li></ol><p class="tip"><b>你要做的：</b>在马桶上坐大约3分钟，就算没出来也站起来。千万不要把让他坐着当作惩罚。</p></div><div class="sk"><a class="skh" href="wiping.html"><img alt="" height="90" loading="lazy" src="thumbs/wiping.jpg" width="160"/><span>擦干净</span></a>
+<ol class="cue"><li>继续坐着。</li><li>拉三格。</li><li>撕。</li><li>折，再折。</li><li>手伸到后面。</li><li>从前往后擦。</li><li>看一看。</li><li>丢进去。</li><li>再擦，直到纸是白的。</li><li>站起来。</li><li>冲水。</li><li>洗手。</li></ol><p class="tip"><b>你要做的：</b>三格纸，折成纸垫，从前往后擦。他看一看纸，再擦，直到纸是白的。</p></div><div class="sk"><a class="skh" href="fresh.html"><img alt="" height="90" loading="lazy" src="thumbs/fresh.jpg" width="160"/><span>最后收尾</span></a>
+<ol class="cue"><li>内裤拉上来。</li><li>外裤拉上来。</li><li>冲水。</li><li>水和洗手液。</li><li>搓二十下。</li><li>冲干净，擦干。</li><li>检查衣服。</li><li>关灯。</li></ol><p class="tip"><b>你要做的：</b>先拉内裤，再拉外裤。洗手时数到二十，洗完手再照镜子检查衣服。</p></div></div></section><section class="grp"><h3>自己去上厕所 <a href="own.html">打开</a></h3><p class="gd">自己按时走到厕所，并保持干爽。</p><div class="sks"><div class="sk"><a class="skh" href="buzzer.html"><img alt="" height="90" loading="lazy" src="thumbs/buzzer.jpg" width="160"/><span>厕所提醒器</span></a>
+<ol class="cue"><li>一震就去。</li><li>停下来，就去。</li><li>自己去。</li><li>坐下试一试。</li><li>贴一颗星星。</li><li>身体闹钟响了？也去。</li></ol><p class="tip"><b>你要做的：</b>手表或手机震动时，只说“一震就去”。然后慢慢减少帮助（见“减少帮助”）。</p></div><div class="sk"><a class="skh" href="dry.html"><img alt="" height="90" loading="lazy" src="thumbs/dry.jpg" width="160"/><span>保持干爽</span></a>
+<ol class="cue"><li>检查：干的吗？</li><li>早点去。</li><li>出门前先上厕所。</li><li>尿裤子了？告诉大人，换衣服。</li><li>星星越攒越多。</li></ol><p class="tip"><b>你要做的：</b>每个上厕所时间快速检查一下裤子：裤子干的也能得一颗星星。每次出门前都先上厕所。</p></div></div></section><section class="grp"><h3>在外面上厕所 <a href="away.html">打开</a></h3><p class="gd">商场、学校、公园：找到厕所，使用隔间。</p><div class="sks"><div class="sk"><a class="skh" href="out.html"><img alt="" height="90" loading="lazy" src="thumbs/out.jpg" width="160"/><span>找厕所</span></a>
+<ol class="cue"><li>找标志。</li><li>跟着箭头走。</li><li>问：厕所在哪里？</li><li>找到对的门。</li><li>选绿色的隔间。</li></ol><p class="tip"><b>你要做的：</b>到了以后一起先找到厕所。他用男厕所的门或无障碍卫生间，并且用隔间。</p></div><div class="sk"><a class="skh" href="stall.html"><img alt="" height="90" loading="lazy" src="thumbs/stall.jpg" width="160"/><span>隔间高手</span></a>
+<ol class="cue"><li>锁门：红色。</li><li>检查坐垫。</li><li>按平时的步骤来。</li><li>先拉裤子，再冲水。</li><li>手放在水龙头下面。</li><li>把手弄干。</li><li>回到大人身边。</li></ol><p class="tip"><b>你要做的：</b>只有在锁好的隔间里才脱裤子，开锁前全部拉好。然后直接回到他的大人身边。</p></div></div></section><section class="grp"><h3>自己穿衣服 <a href="dressing.html">打开</a></h3><p class="gd">会自己穿衣服，上厕所也会更快。</p><div class="sks"><div class="sk"><a class="skh" href="dress.html"><img alt="" height="90" loading="lazy" src="thumbs/dress.jpg" width="160"/><span>穿衣服</span></a>
+<ol class="cue"><li>摆好衣服。</li><li>标签在后面。</li><li>坐着穿裤子。</li><li>脚跟对脚跟。</li><li>头，胳膊，胳膊。</li><li>穿反了？翻过来。</li><li>笑脸鞋子。</li><li>照镜子检查。</li></ol><p class="tip"><b>你要做的：</b>学习期间穿容易穿的衣服：松紧腰、宽领口、魔术贴鞋子。多留一些时间。</p></div><div class="sk"><a class="skh" href="zip.html"><img alt="" height="90" loading="lazy" src="thumbs/zip.jpg" width="160"/><span>拉链和扣子</span></a>
+<ol class="cue"><li>撑开，拉上来。</li><li>推扣子。</li><li>慢慢拉拉链。</li><li>插头插进小盒子。</li><li>拉紧，按下去。</li><li>多练习，不着急。</li></ol><p class="tip"><b>你要做的：</b>在平静的时候练习扣扣子和拉拉链，不要在他急着上厕所的时候练。</p></div></div></section><section class="grp"><h3>洗澡和个人卫生 <a href="hygiene.html">打开</a></h3><p class="gd">自己洗澡，每天都保持清爽。</p><div class="sks"><div class="sk"><a class="skh" href="shower.html"><img alt="" height="90" loading="lazy" src="thumbs/shower.jpg" width="160"/><span>洗澡时间</span></a>
+<ol class="cue"><li>准备好。</li><li>温水，不要烫。</li><li>洗头，闭眼睛。</li><li>沐浴露，从上往下。</li><li>全部冲干净。</li><li>擦干。</li><li>穿干净衣服。</li></ol><p class="tip"><b>你要做的：</b>水要温的，不要烫。一开始待在附近，然后一点一点退后。</p></div><div class="sk"><a class="skh" href="clean.html"><img alt="" height="90" loading="lazy" src="thumbs/clean.jpg" width="160"/><span>每天都清爽</span></a>
+<ol class="cue"><li>止汗露。</li><li>每天都换干净的。</li><li>梳头。</li><li>指甲短短的，干干净净。</li><li>清爽检查。</li></ol><p class="tip"><b>你要做的：</b>每天用止汗露，每天换干净的内裤和袜子。快速做一次清爽检查，不是批评。</p></div></div></section><section class="grp"><h3>早上和睡前 <a href="day.html">打开</a></h3><p class="gd">每天两个固定流程，每个都包括上一次厕所。</p><div class="sks"><div class="sk"><a class="skh" href="morning.html"><img alt="" height="90" loading="lazy" src="thumbs/morning.jpg" width="160"/><span>早上的步骤</span></a>
+<ol class="cue"><li>闹钟响：起床。</li><li>先上厕所。</li><li>洗脸。</li><li>穿衣服。</li><li>吃早饭。</li><li>刷牙。</li><li>看日程表。</li></ol><p class="tip"><b>你要做的：</b>指一指图片日程表，而不是说出下一步。每天早上都先上厕所。</p></div><div class="sk"><a class="skh" href="bedtime.html"><img alt="" height="90" loading="lazy" src="thumbs/bedtime.jpg" width="160"/><span>睡前的步骤</span></a>
+<ol class="cue"><li>关屏幕。</li><li>穿睡衣。</li><li>刷牙。</li><li>最后上一次厕所。</li><li>摆好明天的衣服。</li><li>关灯。</li></ol><p class="tip"><b>你要做的：</b>刷完牙以后、睡觉之前，最后上一次厕所。</p></div></div></section><section class="grp"><h3>难办的时候 <a href="tricky.html">打开</a></h3><p class="gd">社交故事：上课时开口问、尿裤子、人多的厕所、生病和出远门。</p><div class="sks"><div class="sk"><a class="skh" href="ask.html"><img alt="" height="90" loading="lazy" src="thumbs/ask.jpg" width="160"/><span>开口说要上厕所</span></a>
+<ol class="cue"><li>不要等。</li><li>举手。</li><li>问老师，或者给老师看卡片。</li><li>等不了？说：很急。</li><li>去完马上回来。</li></ol><p class="tip"><b>你要做的：</b>他提出来就可以去。“很急”的意思是马上去，不问原因。</p></div><div class="sk"><a class="skh" href="oops.html"><img alt="" height="90" loading="lazy" src="thumbs/oops.jpg" width="160"/><span>尿裤子以后</span></a>
+<ol class="cue"><li>深呼吸。</li><li>告诉大人。</li><li>拿上袋子。</li><li>在厕所里换衣服。</li><li>装好袋子，洗手。</li><li>回教室。</li></ol><p class="tip"><b>你要做的：</b>平静、简短、私下处理。他拿上备用衣服袋，在锁好的厕所里换衣服。</p></div><div class="sk"><a class="skh" href="busy.html"><img alt="" height="90" loading="lazy" src="thumbs/busy.jpg" width="160"/><span>人多的厕所</span></a>
+<ol class="cue"><li>排到队伍最后面。</li><li>等绿色。</li><li>太吵？戴耳罩。</li><li>有人敲门？里面有人。</li><li>受不了？找安静的。</li><li>回到大人身边。</li></ol><p class="tip"><b>你要做的：</b>用安静一点的厕所（通常是无障碍卫生间）是好办法，不是失败。降噪耳罩会有帮助。</p></div><div class="sk"><a class="skh" href="trip.html"><img alt="" height="90" loading="lazy" src="thumbs/trip.jpg" width="160"/><span>生病或出远门</span></a>
+<ol class="cue"><li>生病了？马上去。</li><li>告诉大人。</li><li>好好洗手，喝点水。</li><li>出发前先上厕所。</li><li>路上早点说。</li><li>厕所很小？扶好扶手。</li></ol><p class="tip"><b>你要做的：</b>每次出发前都先上厕所。教他说“我一会儿要上厕所”，让他早点告诉你。</p></div></div></section>
+<h2 id="play">边看边玩的课和星星表</h2>
+<div class="box"><h3>一起看课</h3><ul>
+<li>在平静的时候看，打开声音。反复看才能记住。</li>
+<li>每部动画会停几次，卷卷会提问。他点对图片就能得到一颗星星。如果点错了，卷卷会说“再试一次”，不会扣分。让他自己回答；只有他卡住时再指一指。</li>
+<li>每部动画下面有一个游戏：把步骤排好顺序。在真的去上厕所之前，用它检查一下很好。</li>
+<li>在真正上厕所之前，重放他觉得最难的那一步，然后马上去真的做一遍。</li>
+<li>星星和“看完了”的勾，保存在他用的那台设备上。家里和学校的设备之间不会同步，所以请用记录表来分享进展。</li>
+</ul></div>
+<div class="box"><h3>星星表</h3><ul>
+<li>在平板电脑上用<a href="own-chart.html">星星表</a>，或者打印出来。在屏幕上：点一下表示成功上了厕所，点两下是金星，点第三下清除。</li>
+<li>每次用厕所得<b>一颗星星</b>。没有任何人提醒、自己去了，得<b>一颗金星</b>。检查时裤子是干的，也得一颗星星。</li>
+<li>几秒钟之内就表扬，说出他做了什么：“你自己去了！真是高手！”</li>
+<li>攒够约定数量的星星（从5到10颗开始），他就可以选一个奖品。在学校，要约定学校的星星算不算进家里的奖品，并把数量写在记录表上带回家。</li>
+<li>绝不收回星星。尿裤子只是这次没有星星。</li>
+</ul></div>
+<h2 class="pb" id="school">学校的安排</h2>
+<div class="box"><h3>“很急”约定</h3><ul>
+<li>他提出要上厕所时<b>每次</b>都可以去，并且开口问会得到表扬。学校里很多意外，都是因为学生不敢问，或者被要求等一等。</li>
+<li>他举手问：“老师，我可以去上厕所吗？”或者把厕所卡放在桌上，这样他不用在全班面前说话。</li>
+<li>如果回答是“等一下”，他可以等一小会儿。如果他说<b>“我现在就要去。很急。”</b>，他就马上去，不问原因。</li>
+<li>他用约定好的厕所，用完直接走回教室。</li>
+<li>告诉每一位给他上课的大人，包括代课老师，以及午饭和课间值班的老师。</li>
+</ul></div>
+<div class="box"><h3>备用衣服袋</h3><p>一个写着名字的袋子，放在学校里他拿得到的约定位置。带回家当天就补充好。</p>
+<div class="bag"><div><span class="tk"></span>干净的内裤</div><div><span class="tk"></span>干净的裤子</div><div><span class="tk"></span>干净的袜子</div><div><span class="tk"></span>湿纸巾</div><div><span class="tk"></span>两个装湿衣服的塑料袋</div><div><span class="tk"></span>“我尿裤子了”卡片</div></div></div>
+<div class="box"><h3>我们的约定（一起填写）</h3><div class="fill"><span>他对“尿尿”和“便便”的说法</span><i></i></div><div class="fill"><span>他怎么提出（说话、卡片、手势）</span><i></i></div><div class="fill"><span>他在学校的上厕所时间</span><i></i></div><div class="fill"><span>他在学校用的厕所</span><i></i></div><div class="fill"><span>他可以告诉的大人（一到两位）</span><i></i></div><div class="fill"><span>他的备用衣服袋放在哪里</span><i></i></div><div class="fill"><span>谁来补充袋子，什么时候补充</span><i></i></div><div class="fill"><span>他现在能自己做到哪一步（减少帮助，第1到5步）</span><i></i></div><div class="fill"><span>有担心时联系谁</span><i></i></div></div>
+<h2 id="oops">不小心尿裤子时</h2>
+<div class="box"><ol>
+<li><b>保持平静。</b>小声说，少说话：“谢谢你告诉我。你尿裤子了。我们去换衣服吧。”</li>
+<li><b>私下处理。</b>避开其他同学，小声和他说。不要宣布，也不要向全班解释。</li>
+<li><b>备用衣服袋。</b>他拿着袋子去约定好的厕所，锁上门，脱下湿衣服，用湿纸巾把皮肤擦干净，换上干净的衣服。他需要多少帮助就给多少，然后一次交给他一步。</li>
+<li><b>装袋和洗手。</b>湿衣服放进塑料袋，扎紧。他洗手。</li>
+<li><b>回到正常。</b>他回到教室或活动中。如果他愿意，可以简单说一句：“下次试着早一点去。”然后就过去了。</li>
+<li><b>记下来。</b>在记录表上写下时间、当时在做什么，以及袋子需不需要补充。</li>
+</ol></div>
+<div class="do"><div class="y"><h3>要做</h3><ul><li>表扬他告诉了你。</li><li>给他一个私下告诉你的方式：小声说一句，或者出示卡片。</li><li>就像处理一点洒出来的水一样：处理好，然后继续。</li></ul></div>
+<div class="n"><h3>不要</h3><ul><li>责备、取笑、叹气或说教。</li><li>收回星星、游戏时间或奖励。</li><li>大惊小怪，即使是出于好意。</li><li>当着别人的面谈论这件事。</li></ul></div></div>
+<p>隐瞒尿裤子，通常是因为害怕别人的反应。<a href="oops.html">尿裤子以后</a>的故事告诉他，他没有犯错；请确保在每个地方都真的是这样。</p>
+<h2 id="dignity">隐私和尊严</h2>
+<div class="box"><ul>
+<li>卫生间是私密的地方。进去之前先敲门，等一等。门要关上；在公共厕所，隔间门要锁上。</li>
+<li>只有在锁好的隔间里才脱裤子。开锁之前把裤子全部拉好。学习期间，他用隔间，不用小便池。</li>
+<li>身体部位直接、自然地说出名称。用他家里习惯的说法。</li>
+<li>在学校，按照学校的个人护理规定来做。尽量由男性在男厕所里帮他做个人护理；换衣服可以用无障碍卫生间。</li>
+<li>记录表和笔记放在封好的文件夹或他的书包里，不要公开展示。和他一起谈进展，而不是当着他的面和别人谈论他。</li>
+</ul></div>
+<h2 id="doctor">什么时候该看医生</h2>
+<div class="box"><ul>
+<li>便便很硬、会疼，或者两三天以上才拉一次。便秘是尿裤子、拉裤子常见又容易被忽略的原因。</li>
+<li>尿尿时会疼、次数特别多、气味很重，或者有血。</li>
+<li>他本来做得很好，突然开始经常尿裤子。</li>
+<li>肠胃炎时：他喝什么都吐、发高烧、便便里有血，或者特别嗜睡。</li>
+</ul><p><small>晚上不尿床是另外发展的，通常会晚一些。这份指南针对的是白天。</small></p></div>
+<div id="quick"></div><div class="qcpage"><div class="qc">
+<h2>速查卡：同样的话，同样的步骤</h2>
+<p>在厕所旁、教室里和他的书包里各放一张。每个帮助他的人都用这些话。</p>
+<div class="qcg"><div>
+<h3>上厕所时间</h3><ul><li>起床后、饭后20到30分钟、出门前、睡觉前。</li><li>中间：每60到90分钟一次，提醒器震动时去。</li><li>在马桶上坐大约3分钟。没出来？没关系，他试过了。</li></ul>
+<h3>我们说的话</h3><ul>
+<li>提醒器：<span class="say">“一震就去。”</span></li>
+<li>他的信号：<span class="say">“身体闹钟响了。该上厕所了。”</span></li>
+<li>他自己去了：<span class="say">“你自己去了！真是高手！”</span></li></ul>
+<h3>他可能会说的话</h3><ul>
+<li class="say">“我要上厕所。”</li><li class="say">“老师，我可以去上厕所吗？”</li><li class="say">“我现在就要去。很急。”</li><li class="say">“我尿裤子了。”</li><li class="say">“我肚子疼。”</li></ul>
+</div><div>
+<h3>“很急”的意思是马上去</h3><ul><li>他提出要上厕所时，每次都可以去。他说很急时，绝不让他等。</li><li>把厕所卡放在桌上，也算开口问了。</li></ul>
+<h3>尿裤子以后</h3><ul><li>平静、小声、私下：<span class="say">“谢谢你告诉我。我们去换衣服吧。”</span></li><li>备用衣服袋，锁好的厕所，他能做多少就自己做多少。</li><li>湿衣服放进扎紧的袋子。洗手。回教室。</li><li>不责备，不大惊小怪，不收回星星。写在记录表上。</li></ul>
+<h3>一次一步，慢慢少帮</h3><ul><li>陪着他走，然后跟在后面，然后指一指，然后出示卡片，最后什么都不做。</li><li>马上表扬。每次成功上厕所得一颗星星，没人提醒自己去的得金星。</li></ul>
+</div></div>
+<h3>卷卷的口令，整个流程</h3><p class="rt"><span>身体闹钟响了</span> · <span>暂停</span> · <span>说出来</span> · <span>走过去</span> · <span>开灯，关门</span> · <span>掀开盖子</span> · <span>转过身</span> · <span>裤子拉到膝盖</span> · <span>往后坐好</span> · <span>脚踩小凳子</span> · <span>往下按</span> · <span>放轻松</span> · <span>让尿出来</span> · <span>继续坐着</span> · <span>拉三格</span> · <span>折，再折</span> · <span>从前往后擦</span> · <span>再擦，直到纸是白的</span> · <span>内裤拉上来</span> · <span>外裤拉上来</span> · <span>冲水</span> · <span>水和洗手液</span> · <span>搓二十下</span> · <span>冲干净，擦干</span> · <span>检查衣服</span> · <span>关灯</span></p>
+</div></div>
+<div class="logpage" id="log"><h2>家校记录表 <small style="font-weight:600">日期：______________ 当前减少帮助步骤：____ 本周星星：____</small></h2>
+<p style="margin:2px 0 6px">这张表每天放在他的书包里。学校填写当天的情况，家里看过后写一句话。请注意保密。</p>
+<table class="tb log"><thead><tr><th></th><th>上厕所次数<br/><small>画正字，★ = 自己去的</small></th><th>干爽检查<br/><small>干 ✓ / 湿 ✗</small></th><th>尿裤子<br/><small>时间，当时在做什么</small></th><th>备用袋<br/><small>用了吗？需要补充吗？</small></th><th>做得好的地方</th><th>学校的留言</th><th>家里的留言</th></tr></thead><tbody><tr><th>周一</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>周二</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>周三</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>周四</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>周五</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>周六</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>周日</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+</div></header>
+<script>document.querySelectorAll('[data-only]').forEach(b=>b.onclick=()=>{const c='only-'+b.dataset.only;document.body.classList.add(c);print();document.body.classList.remove(c)})</script>
+<script src="i18n.js"></script><script src="personal.js"></script>
+<script src="../progress.js"></script>
+<script>try{const d=JSON.parse(localStorage.getItem('jay-done')||'{}');document.querySelectorAll('.card[data-id]').forEach(c=>{if(d[c.dataset.id])c.querySelector('.done').hidden=false})}catch(e){}</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(()=>{})</script>
+<script>
+(function(){const b=document.getElementById('inst'),tip=document.getElementById('instTip');let ev=null;
+const standalone=matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone;
+if(standalone)return;
+const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua),wx=/MicroMessenger/i.test(ua);
+if(wx){tip.hidden=false;tip.textContent='安装方法：点右上角的 ···，选择“在浏览器中打开”，再点“安装应用”。';return}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});
+window.addEventListener('appinstalled',()=>{b.hidden=true;tip.hidden=false;tip.textContent='安装好了！从手机桌面打开“Jay”。'});
+b.onclick=async()=>{if(ev){ev.prompt();await ev.userChoice.catch(()=>{});ev=null;b.hidden=true}else{tip.hidden=false;tip.textContent=ios?'点“分享”按钮（带箭头的方框），再点“添加到主屏幕”。':'打开浏览器菜单（⋮），选择“安装应用”或“添加到主屏幕”。'}};
+if(ios){b.hidden=false}
+setTimeout(()=>{if(!ev&&!ios&&/Android/.test(ua))b.hidden=false},4000);
+})();
+</script>
+</body>
+</html>

@@ -195,8 +195,8 @@ onReady:K=>{const {$,closeBG,padSVG,handUp,addStar,sfx}=K;
 let q=2;
 function newQ(){let n;do{n=Math.floor(Math.random()*3)}while(n===q&&Math.random()<.6);q=n;$('qpaper').innerHTML=`<svg viewBox="0 0 800 450" role="img" aria-label="A folded piece of toilet paper">${closeBG()}${padSVG(250,90,300,200,q)}<g transform="translate(400 380) scale(1.1)">${handUp()}</g></svg>`}
 function answer(wipe){const right=(q>0)===wipe;
- if(right){addStar(1);$('fb').textContent=q===0?'Yes! White paper means clean. Star!':(q===1?'Yes! Even a little brown means wipe again. Star!':'Yes! Brown means wipe again. Star!');sfx('ding')}
- else $('fb').textContent=q===0?'Look again. The paper is white, so it is clean.':'Look again. I see brown, so wipe again.';
+ if(right){addStar(1);$('fb').textContent=K.T(q===0?'Yes! White paper means clean. Star!':(q===1?'Yes! Even a little brown means wipe again. Star!':'Yes! Brown means wipe again. Star!'));sfx('ding')}
+ else $('fb').textContent=K.T(q===0?'Look again. The paper is white, so it is clean.':'Look again. I see brown, so wipe again.');
  setTimeout(newQ,right?1400:2400)}
 $('qa').onclick=()=>answer(true);$('qb').onclick=()=>answer(false);
 newQ();

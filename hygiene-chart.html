@@ -172,10 +172,22 @@ button.nqo.right{border-color:#2563eb}button.nqo.wrong{border-color:#d64045;opac
 .printbtn{background:var(--accent);color:#fff}
 @media print{@page{size:A4 portrait;margin:10mm}.series,.printbtn,#inst,#instTip{display:none!important}body{background:#fff;color:#000}.band{padding:0}.hsgrid{grid-template-columns:1fr 1fr}.hs{border:1px solid #ccc;font-size:14px}.fc td,.fc tbody th{border:1px solid #ccc}.p2{break-before:page}}
 </style>
+
+
+
+
+
+
+
+<style>.langsw{display:inline-flex;align-items:center;gap:4px;text-decoration:none;font-weight:700;font-size:15px;min-height:40px;padding:5px 14px;border-radius:999px;border:2px solid var(--line,#cfe0e4);background:var(--panel,#fff);color:var(--ink,#11313a)}
+.langsw.float{position:absolute;top:10px;right:12px;z-index:30}
+body.fsopen .langsw{display:none}
+@media print{.langsw{display:none}}
+</style>
 </head>
 <body>
 <header class="band"><div class="wrap">
-<nav class="series" aria-label="Lessons in the series"><a class="home" href="./">All series</a><a class="home mystars" href="progress.html"><svg viewBox="0 0 40 40" width="18" height="18" aria-hidden="true"><path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffc928"/></svg> My stars</a><a class="home" href="hygiene.html">Shower and hygiene</a><a href="shower.html"><b>1</b><span>Shower time</span></a><a href="clean.html"><b>2</b><span>Fresh every day</span></a><a class="home on" href="hygiene-chart.html">Shower steps and fresh chart</a></nav>
+<nav class="series" aria-label="Lessons in the series"><a class="home" href="./">All series</a><a class="home mystars" href="progress.html"><svg viewBox="0 0 40 40" width="18" height="18" aria-hidden="true"><path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffc928"/></svg> My stars</a><a class="home" href="hygiene.html">Shower and hygiene</a><a href="shower.html"><b>1</b><span>Shower time</span></a><a href="clean.html"><b>2</b><span>Fresh every day</span></a><a class="home on" href="hygiene-chart.html">Shower steps and fresh chart</a><a class="langsw" href="zh/hygiene-chart.html" hreflang="zh-CN" lang="zh-CN">中文</a></nav>
 <div hidden><button id="inst" hidden style="background:var(--accent);color:#fff;margin:0 0 12px">Install app</button>
 <div id="instTip" hidden style="background:var(--panel);border-radius:14px;padding:10px 14px;margin:0 0 12px;font-weight:600"></div></div>
 <h1>Shower steps</h1>
