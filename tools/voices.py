@@ -93,7 +93,7 @@ def gen_pieces(key,text):
     global _NC
     said=text
     for pat,rep in SOUNDS.items(): said=re.sub(pat,rep,said)
-    sig=f'onetake3|{said}';seq=[];j=0
+    sig=f'onetake4|{said}';seq=[];j=0
     mk='_n:'+key
     if mk in old and old[mk]['sig']==sig and all(k2 in old for k2 in old[mk]['seq'] if not k2.startswith('NAME')):
         out[mk]=old[mk]

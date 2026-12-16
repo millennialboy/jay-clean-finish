@@ -30,7 +30,9 @@ def run(parts,voice='af_heart',speed=0.9):
     a,d=S.run(None,{'tokens':np.array([[0,*toks,0]],dtype=np.int64),'style':style,'speed':np.array([speed],dtype=np.float32)})
     d=d.ravel().astype(int);edge=(np.concatenate([[0],np.cumsum(d)])*HOP).astype(int)
     return a.astype(np.float32),spans,toks,edge
-NJ=None
+# The voice starts each sound about 40 ms before its timing says (measured on s, m, g onsets), so every cut
+# moves 50 ms earlier (a little spare). Without this a name lost its first sound and the piece before it kept Jay's "j".
+LEAD=int(.05*SR)
 def name_span(parts,i,kind,spans,toks,edge):
     """Samples (start,end) of the name in part i. A name that opens the line starts at 0 (the voice begins its
     first sound inside the lead-in); one before . ! ? keeps that mark's sound (the end of the name's own tone);
@@ -40,7 +42,7 @@ def name_span(parts,i,kind,spans,toks,edge):
     elif kind in 'xf' and i+1<len(parts):
         m=re.match(r'[.!?]+',parts[i+1])
         if m: t1=spans[i+1][0]+len(m.group(0))
-    return (0 if t0==0 else int(edge[t0+1])),int(edge[t1+1])
+    return (0 if t0==0 else max(0,int(edge[t0+1])-LEAD)),max(0,int(edge[t1+1])-LEAD)
 def fade(x,ms=8):
     n=min(len(x)//2,int(SR*ms/1000))
     if n>0: x=x.copy();x[:n]*=np.linspace(0,1,n);x[-n:]*=np.linspace(1,0,n)
@@ -75,7 +77,7 @@ def name_clip(name_ph,kind):
     i=where[0][0];s,e=name_span(parts,i,kind,spans,toks,edge);x=a[s:e]
     q=np.where(np.abs(x)>0.003)[0]
     if len(q): x=x[max(0,q[0]-int(.01*SR)):q[-1]+int(.02*SR)]
-    return fade(x)
+    return fade(x,3)
 INV={v:k for k,v in K.tokenizer.vocab.items()}
 def pad_pauses(a,toks,edge):
     """Longer breaths after sentence ends, a touch after commas (same feel as the whole-line clips).
