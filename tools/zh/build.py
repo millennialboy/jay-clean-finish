@@ -59,6 +59,7 @@ JS=[
  ("""'Clear all stars and progress'""","""'清除所有星星和进展'"""),
  ("""'Cleared.'""","""'已清除。'"""),
  ("""s.replace(/\\bJay\\b/g,nm())""","""s.replace(/小杰/g,nm())"""),
+ ('title="${d.n} stars"','title="${d.n} 颗星星"'),
  # star chart
  ("""`${all} stars! Prize time!`:`${all} of ${g} stars`""","""`${all}颗星星！可以领奖品啦！`:`${all} / ${g} 颗星星`"""),
  # install help
@@ -87,7 +88,7 @@ PJS=[  # personal.js, Chinese copy in zh/
  ("""v.replace(/\\bJay\\b/g,n)""","""v.replace(/小杰/g,n)"""),
 ]
 # Words the engine writes on lesson pages (controls, quiz, games)
-UI={'Watch':'观看','Watch again':'再看一遍','Play':'播放','Pause':'暂停','Exit':'退出','Full screen':'全屏','Music on':'音乐：开','Music off':'音乐：关',
+UI={'Colour':'颜色','Watch':'观看','Watch again':'再看一遍','Play':'播放','Pause':'暂停','Exit':'退出','Full screen':'全屏','Music on':'音乐：开','Music off':'音乐：关',
     'Intro':'开始','Done':'完成','Step {a} of {b}':'第{a}步，共{b}步','Your turn':'轮到你了',', ':'，','!':'！','Hear the question again':'再听一遍问题','Skip':'跳过',
     'Questions on':'问题：开','Questions off':'问题：关','Put the steps in order':'把步骤排好顺序','Tap the pictures in order. What does Jay do first?':'按顺序点图片。小杰先做什么？',
     'Play again':'再玩一次','All in order':'全部排对了','! 3 stars!':'！三颗星！','Yes':'对啦','! Step {a}. What comes next?':'！第{a}步。下一步是什么？',
@@ -162,6 +163,8 @@ def build(f):
         if sc.string:
             t=sc.string
             for a,b in JS: t=t.replace(a,b)
+            # lesson and series names in page data (progress page): "name": "Going on my own", "t": "Body alarm"
+            t=re.sub(r'"(name|t)": "((?:[^"\\]|\\.)*)"',lambda m:f'"{m[1]}": "{PAGES.get(json.loads(chr(34)+m[2]+chr(34)),json.loads(chr(34)+m[2]+chr(34)))}"' if PAGES.get(json.loads(chr(34)+m[2]+chr(34))) else m[0],t)
             sc.string=t
     # lesson pages: the words in the cartoon come from i18n.js, loaded before everything else
     first=soup.find('script',src=True)

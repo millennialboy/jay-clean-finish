@@ -223,7 +223,7 @@ body.fsopen .langsw{display:none}
 </ul></div></div>
 </div></section>
 <script>addEventListener('DOMContentLoaded',function(){if(!window.JP)return;const w=JP.week(0),t=JP.dayKey();document.getElementById('wmN').textContent=w.total;
-document.getElementById('wmD').innerHTML=w.days.map(d=>`<i class="${d.n?'y':''}${d.k===t?' t':''}" title="${d.n} stars">${d.d.toLocaleDateString('zh-CN',{weekday:'narrow'})}</i>`).join('')})</script>
+document.getElementById('wmD').innerHTML=w.days.map(d=>`<i class="${d.n?'y':''}${d.k===t?' t':''}" title="${d.n} 颗星星">${d.d.toLocaleDateString('zh-CN',{weekday:'narrow'})}</i>`).join('')})</script>
 <script src="i18n.js"></script><script src="personal.js"></script>
 <script src="../progress.js"></script>
 <script>try{const d=JSON.parse(localStorage.getItem('jay-done')||'{}');document.querySelectorAll('.card[data-id]').forEach(c=>{if(d[c.dataset.id])c.querySelector('.done').hidden=false})}catch(e){}</script>

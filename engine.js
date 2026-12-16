@@ -718,7 +718,7 @@ K.snap=snap;K.T=T;
 function renderChart(){if(!$('chart'))return;const out=[];for(let k=1;k<=NSTEP;k++){const at=L.snapAt&&L.snapAt[k];out.push(`<figure class="thumb">${snap(k,at)}<figcaption><b>${k}</b>${scenes[k].key}</figcaption></figure>`)}$('chart').innerHTML=out.join('')}
 const skins=['#f6d0b1','#e8b48a','#b9784c','#7a4a2c'],tops=['#3f7cf4','#ff7a45','#d64045','#4b5563'];
 function applyLook(){const r=document.documentElement.style;r.setProperty('--skin',S.skin);r.setProperty('--top',S.top)}
-function swatches(id,list,key){if(!$(id))return;$(id).innerHTML=list.map(c=>`<button class="sw ${S[key]===c?'on':''}" style="background:${c}" aria-label="Colour ${c}" data-c="${c}"></button>`).join('');[...$(id).children].forEach(b2=>b2.onclick=()=>{S[key]=b2.dataset.c;save();applyLook();swatches(id,list,key)})}
+function swatches(id,list,key){if(!$(id))return;$(id).innerHTML=list.map(c=>`<button class="sw ${S[key]===c?'on':''}" style="background:${c}" aria-label="${T('Colour')} ${c}" data-c="${c}"></button>`).join('');[...$(id).children].forEach(b2=>b2.onclick=()=>{S[key]=b2.dataset.c;save();applyLook();swatches(id,list,key)})}
 applyLook();swatches('skinSw',skins,'skin');swatches('topSw',tops,'top');
 go(0,false);tstep(inst.tl,inst.tl.end+5,true);inst.draw(0);caption('');
 renderChart();if(L.onReady)L.onReady(K);
